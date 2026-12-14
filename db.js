@@ -1,0 +1,91 @@
+/****************************************************************
+ *  BE.  —  db.js   (the ONLY file that knows where data lives)
+ *
+ *  Today: data is saved in your Google Sheet through Apps Script.
+ *  Someday (BE for everyone): replace just this file with a real
+ *  database (e.g. Firebase / Supabase). The screens stay the same.
+ ****************************************************************/
+(function () {
+  const KEY_URL = 'be_api_url';
+  const KEY_PIN = 'be_pin';
+  const KEY_CACHE = 'be_day_';
+
+  function store(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
+  function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+  async function call(action, payload) {
+    const url = read(KEY_URL);
+    if (!url) throw new Error('NOT_CONNECTED');
+    const body = Object.assign({ action: action, pin: read(KEY_PIN) || '' }, payload || {});
+    let res;
+    try {
+      // text/plain avoids a CORS pre-flight, which Apps Script does not support
+      res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(body),
+        redirect: 'follow'
+      });
+    } catch (e) {
+      throw new Error('OFFLINE');
+    }
+    let json;
+    try { json = await res.json(); } catch (e) { throw new Error('Server reply could not be read. Check the Web App URL.'); }
+    if (!json.ok) throw new Error(json.error || 'Unknown error');
+    return json.data !== undefined ? json.data : json;
+  }
+
+  window.BEDB = {
+    isConnected() { return !!read(KEY_URL) && !!read(KEY_PIN); },
+
+    async connect(url, pin) {
+      store(KEY_URL, String(url).trim());
+      store(KEY_PIN, String(pin).trim());
+      try { return await call('ping'); }
+      catch (e) { store(KEY_PIN, null); throw e; }
+    },
+
+    disconnect() { store(KEY_URL, null); store(KEY_PIN, null); },
+
+    /** One day: prayers, quran, mood, gratitude… plus that day's meals */
+    async getDay(date) {
+      const day = await call('getDay', { date: date });
+      store(KEY_CACHE + date, JSON.stringify(day));
+      return day;
+    },
+    cachedDay(date) {
+      try { return JSON.parse(read(KEY_CACHE + date) || 'null'); } catch (e) { return null; }
+    },
+    cacheDay(date, day) { store(KEY_CACHE + date, JSON.stringify(day)); },
+
+    saveDay(date, fields) { return call('saveDay', { date: date, fields: fields }); },
+
+    addMeal(meal) { return call('addMeal', { meal: meal }); },
+    updateMeal(meal) { return call('updateMeal', { meal: meal }); },
+    deleteMeal(id) { return call('deleteMeal', { id: id }); },
+    getPhoto(id) { return call('getPhoto', { id: id }); },
+
+    /** AI calorie guess: { name, description, photo(dataURL) } */
+    estimateCalories(info) { return call('estimate', info); },
+
+    /** Dashboard: the day + the to-do list in one trip */
+    async getHome(date) {
+      const h = await call('getHome', { date: date });
+      store(KEY_CACHE + date, JSON.stringify(h.day));
+      store('be_todos', JSON.stringify(h.todos || []));
+      return h;
+    },
+
+    /** To do list */
+    cachedTodos() { try { return JSON.parse(read('be_todos') || '[]'); } catch (e) { return []; } },
+    cacheTodos(list) { store('be_todos', JSON.stringify(list || [])); },
+    addTodo(title, due) { return call('addTodo', { title: title, due: due || '' }); },
+    updateTodo(todo) { return call('updateTodo', { todo: todo }); },
+    deleteTodo(id) { return call('deleteTodo', { id: id }); },
+
+    /** Profile photo (kept on this phone too, so it shows instantly) */
+    cachedProfilePhoto() { return read('be_photo') || ''; },
+    async setProfilePhoto(dataUrl) { store('be_photo', dataUrl); return call('setProfilePhoto', { photo: dataUrl }); },
+    async getProfilePhoto() { const p = await call('getProfilePhoto'); if (p) store('be_photo', p); return p; }
+  };
+})();
