@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BE. — And so it becomes</title>
+<meta name="description" content="BE. — And so it becomes. My daily life journal.">
+<meta name="theme-color" content="#fbf1f3">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* BE. palette — charcoal, grey & rose */
+    --ink:#3a3a3c; --ink-deep:#2b2b2d; --grey:#7b7b7d;
+    --rose:#f7c6d2; --pink:#f0a3b6; --dusty:#c9a3aa; --mauve:#a57c82;
+    --bg:#fbf1f3; --card:#ffffff; --line:#f0dde2; --soft:#fbeef1; --muted:#9b8e92;
+    --err:#b3261e;
+    --r:22px; --serif:'Cormorant Garamond', Georgia, serif; --sans:'Inter', system-ui, -apple-system, Roboto, sans-serif;
+    --shadow:0 8px 24px rgba(165,124,130,.13);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.45}
+  body{padding:env(safe-area-inset-top) 0 calc(28px + env(safe-area-inset-bottom));overflow-x:hidden}
+  button,input,textarea{font:inherit;color:inherit}
+  button{cursor:pointer;border:none;background:none;padding:0}
+  .wrap{max-width:560px;margin:0 auto;padding:0 16px}
+  .hidden{display:none!important}
+
+  /* ---------- Top bar ---------- */
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 2px 4px}
+  .logo{font-family:var(--serif);font-weight:700;font-size:28px;letter-spacing:.5px}
+  .logo i{font-style:normal;color:var(--pink)}
+  .icon-btn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--card);box-shadow:var(--shadow);flex:none}
+  .icon-btn svg{width:19px;height:19px}
+  .icon-btn:disabled{opacity:.3}
+
+  /* ---------- Hero: photo + greeting ---------- */
+  .hero{position:relative;padding:8px 0 6px;text-align:center}
+  .hero-bg{position:absolute;left:-30px;right:-30px;top:-10px;height:250px;z-index:0;
+    background:radial-gradient(60% 60% at 70% 40%, rgba(247,198,210,.9), rgba(247,198,210,0) 70%),
+               radial-gradient(45% 50% at 20% 70%, rgba(201,163,170,.35), rgba(201,163,170,0) 70%)}
+  .photo-wrap{position:relative;z-index:1;width:200px;height:200px;margin:4px auto 0}
+  .blob{position:absolute;inset:0;border-radius:42% 58% 62% 38% / 44% 40% 60% 56%;
+    background:linear-gradient(135deg,var(--rose),var(--dusty));padding:7px;animation:morph 12s ease-in-out infinite;box-shadow:0 16px 40px rgba(165,124,130,.35)}
+  .blob-in{width:100%;height:100%;border-radius:inherit;background:var(--soft) center/cover no-repeat;display:grid;place-items:center;
+    color:var(--mauve);font-size:13px;text-align:center;padding:20px;overflow:hidden}
+  .blob-in.has{color:transparent}
+  @keyframes morph{0%,100%{border-radius:42% 58% 62% 38% / 44% 40% 60% 56%}50%{border-radius:58% 42% 40% 60% / 55% 58% 42% 45%}}
+  .orb{position:absolute;border-radius:50%;z-index:2}
+  .orb.a{width:20px;height:20px;left:-6px;top:38px;background:radial-gradient(circle at 35% 30%,#6b6b6e,var(--ink-deep))}
+  .orb.b{width:26px;height:26px;right:-8px;top:18px;background:radial-gradient(circle at 35% 30%,#ffd6df,var(--pink))}
+  .orb.c{width:14px;height:14px;right:4px;bottom:26px;background:radial-gradient(circle at 35% 30%,#6b6b6e,var(--ink-deep))}
+  .orb.d{width:16px;height:16px;left:10px;bottom:16px;background:radial-gradient(circle at 35% 30%,#ffe3ea,var(--dusty))}
+  .badge{position:absolute;z-index:3;left:-44px;bottom:16px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);
+    border-radius:14px;padding:7px 11px;font-size:11.5px;line-height:1.25;text-align:left;box-shadow:var(--shadow)}
+  .badge b{font-family:var(--serif);font-size:14px;display:block}
+  .cam{position:absolute;z-index:3;right:8px;bottom:6px;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;box-shadow:var(--shadow)}
+  .cam svg{width:17px;height:17px}
+  .hello{position:relative;z-index:1;margin-top:14px}
+  .hello .salam{font-size:13px;color:var(--grey);letter-spacing:.4px}
+  .hello h1{font-family:var(--serif);font-weight:600;font-size:46px;line-height:1;margin:4px 0 6px}
+  .hello .line{font-size:13.5px;color:var(--grey)}
+  .hello .tag{font-family:var(--serif);font-style:italic;color:var(--mauve);font-size:18px;margin-top:2px}
+
+  /* ---------- Cards ---------- */
+  .card{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+  .card h2{font-family:var(--serif);font-weight:600;font-size:23px;margin:0;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .card h2 small{font-family:var(--sans);font-size:12px;color:var(--muted);font-weight:500}
+  .sub{font-size:12px;color:var(--muted);margin:2px 0 12px}
+
+  /* Date card */
+  .datecard{margin-top:18px}
+  .dtop{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-bottom:12px}
+  .dtop .dday{font-family:var(--serif);font-size:25px;font-weight:600;line-height:1.05}
+  .dtop .dfull{font-size:12.5px;color:var(--grey)}
+  .dtop .hijri{font-size:12px;color:var(--mauve);text-align:right;font-weight:500}
+  .week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+  .week button{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;color:var(--grey)}
+  .week button i{font-style:normal;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--ink);background:var(--soft);transition:.15s}
+  .week button.today i{box-shadow:inset 0 0 0 2px var(--pink)}
+  .week button.sel i{background:var(--ink);color:#fff;box-shadow:none}
+  .week button:disabled{opacity:.35}
+  .weeknav{display:flex;justify-content:space-between;margin-top:10px;font-size:12px;color:var(--mauve)}
+  .weeknav button{color:var(--mauve);font-weight:500}
+
+  /* To do */
+  .todo-add{display:flex;gap:8px;margin-bottom:6px}
+  .todo-add input{flex:1}
+  .todo-add button{width:46px;border-radius:14px;background:var(--ink);color:#fff;font-size:22px}
+  .todo{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid var(--soft)}
+  .todo:first-child{border-top:none}
+  .tick{width:24px;height:24px;border-radius:50%;border:2px solid var(--dusty);flex:none;display:grid;place-items:center;color:#fff;font-size:13px;margin-top:1px;transition:.15s}
+  .todo.done .tick{background:var(--pink);border-color:var(--pink)}
+  .todo.done .tick::after{content:'✓'}
+  .todo .tt{flex:1;padding-top:2px;word-break:break-word}
+  .todo.done .tt{text-decoration:line-through;color:var(--muted)}
+  .todo .del{color:var(--dusty);font-size:15px;padding:2px 4px}
+  .empty{color:var(--muted);font-size:13px;padding:6px 0 2px}
+
+  /* Section tiles */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .tile{position:relative;background:var(--card);border-radius:var(--r);padding:16px;text-align:left;box-shadow:var(--shadow);min-height:128px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+  .tile .ic{width:42px;height:42px;border-radius:14px;background:var(--soft);display:grid;place-items:center;color:var(--mauve)}
+  .tile .ic svg{width:22px;height:22px}
+  .tile .tn{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.05;margin-top:12px}
+  .tile .ts{font-size:12px;color:var(--muted);margin-top:3px}
+  .tile .arrow{position:absolute;right:14px;top:16px;color:var(--dusty);font-size:18px}
+  .tile.feature{grid-column:1/-1;background:var(--ink);color:#fff;min-height:150px}
+  .tile.feature .ic{background:rgba(247,198,210,.16);color:var(--rose)}
+  .tile.feature .tn{font-size:30px}
+  .tile.feature .ts{color:#d5c7ca}
+  .tile.feature .arrow{width:44px;height:44px;border-radius:50%;background:var(--pink);color:var(--ink);display:grid;place-items:center;top:auto;bottom:16px;right:16px;font-size:18px}
+  .tile.feature .glow{position:absolute;right:-40px;top:-50px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(240,163,182,.45),rgba(240,163,182,0) 70%)}
+  .tile.wide{grid-column:1/-1;background:linear-gradient(120deg,var(--rose),#f9dbe2);min-height:112px}
+  .tile.wide .ic{background:rgba(255,255,255,.6)}
+  .tile.wide .ts{color:var(--mauve)}
+  .pips{display:flex;gap:5px;margin-top:10px}
+  .pips span{width:22px;height:6px;border-radius:9px;background:rgba(255,255,255,.18)}
+  .pips span.on{background:var(--pink)}
+  .soon{display:inline-block;font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;background:var(--soft);color:var(--mauve);padding:3px 8px;border-radius:99px;margin-top:6px;font-weight:600}
+  .tile.wide .soon{background:rgba(255,255,255,.7)}
+
+  .footer{text-align:center;font-family:var(--serif);font-style:italic;color:var(--mauve);margin:20px 0 4px;font-size:17px}
+
+  /* ---------- Section page ---------- */
+  .pagehead{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 10px;display:flex;align-items:center;gap:10px}
+  .pagehead .pt{flex:1}
+  .pagehead .pt b{display:block;font-family:var(--serif);font-size:28px;font-weight:600;line-height:1}
+  .pagehead .pt span{font-size:12px;color:var(--grey)}
+  .daynav{display:flex;gap:6px}
+  .daynav .icon-btn{width:38px;height:38px}
+  .status{font-size:11.5px;color:var(--muted);text-align:center;min-height:16px;margin:0 0 8px}
+  .status.err{color:var(--err)}
+  .card.kahfi{background:linear-gradient(130deg,var(--mauve),var(--dusty));color:#fff}
+  .card.kahfi .sub{color:#f7e6ea}
+
+  /* Prayer circles */
+  .prayers{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .pray{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--ink)}
+  .pray i{width:50px;height:50px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:18px;transition:.15s;background:var(--soft)}
+  .pray.on i{background:var(--ink);border-color:var(--ink);color:var(--rose)}
+  .pray.on i::after{content:'✓'}
+
+  /* Chips */
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{padding:8px 14px;border-radius:99px;border:1.5px solid var(--line);font-size:13.5px;background:var(--card);transition:.15s}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .kahfi .chip{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.6);color:#fff}
+  .kahfi .chip.on{background:#fff;color:var(--mauve);border-color:#fff}
+
+  /* Stepper */
+  .stepper{display:flex;align-items:center;gap:10px}
+  .stepper button{width:42px;height:42px;border-radius:50%;background:var(--soft);font-size:20px;color:var(--mauve)}
+  .stepper input{width:70px;text-align:center;font-family:var(--serif);font-size:32px;font-weight:600;border:none;background:none;outline:none}
+  .stepper .unit{color:var(--muted);font-size:13px}
+
+  /* Inputs */
+  .field{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;background:var(--card);outline:none;transition:border .15s}
+  .field:focus{border-color:var(--dusty)}
+  textarea.field{resize:vertical;min-height:84px}
+  .stack>*+*{margin-top:8px}
+  .row{display:flex;gap:10px;align-items:center}
+  label.lbl{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px;letter-spacing:.3px}
+
+  /* Mood */
+  .scale{display:flex;justify-content:space-between;gap:6px}
+  .scale button{flex:1;padding:8px 0;border-radius:14px;border:1.5px solid var(--line);font-size:22px;filter:grayscale(1);opacity:.55;background:var(--card);transition:.15s}
+  .scale button.on{filter:none;opacity:1;border-color:var(--pink);background:var(--soft)}
+  .dots button{font-size:13px;filter:none;opacity:1}
+  .dots button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .scale-lbl{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:5px}
+
+  /* Meals */
+  .meal{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--soft);width:100%;text-align:left}
+  .meal:first-child{border-top:none}
+  .thumb{width:54px;height:54px;border-radius:14px;background:var(--soft) center/cover no-repeat;flex:none;display:grid;place-items:center;color:var(--muted);font-size:20px}
+  .meal .mi{flex:1;min-width:0}
+  .meal .mn{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .meal .mm{font-size:12px;color:var(--muted)}
+  .meal .mk{font-family:var(--serif);font-size:20px;font-weight:600;white-space:nowrap}
+  .meal .mk small{font-family:var(--sans);font-size:11px;color:var(--muted);font-weight:400}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border-radius:16px;font-weight:600;font-size:14.5px}
+  .btn.dark{background:var(--ink);color:#fff}
+  .btn.pink{background:var(--pink);color:var(--ink)}
+  .btn.line{border:1.5px solid var(--dusty);color:var(--ink)}
+  .btn.ghost{color:var(--err)}
+  .btn:disabled{opacity:.5}
+  .mt{margin-top:12px}
+  .soon-card{text-align:center;padding:34px 20px}
+  .soon-card .big{font-family:var(--serif);font-size:30px;font-weight:600}
+  .soon-card p{color:var(--grey);font-size:14px;margin:8px 0 0}
+
+  /* Bottom sheet */
+  .veil{position:fixed;inset:0;background:rgba(43,43,45,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+  .sheet{background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));animation:up .22s ease}
+  @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+  .grab{width:42px;height:4px;border-radius:9px;background:var(--line);margin:4px auto 12px}
+  .sheet h3{font-family:var(--serif);font-size:27px;margin:0 0 4px;font-weight:600}
+  .photo-drop{border:1.5px dashed var(--dusty);border-radius:18px;height:170px;display:grid;place-items:center;color:var(--muted);background:var(--soft) center/cover no-repeat;position:relative;overflow:hidden;width:100%}
+  .photo-drop.has{border-style:solid;border-color:var(--line)}
+  .photo-drop.has span:first-child{display:none}
+  .photo-x{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;background:rgba(43,43,45,.6);color:#fff;font-size:16px;display:grid;place-items:center}
+  .ai-box{background:var(--soft);border-radius:16px;padding:12px 14px;margin-top:10px;font-size:13px}
+  .ai-box b{font-family:var(--serif);font-size:22px}
+  .ai-box ul{margin:6px 0 0;padding-left:18px}
+  .ai-box .note{font-style:italic;margin-top:6px}
+  .ai-btn{white-space:nowrap;padding:11px 14px;border-radius:14px;background:var(--ink);color:#fff;font-weight:600;font-size:13.5px}
+
+  /* Viewer & toast */
+  .viewer{position:fixed;inset:0;background:#000;z-index:30;display:grid;place-items:center}
+  .viewer img{max-width:100%;max-height:100%}
+  .viewer button{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;color:#fff;font-size:26px;width:44px;height:44px}
+  .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:99px;font-size:13px;z-index:40;max-width:90vw;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.2)}
+  .spin{width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;display:inline-block}
+  @keyframes sp{to{transform:rotate(360deg)}}
+
+  /* Connect screen */
+  .connect{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:30px 24px;background:radial-gradient(70% 50% at 80% 20%,var(--rose),transparent 70%)}
+  .connect .logo{font-size:76px}
+  .connect .tagline{font-family:var(--serif);font-style:italic;color:var(--mauve);font-size:22px;margin-bottom:34px}
+</style>
+</head>
+<body>
+
+<!-- =============== CONNECT (first time only) =============== -->
+<section id="connect" class="connect hidden">
+  <div class="logo">BE<i>.</i></div>
+  <div class="tagline">And so it becomes</div>
+  <label class="lbl">Web App URL (from Apps Script)</label>
+  <input id="cUrl" class="field" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+  <label class="lbl">PIN</label>
+  <input id="cPin" class="field" type="password" inputmode="numeric" placeholder="••••">
+  <button id="cGo" class="btn dark mt">Bismillah — Connect</button>
+  <div id="cMsg" class="status"></div>
+</section>
+
+<main id="app" class="wrap hidden">
+
+<!-- =================== HOME / DASHBOARD =================== -->
+<section id="home">
+  <div class="topbar">
+    <div class="logo">BE<i>.</i></div>
+    <button class="icon-btn" id="openSettings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>
+    </button>
+  </div>
+
+  <!-- 1 + 2: Greeting & my picture -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="photo-wrap">
+      <span class="orb a"></span><span class="orb b"></span><span class="orb c"></span><span class="orb d"></span>
+      <button class="blob" id="photoBtn" aria-label="Change my photo"><div class="blob-in" id="photoIn">Tap to add<br>your photo</div></button>
+      <div class="badge"><b id="badgeTop">Kun fa yakun</b><span id="badgeSub">✦ BE.</span></div>
+      <button class="cam" id="camBtn" aria-label="Change photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+      <input type="file" id="profileInput" accept="image/*" class="hidden">
+    </div>
+    <div class="hello">
+      <div class="salam">Assalamualaikum,</div>
+      <h1 id="helloName">Rozlinda</h1>
+      <div class="line" id="helloLine"></div>
+      <div class="tag">And so it becomes.</div>
+    </div>
+  </div>
+
+  <!-- 3: Day & dates -->
+  <section class="card datecard">
+    <div class="dtop">
+      <div><div class="dday" id="hDay"></div><div class="dfull" id="hFull"></div></div>
+      <div class="hijri" id="hHijri"></div>
+    </div>
+    <div class="week" id="week"></div>
+    <div class="weeknav"><button id="wPrev">‹ Minggu lepas</button><button id="wToday">Hari ini</button><button id="wNext">Minggu depan ›</button></div>
+  </section>
+
+  <!-- 4: To do list -->
+  <section class="card">
+    <h2>To Do <small id="todoCount"></small></h2>
+    <div class="sub">Satu-satu. Bismillah.</div>
+    <div class="todo-add">
+      <input id="todoInput" class="field" placeholder="+ Tambah tugasan…" maxlength="300" enterkeyhint="done">
+      <button id="todoAdd" aria-label="Add">+</button>
+    </div>
+    <div id="todoList"></div>
+  </section>
+
+  <!-- 5: Section cards -->
+  <div class="tiles">
+    <button class="tile feature" data-go="prayer">
+      <span class="glow"></span>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M17 4l.6 1.4L19 6l-1.4.6L17 8l-.6-1.4L15 6l1.4-.6z"/></svg></div>
+      <div>
+        <div class="tn">Prayer</div>
+        <div class="ts" id="tPrayer">Solat · Sunat · Al-Quran</div>
+        <div class="pips" id="pips"><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+      <span class="arrow">→</span>
+    </button>
+    <button class="tile" data-go="journal">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/></svg></div>
+      <div><div class="tn">Journal</div><div class="ts" id="tJournal">Mood · Syukur · Catatan</div></div>
+      <span class="arrow">›</span>
+    </button>
+    <button class="tile" data-go="menu">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/></svg></div>
+      <div><div class="tn">Menu</div><div class="ts" id="tMenu">Makan hari ini</div></div>
+      <span class="arrow">›</span>
+    </button>
+    <button class="tile" data-go="fitness">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 16c2 0 2-1.5 4-1.5S9 16 11 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 2-1.5"/><path d="M3 20c2 0 2-1.5 4-1.5S9 20 11 20s2-1.5 4-1.5 2 1.5 4 1.5"/><circle cx="15" cy="6" r="2"/><path d="M6 12l4-3 3 2 2-2"/></svg></div>
+      <div><div class="tn">Fitness</div><div class="ts" id="tFitness">Gerak badan</div></div>
+      <span class="arrow">›</span>
+    </button>
+    <button class="tile" data-go="finance">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.3"/></svg></div>
+      <div><div class="tn">Finance</div><div class="soon">Coming soon</div></div>
+      <span class="arrow">›</span>
+    </button>
+    <button class="tile wide" data-go="vision">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8L18 21l-.8-2.4-2-.8 2-.8z"/></svg></div>
+      <div><div class="tn">Vision Board</div><div class="ts">The life I am writing into being</div><div class="soon">Coming soon</div></div>
+      <span class="arrow">›</span>
+    </button>
+  </div>
+
+  <div class="footer">Kun fa yakun — and so it becomes.</div>
+</section>
+
+<!-- =================== SECTION PAGE =================== -->
+<section id="page" class="hidden">
+  <div class="pagehead">
+    <button class="icon-btn" id="backBtn" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="pt"><b id="pageTitle">Prayer</b><span id="pageDate"></span></div>
+    <div class="daynav">
+      <button class="icon-btn" id="prevDay" aria-label="Previous day"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button class="icon-btn" id="nextDay" aria-label="Next day"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+  </div>
+  <div class="status" id="status"></div>
+
+  <!-- PRAYER -->
+  <section class="card kahfi hidden" data-sec="prayer" id="kahfiCard">
+    <h2>Jumaat Mubarak ✦</h2>
+    <div class="sub">Sunnah membaca Surah Al-Kahfi pada hari Jumaat</div>
+    <div class="chips"><button class="chip" data-bool="AlKahfi">Surah Al-Kahfi — done</button></div>
+  </section>
+  <section class="card" data-sec="prayer">
+    <h2>Solat Fardhu <small id="fardhuCount">0/5</small></h2>
+    <div class="sub">Tap bila dah tunaikan</div>
+    <div class="prayers">
+      <button class="pray" data-bool="Subuh"><i></i>Subuh</button>
+      <button class="pray" data-bool="Zohor"><i></i>Zohor</button>
+      <button class="pray" data-bool="Asar"><i></i>Asar</button>
+      <button class="pray" data-bool="Maghrib"><i></i>Maghrib</button>
+      <button class="pray" data-bool="Isyak"><i></i>Isyak</button>
+    </div>
+  </section>
+  <section class="card" data-sec="prayer">
+    <h2>Solat Sunat</h2>
+    <div class="sub">Amalan tambahan hari ini</div>
+    <div class="chips">
+      <button class="chip" data-bool="Tahajud">Tahajud</button>
+      <button class="chip" data-bool="Dhuha">Dhuha</button>
+      <button class="chip" data-bool="Hajat">Hajat</button>
+      <button class="chip" data-bool="Istikharah">Istikharah</button>
+    </div>
+  </section>
+  <section class="card" data-sec="prayer">
+    <h2>Bacaan Al-Quran</h2>
+    <div class="sub">Berapa muka surat hari ini?</div>
+    <div class="stepper">
+      <button id="qMinus" aria-label="Less">−</button>
+      <input id="qPages" type="number" inputmode="numeric" min="0" value="0">
+      <button id="qPlus" aria-label="More">+</button>
+      <span class="unit">pages</span>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="card" data-sec="menu">
+    <h2>Makan hari ini <small id="kcalTotal">0 kcal</small></h2>
+    <div class="sub">Gambar, nota & anggaran kalori</div>
+    <div id="mealList"></div>
+    <button class="btn pink mt" id="addMeal">+ Add food</button>
+  </section>
+
+  <!-- FITNESS -->
+  <section class="card" data-sec="fitness">
+    <h2>Movement</h2>
+    <div class="sub">Gerak badan hari ini</div>
+    <div class="chips">
+      <button class="chip" data-move="Swim">🏊 Swim</button>
+      <button class="chip" data-move="Walk">🚶 Walk</button>
+      <button class="chip" data-move="Gym">🏋 Gym</button>
+      <button class="chip" data-move="Yoga">🧘 Yoga</button>
+      <button class="chip" data-move="Lain-lain">Lain-lain</button>
+    </div>
+    <label class="lbl">Berapa minit?</label>
+    <div class="stepper">
+      <button id="mMinus" aria-label="Less">−</button>
+      <input id="mMins" type="number" inputmode="numeric" min="0" value="0">
+      <button id="mPlus" aria-label="More">+</button>
+      <span class="unit">minit</span>
+    </div>
+  </section>
+
+  <!-- JOURNAL -->
+  <section class="card" data-sec="journal">
+    <h2>Mood & Stress</h2>
+    <div class="sub">Macam mana hati hari ini?</div>
+    <div class="scale" id="moodScale">
+      <button data-mood="1">😞</button><button data-mood="2">😕</button><button data-mood="3">😐</button><button data-mood="4">🙂</button><button data-mood="5">😊</button>
+    </div>
+    <div class="scale-lbl"><span>Sedih</span><span>Bahagia</span></div>
+    <label class="lbl">Tahap stress</label>
+    <div class="scale dots">
+      <button data-stress="1">1</button><button data-stress="2">2</button><button data-stress="3">3</button><button data-stress="4">4</button><button data-stress="5">5</button>
+    </div>
+    <div class="scale-lbl"><span>Tenang</span><span>Sangat stress</span></div>
+  </section>
+  <section class="card" data-sec="journal">
+    <h2>Syukur</h2>
+    <div class="sub">3 perkara saya bersyukur hari ini</div>
+    <div class="stack">
+      <input class="field" data-text="Gratitude1" placeholder="Alhamdulillah, …">
+      <input class="field" data-text="Gratitude2" placeholder="Alhamdulillah, …">
+      <input class="field" data-text="Gratitude3" placeholder="Alhamdulillah, …">
+    </div>
+  </section>
+  <section class="card" data-sec="journal">
+    <h2>Catatan</h2>
+    <div class="sub">Write freely. This space is only yours.</div>
+    <textarea class="field" data-text="Note" rows="7" placeholder="Hari ini…"></textarea>
+  </section>
+
+  <!-- FINANCE & VISION (coming next) -->
+  <section class="card soon-card" data-sec="finance">
+    <div class="big">Finance</div>
+    <p>Loans, SPay Later & savings — watching them shrink, one payment at a time. Coming in the next update, insya-Allah.</p>
+  </section>
+  <section class="card soon-card" data-sec="vision">
+    <div class="big">Vision Board</div>
+    <p>Sendayan Semi-D, the bright bedroom with a balcony, Scotland with Sofea, the novel… Coming soon, insya-Allah.</p>
+  </section>
+</section>
+</main>
+
+<!-- =============== MEAL SHEET =============== -->
+<div class="veil hidden" id="mealVeil">
+  <div class="sheet" role="dialog" aria-label="Food">
+    <div class="grab"></div>
+    <h3 id="mealTitle">Add food</h3>
+    <label class="lbl">Waktu makan</label>
+    <div class="chips">
+      <button class="chip" data-type="Sarapan">Sarapan</button>
+      <button class="chip" data-type="Lunch">Lunch</button>
+      <button class="chip" data-type="Minum petang">Minum petang</button>
+      <button class="chip" data-type="Dinner">Dinner</button>
+      <button class="chip" data-type="Snack">Snack</button>
+    </div>
+    <div class="row">
+      <div style="flex:2"><label class="lbl">Nama makanan</label><input id="mName" class="field" placeholder="cth: Nasi lemak ayam"></div>
+      <div style="flex:1"><label class="lbl">Masa</label><input id="mTime" class="field" type="time"></div>
+    </div>
+    <label class="lbl">Gambar</label>
+    <button class="photo-drop" id="photoDrop" type="button"><span>📷 Tap untuk ambil / pilih gambar</span></button>
+    <input id="photoInput" type="file" accept="image/*" class="hidden">
+    <label class="lbl">Description / remark</label>
+    <textarea id="mDesc" class="field" rows="3" placeholder="cth: separuh nasi, ayam goreng 1 ketul, tak ambil kuah"></textarea>
+    <label class="lbl">Kalori (kcal)</label>
+    <div class="row">
+      <input id="mKcal" class="field" type="number" inputmode="numeric" placeholder="—" style="flex:1">
+      <button class="ai-btn" id="aiBtn">✨ Teka kalori</button>
+    </div>
+    <div class="ai-box hidden" id="aiBox"></div>
+    <button class="btn dark mt" id="mealSave">Save</button>
+    <button class="btn ghost mt hidden" id="mealDelete">Delete</button>
+    <button class="btn mt" id="mealCancel">Cancel</button>
+  </div>
+</div>
+
+<!-- =============== SETTINGS SHEET =============== -->
+<div class="veil hidden" id="setVeil">
+  <div class="sheet">
+    <div class="grab"></div>
+    <h3>Settings</h3>
+    <label class="lbl">Nama panggilan (for greeting)</label>
+    <input id="sName" class="field" placeholder="Rozlinda">
+    <label class="lbl">Words beside my photo</label>
+    <input id="sBadge" class="field" placeholder="Kun fa yakun">
+    <button class="btn line mt hidden" id="installBtn">⬇ Install BE. on this phone</button>
+    <button class="btn dark mt" id="setSave">Save</button>
+    <button class="btn ghost mt" id="disconnect">Disconnect this phone</button>
+    <div class="status">BE. version 1.1 · Dashboard</div>
+  </div>
+</div>
+
+<div class="viewer hidden" id="viewer"><img id="viewerImg" alt=""><button id="viewerClose" aria-label="Close">✕</button></div>
+<div class="toast hidden" id="toast"></div>
+
+<script src="db.js"></script>
+<script>
+/* =================================================================
+ *  BE. v1.1 — Dashboard + sections
+ * ================================================================= */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+
+const DAY_FIELDS = ['Subuh','Zohor','Asar','Maghrib','Isyak','Tahajud','Dhuha','Hajat','Istikharah',
+  'QuranPages','AlKahfi','Movement','MoveMinutes','Mood','Stress','Gratitude1','Gratitude2','Gratitude3','Note'];
+const FARDHU = ['Subuh','Zohor','Asar','Maghrib','Isyak'];
+const SUNAT = ['Tahajud','Dhuha','Hajat','Istikharah'];
+const SECTIONS = { prayer:'Prayer', journal:'Journal', menu:'Menu', fitness:'Fitness', finance:'Finance', vision:'Vision Board' };
+const MOODS = {1:'😞',2:'😕',3:'😐',4:'🙂',5:'😊'};
+
+let current = ymd(new Date());
+let weekStart = mondayOf(current);
+let day = blankDay(current);
+let todos = [];
+let saveTimer = null, dirty = false, dirtyDate = '', pendingFields = {}, loadToken = 0;
+
+/* ---------- Date helpers ---------- */
+function ymd(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function parseYmd(s){ const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); }
+function addDays(s,n){ const d=parseYmd(s); d.setDate(d.getDate()+n); return ymd(d); }
+function todayStr(){ return ymd(new Date()); }
+function isToday(s){ return s===todayStr(); }
+function isFriday(s){ return parseYmd(s).getDay()===5; }
+function mondayOf(s){ const d=parseYmd(s); const w=(d.getDay()+6)%7; d.setDate(d.getDate()-w); return ymd(d); }
+function blankDay(date){ const d={Date:date,meals:[]}; DAY_FIELDS.forEach(f=>d[f]=''); return d; }
+function hijri(s){
+  const d = parseYmd(s);
+  for (const loc of ['ms-MY-u-ca-islamic-umalqura','en-u-ca-islamic-umalqura','en-u-ca-islamic']){
+    try{ return new Intl.DateTimeFormat(loc,{day:'numeric',month:'long',year:'numeric'}).format(d).replace(/\s?(AH|H)$/,'') + ' H'; }catch(e){}
+  }
+  return '';
+}
+
+/* ---------- UI helpers ---------- */
+function toast(msg, ms){ const t=$('#toast'); t.textContent=msg; t.classList.remove('hidden'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.add('hidden'), ms||2600); }
+function status(msg, isErr){ const s=$('#status'); s.textContent=msg||''; s.classList.toggle('err', !!isErr); }
+function friendlyError(e){
+  const m = (e && e.message) || String(e);
+  if (m==='OFFLINE') return 'Tiada internet — not saved yet';
+  if (m==='WRONG_PIN') return 'PIN salah. Please reconnect in Settings.';
+  return m;
+}
+function pref(k, dflt){ try{ return localStorage.getItem(k) || dflt; }catch(e){ return dflt; } }
+function setPref(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+
+/* =================================================================
+ *  HOME
+ * ================================================================= */
+function renderHello(){
+  const h = new Date().getHours();
+  const g = h<12 ? 'Selamat pagi' : h<15 ? 'Selamat tengah hari' : h<19 ? 'Selamat petang' : 'Selamat malam';
+  const wish = h<12 ? 'semoga hari ini penuh berkat.' : h<19 ? 'take a breath — you are doing well.' : 'rehat, Cimci dah tunggu. 🐾';
+  $('#helloName').textContent = pref('be_name','Rozlinda');
+  $('#helloLine').textContent = g + ' · ' + wish;
+  $('#badgeTop').textContent = pref('be_badge','Kun fa yakun');
+}
+
+function renderPhoto(src){
+  const el = $('#photoIn');
+  el.style.backgroundImage = src ? 'url("'+src+'")' : '';
+  el.classList.toggle('has', !!src);
+}
+
+function renderDateCard(){
+  const d = parseYmd(current);
+  $('#hDay').textContent = d.toLocaleDateString('ms-MY',{weekday:'long'}) + (isToday(current) ? '' : '');
+  $('#hFull').textContent = d.toLocaleDateString('ms-MY',{day:'numeric',month:'long',year:'numeric'}) + (isToday(current) ? ' · Hari ini' : '');
+  $('#hHijri').textContent = hijri(current);
+  const wk = $('#week'); wk.innerHTML = '';
+  const names = ['Isn','Sel','Rab','Kha','Jum','Sab','Aha'];
+  for (let i=0;i<7;i++){
+    const s = addDays(weekStart, i);
+    const b = document.createElement('button');
+    b.innerHTML = '<span>'+names[i]+'</span><i>'+parseYmd(s).getDate()+'</i>';
+    if (isToday(s)) b.classList.add('today');
+    if (s===current) b.classList.add('sel');
+    b.disabled = s > todayStr();
+    b.onclick = () => selectDate(s);
+    wk.appendChild(b);
+  }
+  $('#wNext').style.visibility = addDays(weekStart,7) > todayStr() ? 'hidden' : 'visible';
+  $('#wToday').style.visibility = isToday(current) ? 'hidden' : 'visible';
+}
+
+function renderTiles(){
+  const f = FARDHU.filter(k=>day[k]).length;
+  const sun = SUNAT.filter(k=>day[k]).length;
+  const q = Number(day.QuranPages)||0;
+  $('#tPrayer').textContent = f+'/5 Fardhu' + (sun ? ' · '+sun+' Sunat' : '') + ' · ' + q + ' pages' + (isFriday(current) ? (day.AlKahfi?' · Al-Kahfi ✓':' · Al-Kahfi') : '');
+  $$('#pips span').forEach((p,i)=>p.classList.toggle('on', !!day[FARDHU[i]]));
+  const kcal = (day.meals||[]).reduce((a,m)=>a+(Number(m.Calories)||0),0);
+  const n = (day.meals||[]).length;
+  $('#tMenu').textContent = n ? kcal.toLocaleString('en-MY')+' kcal · '+n+' item'+(n>1?'s':'') : 'Belum rekod makanan';
+  const mins = Number(day.MoveMinutes)||0;
+  $('#tFitness').textContent = (day.Movement||mins) ? [day.Movement, mins ? mins+' min' : ''].filter(Boolean).join(' · ') : 'Belum bergerak lagi';
+  const gr = ['Gratitude1','Gratitude2','Gratitude3'].filter(k=>String(day[k]||'').trim()).length;
+  $('#tJournal').textContent = (day.Mood ? MOODS[day.Mood]+' ' : '') + (gr ? gr+'/3 syukur' : 'Mood · Syukur · Catatan');
+}
+
+function renderTodos(){
+  const list = $('#todoList'); list.innerHTML = '';
+  const open = todos.filter(t=>!t.Done).length;
+  $('#todoCount').textContent = todos.length ? open+' lagi' : '';
+  if (!todos.length){ list.innerHTML = '<div class="empty">Tiada tugasan. Alhamdulillah ✨</div>'; return; }
+  todos.forEach(t => {
+    const row = document.createElement('div');
+    row.className = 'todo' + (t.Done ? ' done' : '');
+    const tick = document.createElement('button'); tick.className='tick'; tick.setAttribute('aria-label','Done');
+    tick.onclick = () => toggleTodo(t);
+    const tt = document.createElement('div'); tt.className='tt'; tt.textContent = t.Title;
+    const del = document.createElement('button'); del.className='del'; del.textContent='✕'; del.setAttribute('aria-label','Delete');
+    del.onclick = () => removeTodo(t, del);
+    row.append(tick, tt, del);
+    list.appendChild(row);
+  });
+}
+
+function sortTodos(){ todos.sort((a,b)=>(a.Done-b.Done) || String(a.CreatedAt).localeCompare(String(b.CreatedAt))); }
+
+async function addTodo(){
+  const inp = $('#todoInput'); const title = inp.value.trim();
+  if (!title) return;
+  inp.value = '';
+  const temp = { ID:'tmp'+Date.now(), Title:title, Done:false, CreatedAt:'9999' };
+  todos.push(temp); renderTodos();
+  try{
+    const saved = await BEDB.addTodo(title);
+    Object.assign(temp, saved); BEDB.cacheTodos(todos); renderTodos();
+  }catch(e){ todos = todos.filter(t=>t!==temp); renderTodos(); inp.value = title; toast(friendlyError(e)); }
+}
+async function toggleTodo(t){
+  if (String(t.ID).startsWith('tmp')) return;
+  t.Done = !t.Done; sortTodos(); renderTodos();
+  if (t.Done && navigator.vibrate) navigator.vibrate(15);
+  try{ await BEDB.updateTodo({ ID:t.ID, Done:t.Done }); BEDB.cacheTodos(todos); }
+  catch(e){ t.Done = !t.Done; sortTodos(); renderTodos(); toast(friendlyError(e)); }
+}
+async function removeTodo(t, btn){
+  if (btn.dataset.c!=='1'){ btn.dataset.c='1'; btn.textContent='Delete?'; setTimeout(()=>{ btn.dataset.c=''; btn.textContent='✕'; },2500); return; }
+  const idx = todos.indexOf(t); todos.splice(idx,1); renderTodos();
+  try{ await BEDB.deleteTodo(t.ID); BEDB.cacheTodos(todos); }
+  catch(e){ todos.splice(idx,0,t); renderTodos(); toast(friendlyError(e)); }
+}
+$('#todoAdd').onclick = addTodo;
+$('#todoInput').addEventListener('keydown', e => { if (e.key==='Enter') addTodo(); });
+
+/* Profile photo */
+$('#photoBtn').onclick = () => $('#profileInput').click();
+$('#camBtn').onclick = () => $('#profileInput').click();
+$('#profileInput').onchange = async e => {
+  const file = e.target.files && e.target.files[0]; e.target.value='';
+  if (!file) return;
+  try{
+    const data = await resizeImage(file, 520, 0.85, true);
+    renderPhoto(data);
+    await BEDB.setProfilePhoto(data);
+    toast('Cantik! Photo saved ✓');
+  }catch(err){ toast(err.message==='bad image' ? 'Could not read that photo' : friendlyError(err)); }
+};
+
+/* Week strip */
+$('#wPrev').onclick = () => { weekStart = addDays(weekStart,-7); renderDateCard(); };
+$('#wNext').onclick = () => { weekStart = addDays(weekStart,7); renderDateCard(); };
+$('#wToday').onclick = () => selectDate(todayStr());
+async function selectDate(s){ await saveNow(); weekStart = mondayOf(s); loadDay(s); }
+
+/* =================================================================
+ *  LOAD / SAVE THE DAY
+ * ================================================================= */
+function render(){
+  renderDateCard(); renderTiles(); renderSection();
+}
+
+async function loadDay(date, withTodos){
+  const token = ++loadToken;
+  current = date;
+  const cached = BEDB.cachedDay(date);
+  day = cached ? Object.assign(blankDay(date), cached) : blankDay(date);
+  render();
+  status(cached ? '' : 'Loading…');
+  try{
+    let fresh;
+    if (withTodos){ const h = await BEDB.getHome(date); fresh = h.day; todos = h.todos||[]; renderTodos(); }
+    else fresh = await BEDB.getDay(date);
+    if (token!==loadToken) return;
+    if (dirty && dirtyDate===date){ day.meals = fresh.meals||[]; }
+    else { day = Object.assign(blankDay(date), fresh); }
+    render(); status('');
+  }catch(e){
+    if (token!==loadToken) return;
+    status(cached ? 'Offline — showing last saved copy' : friendlyError(e), true);
+    if ((e.message||'')==='WRONG_PIN'){ BEDB.disconnect(); showConnect(); }
+  }
+}
+
+function changed(){
+  dirty = true; dirtyDate = current;
+  pendingFields = {}; DAY_FIELDS.forEach(f => pendingFields[f] = day[f]);
+  BEDB.cacheDay(current, day);
+  renderTiles();
+  const f = FARDHU.filter(k=>day[k]).length; $('#fardhuCount').textContent = f+'/5';
+  status('Saving…');
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveNow, 900);
+}
+
+async function saveNow(){
+  clearTimeout(saveTimer);
+  if (!dirty) return;
+  const date = dirtyDate || current, fields = Object.assign({}, pendingFields);
+  dirty = false;
+  try{
+    await BEDB.saveDay(date, fields);
+    if (date===current) status('Saved ✓');
+    setTimeout(()=>{ if ($('#status').textContent==='Saved ✓') status(''); }, 1800);
+  }catch(e){ dirty = true; status(friendlyError(e), true); }
+}
+window.addEventListener('online', ()=>{ if (dirty) saveNow(); });
+document.addEventListener('visibilitychange', ()=>{ if (document.visibilityState==='hidden') saveNow(); });
+
+/* =================================================================
+ *  SECTION PAGES  (#prayer, #journal, #menu, #fitness, #finance, #vision)
+ * ================================================================= */
+let section = '';
+
+function route(){
+  const h = location.hash.replace('#','');
+  section = SECTIONS[h] ? h : '';
+  $('#home').classList.toggle('hidden', !!section);
+  $('#page').classList.toggle('hidden', !section);
+  if (section){ renderSection(); window.scrollTo(0,0); }
+  else { saveNow(); renderTiles(); }
+}
+window.addEventListener('hashchange', route);
+$$('[data-go]').forEach(b => b.onclick = () => { location.hash = b.dataset.go; });
+$('#backBtn').onclick = () => { if (history.length>1) history.back(); else location.hash=''; };
+
+function renderSection(){
+  if (!section) return;
+  $('#pageTitle').textContent = SECTIONS[section];
+  const d = parseYmd(current);
+  $('#pageDate').textContent = d.toLocaleDateString('ms-MY',{weekday:'long',day:'numeric',month:'long'}) + (isToday(current)?' · Hari ini':'');
+  $('#nextDay').disabled = isToday(current);
+  $$('[data-sec]').forEach(c => c.classList.toggle('hidden', c.dataset.sec!==section));
+  $('#kahfiCard').classList.toggle('hidden', !(section==='prayer' && isFriday(current)));
+  const noDates = section==='finance' || section==='vision';
+  $('.daynav').style.visibility = noDates ? 'hidden' : 'visible';
+
+  $$('[data-bool]').forEach(b => b.classList.toggle('on', !!day[b.dataset.bool]));
+  $('#fardhuCount').textContent = FARDHU.filter(k=>day[k]).length+'/5';
+  $('#qPages').value = Number(day.QuranPages)||0;
+  $('#mMins').value = Number(day.MoveMinutes)||0;
+  $$('[data-move]').forEach(b => b.classList.toggle('on', day.Movement===b.dataset.move));
+  $$('[data-mood]').forEach(b => b.classList.toggle('on', String(day.Mood)===b.dataset.mood));
+  $$('[data-stress]').forEach(b => b.classList.toggle('on', String(day.Stress)===b.dataset.stress));
+  $$('[data-text]').forEach(el => { if (document.activeElement!==el) el.value = day[el.dataset.text]||''; });
+  renderMeals();
+}
+
+$('#prevDay').onclick = () => selectDate(addDays(current,-1));
+$('#nextDay').onclick = () => { if (!isToday(current)) selectDate(addDays(current,1)); };
+
+/* Controls */
+$$('[data-bool]').forEach(b => b.onclick = () => {
+  const f = b.dataset.bool; day[f] = !day[f];
+  b.classList.toggle('on', day[f]);
+  if (day[f] && navigator.vibrate) navigator.vibrate(12);
+  changed();
+});
+function stepper(inputSel, minusSel, plusSel, field, step){
+  const inp = $(inputSel);
+  const set = v => { v = Math.max(0, Math.round(Number(v)||0)); inp.value = v; day[field] = v; changed(); };
+  $(minusSel).onclick = () => set((Number(inp.value)||0) - step);
+  $(plusSel).onclick = () => set((Number(inp.value)||0) + step);
+  inp.onchange = () => set(inp.value);
+}
+stepper('#qPages','#qMinus','#qPlus','QuranPages',1);
+stepper('#mMins','#mMinus','#mPlus','MoveMinutes',5);
+$$('[data-move]').forEach(b => b.onclick = () => {
+  day.Movement = day.Movement===b.dataset.move ? '' : b.dataset.move;
+  $$('[data-move]').forEach(x => x.classList.toggle('on', day.Movement===x.dataset.move)); changed();
+});
+$$('[data-mood]').forEach(b => b.onclick = () => {
+  day.Mood = String(day.Mood)===b.dataset.mood ? '' : Number(b.dataset.mood);
+  $$('[data-mood]').forEach(x => x.classList.toggle('on', String(day.Mood)===x.dataset.mood)); changed();
+});
+$$('[data-stress]').forEach(b => b.onclick = () => {
+  day.Stress = String(day.Stress)===b.dataset.stress ? '' : Number(b.dataset.stress);
+  $$('[data-stress]').forEach(x => x.classList.toggle('on', String(day.Stress)===x.dataset.stress)); changed();
+});
+$$('[data-text]').forEach(el => el.addEventListener('input', () => { day[el.dataset.text] = el.value; changed(); }));
+
+/* =================================================================
+ *  MENU (meals)
+ * ================================================================= */
+function renderMeals(){
+  const list = $('#mealList'); list.innerHTML = '';
+  const meals = day.meals||[];
+  const kcal = meals.reduce((a,m)=>a+(Number(m.Calories)||0),0);
+  $('#kcalTotal').textContent = kcal.toLocaleString('en-MY')+' kcal';
+  if (!meals.length){ list.innerHTML = '<div class="empty">Belum ada makanan direkod.</div>'; return; }
+  meals.forEach(m => {
+    const b = document.createElement('button'); b.className = 'meal';
+    const th = document.createElement('div'); th.className = 'thumb';
+    if (m.Thumb) th.style.backgroundImage = 'url("'+m.Thumb+'")'; else th.textContent = '🍽';
+    const info = document.createElement('div'); info.className='mi';
+    const n = document.createElement('div'); n.className='mn'; n.textContent = m.Name || '(no name)';
+    const meta = document.createElement('div'); meta.className='mm'; meta.textContent = [m.MealType, m.Time].filter(Boolean).join(' · ');
+    info.append(n, meta);
+    const k = document.createElement('div'); k.className='mk';
+    k.innerHTML = (m.Calories!==''&&m.Calories!=null ? Number(m.Calories).toLocaleString('en-MY') : '—') + ' <small>kcal</small>';
+    b.append(th, info, k); b.onclick = () => openMeal(m);
+    list.appendChild(b);
+  });
+}
+
+let editing = null, photoData = null, thumbData = null, removePhoto = false, calSource = '';
+function guessMealType(){ const h = new Date().getHours(); return h<11?'Sarapan':h<15?'Lunch':h<18?'Minum petang':h<22?'Dinner':'Snack'; }
+function setMealType(t){ $$('[data-type]').forEach(c => c.classList.toggle('on', c.dataset.type===t)); }
+function getMealType(){ const c = $('[data-type].on'); return c ? c.dataset.type : ''; }
+$$('[data-type]').forEach(c => c.onclick = () => setMealType(c.dataset.type));
+
+function setPhotoPreview(src){
+  const drop = $('#photoDrop');
+  drop.style.backgroundImage = src ? 'url("'+src+'")' : '';
+  drop.classList.toggle('has', !!src);
+  const old = drop.querySelector('.photo-x'); if (old) old.remove();
+  if (src){
+    const x = document.createElement('span'); x.className = 'photo-x'; x.textContent = '✕';
+    x.onclick = ev => { ev.stopPropagation(); photoData=null; thumbData=null; removePhoto=!!(editing&&editing.PhotoId); setPhotoPreview(null); };
+    drop.appendChild(x);
+  }
+}
+function openMeal(m){
+  editing = m || null; photoData = null; thumbData = null; removePhoto = false;
+  calSource = m ? (m.CalSource||'') : '';
+  $('#mealTitle').textContent = m ? 'Edit food' : 'Add food';
+  setMealType(m ? m.MealType : guessMealType());
+  $('#mName').value = m ? (m.Name||'') : '';
+  $('#mTime').value = m ? (m.Time||'') : new Date().toTimeString().slice(0,5);
+  $('#mDesc').value = m ? (m.Description||'') : '';
+  $('#mKcal').value = m && m.Calories!=='' && m.Calories!=null ? m.Calories : '';
+  $('#aiBox').classList.add('hidden');
+  if (m && m.CalNote){ $('#aiBox').textContent = m.CalNote; $('#aiBox').classList.remove('hidden'); }
+  setPhotoPreview(m && m.Thumb ? m.Thumb : null);
+  $('#mealDelete').classList.toggle('hidden', !m);
+  $('#mealVeil').classList.remove('hidden');
+}
+function closeMeal(){ $('#mealVeil').classList.add('hidden'); editing=null; }
+$('#addMeal').onclick = () => openMeal(null);
+$('#mealCancel').onclick = closeMeal;
+$('#mealVeil').onclick = e => { if (e.target.id==='mealVeil') closeMeal(); };
+
+$('#photoDrop').onclick = async () => {
+  if (editing && editing.PhotoId && !photoData && !removePhoto){
+    $('#viewerImg').src = editing.Thumb || ''; $('#viewer').classList.remove('hidden');
+    try{ $('#viewerImg').src = await BEDB.getPhoto(editing.PhotoId); }catch(e){}
+    return;
+  }
+  $('#photoInput').click();
+};
+$('#photoInput').onchange = async e => {
+  const file = e.target.files && e.target.files[0]; e.target.value = '';
+  if (!file) return;
+  try{ photoData = await resizeImage(file, 1024, 0.8); thumbData = await resizeImage(file, 160, 0.6); removePhoto = false; setPhotoPreview(photoData); }
+  catch(err){ toast('Could not read that photo'); }
+};
+$('#viewerClose').onclick = () => $('#viewer').classList.add('hidden');
+
+function resizeImage(file, max, quality, square){
+  return new Promise((resolve, reject) => {
+    const img = new Image(); const url = URL.createObjectURL(file);
+    img.onload = () => {
+      let sw = img.naturalWidth, sh = img.naturalHeight, sx = 0, sy = 0;
+      if (square){ const m = Math.min(sw, sh); sx = (sw-m)/2; sy = (sh-m)/2; sw = sh = m; }
+      const s = Math.min(1, max / Math.max(sw, sh));
+      const w = Math.round(sw*s), h = Math.round(sh*s);
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const ctx = c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,w,h); ctx.drawImage(img,sx,sy,sw,sh,0,0,w,h);
+      URL.revokeObjectURL(url); resolve(c.toDataURL('image/jpeg', quality));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('bad image')); };
+    img.src = url;
+  });
+}
+
+$('#aiBtn').onclick = async () => {
+  const name = $('#mName').value.trim(), desc = $('#mDesc').value.trim();
+  if (!name && !desc && !photoData){ toast('Tulis nama makanan atau ambil gambar dulu'); return; }
+  const btn = $('#aiBtn'); const label = btn.innerHTML;
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span>';
+  try{
+    let photo = photoData;
+    if (!photo && editing && editing.PhotoId && !removePhoto){ try{ photo = await BEDB.getPhoto(editing.PhotoId); }catch(e){} }
+    const r = await BEDB.estimateCalories({ name, description: desc, photo });
+    $('#mKcal').value = r.calories; calSource = 'AI';
+    const box = $('#aiBox'); box.innerHTML = '';
+    const head = document.createElement('div');
+    head.innerHTML = '<b>≈ '+r.calories+' kcal</b>' + (r.low&&r.high ? ' &nbsp;<span style="color:var(--muted)">('+r.low+'–'+r.high+')</span>' : '');
+    box.appendChild(head);
+    if (r.items && r.items.length){ const ul = document.createElement('ul'); r.items.forEach(it => { const li=document.createElement('li'); li.textContent = it.item+' — '+Math.round(it.kcal)+' kcal'; ul.appendChild(li); }); box.appendChild(ul); }
+    if (r.note){ const n=document.createElement('div'); n.className='note'; n.textContent=r.note; box.appendChild(n); }
+    const disc=document.createElement('div'); disc.style.cssText='font-size:11px;color:var(--muted);margin-top:6px';
+    disc.textContent='AI estimate only — adjust the number if you know better.'; box.appendChild(disc);
+    box.classList.remove('hidden');
+  }catch(e){ toast(friendlyError(e), 4500); }
+  finally{ btn.disabled = false; btn.innerHTML = label; }
+};
+$('#mKcal').addEventListener('input', () => { calSource = calSource==='AI' ? 'AI (edited)' : (calSource||'Manual'); });
+
+$('#mealSave').onclick = async () => {
+  const name = $('#mName').value.trim();
+  if (!name){ toast('Please isi nama makanan'); $('#mName').focus(); return; }
+  const aiBox = $('#aiBox');
+  const meal = { Date: current, Time: $('#mTime').value, MealType: getMealType(), Name: name,
+    Description: $('#mDesc').value.trim(), Calories: $('#mKcal').value,
+    CalSource: $('#mKcal').value ? (calSource||'Manual') : '',
+    CalNote: aiBox.classList.contains('hidden') ? '' : aiBox.innerText.replace(/\s+\n/g,'\n').trim() };
+  if (photoData){ meal.photo = photoData; meal.thumb = thumbData; }
+  const btn = $('#mealSave'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Saving…';
+  try{
+    let saved;
+    if (editing){ meal.ID = editing.ID; if (removePhoto) meal.removePhoto = true; saved = await BEDB.updateMeal(meal); }
+    else saved = await BEDB.addMeal(meal);
+    day.meals = (day.meals||[]).filter(m => m.ID!==saved.ID).concat([saved]).sort((a,b)=>String(a.Time).localeCompare(String(b.Time)));
+    BEDB.cacheDay(current, day); renderMeals(); renderTiles(); closeMeal(); toast('Saved ✓');
+  }catch(e){ toast(friendlyError(e), 4000); }
+  finally{ btn.disabled = false; btn.textContent = 'Save'; }
+};
+$('#mealDelete').onclick = async () => {
+  if (!editing) return;
+  const btn = $('#mealDelete');
+  if (btn.dataset.confirm!=='1'){ btn.dataset.confirm='1'; btn.textContent='Tap again to delete'; setTimeout(()=>{btn.dataset.confirm='';btn.textContent='Delete';},3000); return; }
+  btn.disabled = true;
+  try{
+    await BEDB.deleteMeal(editing.ID);
+    day.meals = (day.meals||[]).filter(m => m.ID!==editing.ID);
+    BEDB.cacheDay(current, day); renderMeals(); renderTiles(); closeMeal(); toast('Deleted');
+  }catch(e){ toast(friendlyError(e), 4000); }
+  finally{ btn.disabled=false; btn.dataset.confirm=''; btn.textContent='Delete'; }
+};
+
+/* =================================================================
+ *  SETTINGS, INSTALL, CONNECT
+ * ================================================================= */
+let installEvent = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; $('#installBtn').classList.remove('hidden'); });
+$('#installBtn').onclick = async () => { if (!installEvent) return; installEvent.prompt(); await installEvent.userChoice; installEvent=null; $('#installBtn').classList.add('hidden'); };
+
+$('#openSettings').onclick = () => { $('#sName').value = pref('be_name','Rozlinda'); $('#sBadge').value = pref('be_badge','Kun fa yakun'); $('#setVeil').classList.remove('hidden'); };
+$('#setVeil').onclick = e => { if (e.target.id==='setVeil') $('#setVeil').classList.add('hidden'); };
+$('#setSave').onclick = () => { setPref('be_name', $('#sName').value.trim()||'Rozlinda'); setPref('be_badge', $('#sBadge').value.trim()||'Kun fa yakun'); renderHello(); $('#setVeil').classList.add('hidden'); };
+$('#disconnect').onclick = () => { BEDB.disconnect(); $('#setVeil').classList.add('hidden'); showConnect(); };
+
+function showConnect(){ $('#app').classList.add('hidden'); $('#connect').classList.remove('hidden'); }
+async function showApp(){
+  $('#connect').classList.add('hidden'); $('#app').classList.remove('hidden');
+  renderHello();
+  todos = BEDB.cachedTodos(); renderTodos();
+  const photo = BEDB.cachedProfilePhoto(); renderPhoto(photo);
+  route();
+  loadDay(todayStr(), true);
+  if (!photo){ try{ const p = await BEDB.getProfilePhoto(); if (p) renderPhoto(p); }catch(e){} }
+}
+
+$('#cGo').onclick = async () => {
+  const url = $('#cUrl').value.trim(), pin = $('#cPin').value.trim();
+  if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)){ $('#cMsg').textContent='URL should start with https://script.google.com/ and end with /exec'; $('#cMsg').classList.add('err'); return; }
+  $('#cMsg').classList.remove('err'); $('#cMsg').textContent = 'Connecting…';
+  try{ await BEDB.connect(url, pin); $('#cMsg').textContent=''; showApp(); }
+  catch(e){ $('#cMsg').classList.add('err'); $('#cMsg').textContent = e.message==='WRONG_PIN' ? 'PIN salah — try again' : friendlyError(e); }
+};
+
+// Refresh greeting & to-dos when you come back to the app
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState==='visible' && BEDB.isConnected()){
+    renderHello();
+    if (!section) loadDay(current, true);
+  }
+});
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+BEDB.isConnected() ? showApp() : showConnect();
+</script>
+</body>
+</html>
