@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BE. — And so it becomes</title>
 <meta name="description" content="BE. — And so it becomes. My daily life journal.">
-<meta name="theme-color" content="#fbf1f3">
+<meta name="theme-color" content="#1c2238">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -30,101 +30,137 @@
   .wrap{max-width:560px;margin:0 auto;padding:0 16px}
   .hidden{display:none!important}
 
-  /* ---------- Top bar ---------- */
+  /* ---------- HOME: magical night theme ---------- */
+  body.night{color:#f2ebe3;background:transparent}
+  html:has(body.night){background:#fbeef1}
+  .home-bg{position:absolute;left:-16px;right:-16px;top:calc(-1 * env(safe-area-inset-top));bottom:calc(-28px - env(safe-area-inset-bottom));z-index:0;background:
+    radial-gradient(60% 18% at 90% calc(150vw + 260px), rgba(240,163,182,.35), rgba(240,163,182,0) 70%),
+    linear-gradient(180deg,var(--sky-end,#1c2238) 0,var(--sky-end,#1c2238) 105vw,var(--sky-mid,#3e3f4c) 140vw,#8a838c 165vw,#b8adb3 190vw,#ead3da 225vw,#f7dfe6 280vw,#fbeef1 100%)}
+
+  body.night{--gold:#f0a3b6;--gold2:#c9a3aa;--glass:rgba(255,255,255,.08);--gline:rgba(220,184,120,.18);--ntext:#f2ebe3;--nmuted:#c4b7c2}
+  #home{position:relative}
+  .sky{position:absolute;left:-16px;right:-16px;top:calc(-1 * env(safe-area-inset-top));height:min(150vw,840px);z-index:0;
+    background:url("bg-night.jpg") center top/cover no-repeat}
+  .sky::before{content:'';position:absolute;inset:0 0 auto 0;height:120px;background:linear-gradient(to bottom,rgba(0,0,0,.28),rgba(0,0,0,0))}
+  body.night .logo{text-shadow:0 1px 8px rgba(0,0,0,.3)}
+  .sky{-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 97%);mask-image:linear-gradient(to bottom,#000 62%,transparent 97%)}
+  #home>*:not(.sky):not(.home-bg){position:relative;z-index:1}
+  .hello h1,.hello .line,.hello .salam{text-shadow:0 1px 10px rgba(0,0,0,.35)}
+  #home.light-sky .hello h1{color:#2d2d30;text-shadow:0 1px 12px rgba(255,255,255,.6)}
+  #home.light-sky .hello .line,#home.light-sky .hello .salam{color:#4a4a4e;text-shadow:0 1px 10px rgba(255,255,255,.6)}
+  #home.light-sky .logo{color:#2d2d30}
+  #home.light-sky .icon-btn.glass{color:#2d2d30;background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.7)}
+  #home.light-sky .hello .tag{color:var(--mauve)}
+  .bg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .bg-item{position:relative;aspect-ratio:2/3;border-radius:12px;background:var(--soft) center/cover no-repeat;border:2px solid transparent;overflow:hidden}
+  .bg-item.sel{border-color:var(--ink);box-shadow:0 0 0 2px #fff inset}
+  .bg-item.sel::after{content:'✓';position:absolute;left:6px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;display:grid;place-items:center}
+  .bg-item .bx{position:absolute;right:4px;top:4px;width:22px;height:22px;border-radius:50%;background:rgba(43,43,45,.65);color:#fff;font-size:11px;display:grid;place-items:center}
+  .bg-add{aspect-ratio:2/3;border-radius:12px;border:1.5px dashed var(--dusty);display:grid;place-items:center;color:var(--mauve);font-size:12px;text-align:center;line-height:1.3;background:var(--soft)}
+  .bg-add b{display:block;font-size:24px;font-weight:400}
+  input[type=range]{width:100%;accent-color:var(--ink)}
   .topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 2px 4px}
   .logo{font-family:var(--serif);font-weight:700;font-size:28px;letter-spacing:.5px}
   .logo i{font-style:normal;color:var(--pink)}
+  body.night .logo{color:#f2ebe3}
+  body.night .logo i{color:var(--gold)}
   .icon-btn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--card);box-shadow:var(--shadow);flex:none}
   .icon-btn svg{width:19px;height:19px}
   .icon-btn:disabled{opacity:.3}
+  .icon-btn.glass{background:rgba(255,255,255,.1);color:#f2ebe3;box-shadow:none;border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(10px)}
 
-  /* ---------- Hero: photo + greeting ---------- */
-  .hero{position:relative;padding:8px 0 6px;text-align:center}
-  .hero-bg{position:absolute;left:-30px;right:-30px;top:-10px;height:250px;z-index:0;
-    background:radial-gradient(60% 60% at 70% 40%, rgba(247,198,210,.9), rgba(247,198,210,0) 70%),
-               radial-gradient(45% 50% at 20% 70%, rgba(201,163,170,.35), rgba(201,163,170,0) 70%)}
-  .photo-wrap{position:relative;z-index:1;width:200px;height:200px;margin:4px auto 0}
-  .blob{position:absolute;inset:0;border-radius:42% 58% 62% 38% / 44% 40% 60% 56%;
-    background:linear-gradient(135deg,var(--rose),var(--dusty));padding:7px;animation:morph 12s ease-in-out infinite;box-shadow:0 16px 40px rgba(165,124,130,.35)}
-  .blob-in{width:100%;height:100%;border-radius:inherit;background:var(--soft) center/cover no-repeat;display:grid;place-items:center;
-    color:var(--mauve);font-size:13px;text-align:center;padding:20px;overflow:hidden}
-  .blob-in.has{color:transparent}
-  @keyframes morph{0%,100%{border-radius:42% 58% 62% 38% / 44% 40% 60% 56%}50%{border-radius:58% 42% 40% 60% / 55% 58% 42% 45%}}
-  .orb{position:absolute;border-radius:50%;z-index:2}
-  .orb.a{width:20px;height:20px;left:-6px;top:38px;background:radial-gradient(circle at 35% 30%,#6b6b6e,var(--ink-deep))}
-  .orb.b{width:26px;height:26px;right:-8px;top:18px;background:radial-gradient(circle at 35% 30%,#ffd6df,var(--pink))}
-  .orb.c{width:14px;height:14px;right:4px;bottom:26px;background:radial-gradient(circle at 35% 30%,#6b6b6e,var(--ink-deep))}
-  .orb.d{width:16px;height:16px;left:10px;bottom:16px;background:radial-gradient(circle at 35% 30%,#ffe3ea,var(--dusty))}
-  .badge{position:absolute;z-index:3;left:-44px;bottom:16px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);
-    border-radius:14px;padding:7px 11px;font-size:11.5px;line-height:1.25;text-align:left;box-shadow:var(--shadow)}
-  .badge b{font-family:var(--serif);font-size:14px;display:block}
-  .cam{position:absolute;z-index:3;right:8px;bottom:6px;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;box-shadow:var(--shadow)}
-  .cam svg{width:17px;height:17px}
-  .hello{position:relative;z-index:1;margin-top:14px}
-  .hello .salam{font-size:13px;color:var(--grey);letter-spacing:.4px}
-  .hello h1{font-family:var(--serif);font-weight:600;font-size:46px;line-height:1;margin:4px 0 6px}
-  .hello .line{font-size:13.5px;color:var(--grey)}
-  .hello .tag{font-family:var(--serif);font-style:italic;color:var(--mauve);font-size:18px;margin-top:2px}
+  .hello{padding-top:min(112vw,630px);text-align:left;padding-left:4px}
+  .hello .salam{font-size:13px;color:var(--nmuted);letter-spacing:.6px}
+  .hello h1{font-family:var(--serif);font-weight:600;font-size:48px;line-height:1;margin:2px 0 6px;color:#fff}
+  .hello .line{font-size:13.5px;color:#d9d0c7}
+  .hello .tag{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:18px;margin-top:2px}
 
-  /* ---------- Cards ---------- */
+  /* Swipe cards */
+  .carousel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:20px -16px 0;padding:4px 16px 30px;scroll-padding:0 16px;scrollbar-width:none}
+  .carousel::-webkit-scrollbar{display:none}
+  .scard{flex:0 0 76%;max-width:340px;height:220px;border-radius:26px;padding:20px;position:relative;overflow:hidden;scroll-snap-align:start;
+    display:flex;flex-direction:column;align-items:flex-start;text-align:left;color:#2b2b2d;box-shadow:0 10px 22px rgba(58,58,60,.22)}
+  .scard::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(15,12,12,.78) 0%,rgba(15,12,12,.35) 38%,rgba(15,12,12,0) 62%);z-index:0}
+  .scard .deco{display:none}
+  .scard>div{position:relative;z-index:1}
+  .sc-t{font-family:var(--serif);font-weight:600;font-size:36px;line-height:1;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+  .sc-s{font-size:12.5px;margin-top:5px;color:rgba(255,255,255,.85)}
+  .sc-chip{order:-1;margin-bottom:auto;background:rgba(255,255,255,.78);backdrop-filter:blur(6px);border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:600;color:#2b2b2d}
+  .scard.journal{background:#cfd8d3 url("card-journal.jpg") center/cover}
+  .scard.fitness{background:#d9dccf url("card-fitness.jpg") center/cover}
+  .scard.menu{background:#d8cfc6 url("card-menu.jpg") center/cover}
+  .scard.finance{background:#e9dfcf url("card-finance.jpg") center/cover}
+  .cdots{display:flex;justify-content:center;gap:6px;margin:-12px 0 18px}
+  .cdots span{width:6px;height:6px;border-radius:9px;background:rgba(255,255,255,.25);transition:.2s}
+  .cdots span.on{width:20px;background:var(--gold)}
+
+  /* Prayer card */
+  .prayer-card{display:flex;align-items:center;gap:14px;width:100%;text-align:left;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#4a4a4e,#2d2d30);border:1px solid rgba(255,255,255,.06);box-shadow:0 12px 28px rgba(58,58,60,.28);border-radius:24px;padding:18px;margin-bottom:12px;color:var(--ntext)}
+  .pglow{position:absolute;right:-50px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(240,163,182,.35),rgba(240,163,182,0) 70%)}
+  .pc-ic{width:52px;height:52px;border-radius:16px;background:rgba(240,163,182,.14);color:var(--gold);display:grid;place-items:center;flex:none}
+  .pc-ic svg{width:26px;height:26px}
+  .pc-body{flex:1}
+  .pc-t{font-family:var(--serif);font-size:28px;font-weight:600;line-height:1}
+  .pc-s{font-size:12.5px;color:var(--nmuted);margin-top:4px}
+  .pips{display:flex;gap:5px;margin-top:10px}
+  .pips span{width:22px;height:6px;border-radius:9px;background:rgba(255,255,255,.12)}
+  .pips span.on{background:var(--gold)}
+  .pc-arrow{width:42px;height:42px;border-radius:50%;background:var(--gold);color:#1a1919;display:grid;place-items:center;font-size:18px;flex:none;position:relative}
+
+  /* Glass cards (date, to do) */
+  .gcard{--ntext:#3a3a3c;--nmuted:#9b8e92;background:rgba(255,255,255,.88);box-shadow:0 8px 24px rgba(165,124,130,.15);border:1px solid rgba(255,255,255,.6);backdrop-filter:blur(14px);border-radius:24px;padding:16px;margin-bottom:12px;color:var(--ntext)}
+  .gcard h2{font-family:var(--serif);font-weight:600;font-size:24px;margin:0;display:flex;align-items:baseline;justify-content:space-between}
+  .gcard h2 small{font-family:var(--sans);font-size:12px;color:var(--nmuted);font-weight:500}
+  .gcard .sub{color:var(--nmuted)}
+  .dtop{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-bottom:12px}
+  .dtop .dday{font-family:var(--serif);font-size:26px;font-weight:600;line-height:1.05}
+  .dtop .dfull{font-size:12.5px;color:var(--nmuted)}
+  .dtop .hijri{font-size:12px;color:var(--gold);text-align:right;font-weight:500}
+  .week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+  .week button{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;color:var(--nmuted)}
+  .week button i{font-style:normal;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--ntext);background:rgba(255,255,255,.06);transition:.15s}
+  .week button.today i{box-shadow:inset 0 0 0 1.5px var(--gold)}
+  .week button.sel i{background:var(--gold);color:#1a1919;box-shadow:none}
+  .week button:disabled{opacity:.3}
+  .weeknav{display:flex;justify-content:space-between;margin-top:10px;font-size:12px}
+  .weeknav button{color:var(--gold);font-weight:500}
+
+  .todo-add{display:flex;gap:8px;margin-bottom:6px}
+  .todo-add input{flex:1}
+  .todo-add button{width:46px;border-radius:14px;background:var(--gold);color:#1a1919;font-size:22px}
+  .field.dark{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);color:var(--ntext)}
+  .field.dark::placeholder{color:var(--nmuted)}
+  .field.dark:focus{border-color:var(--gold)}
+  .todo{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.06)}
+  .todo:first-child{border-top:none}
+  .tick{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--gold2);flex:none;display:grid;place-items:center;color:#1a1919;font-size:13px;margin-top:1px;transition:.15s}
+  .todo.done .tick{background:var(--gold);border-color:var(--gold)}
+  .todo.done .tick::after{content:'✓'}
+  .todo .tt{flex:1;padding-top:2px;word-break:break-word}
+  .todo.done .tt{text-decoration:line-through;color:var(--nmuted)}
+  .todo .del{color:var(--nmuted);font-size:15px;padding:2px 4px}
+  .empty{color:var(--muted);font-size:13px;padding:6px 0 2px}
+  body.night .empty{color:var(--nmuted)}
+  .footer{text-align:center;font-family:var(--serif);font-style:italic;color:var(--mauve);margin:20px 0 4px;font-size:17px}
+  body.night .footer{color:var(--gold)}
+
+  .gcard .week button i{background:#fbeef1;color:#3a3a3c}
+  .gcard .week button.sel i{background:#3a3a3c;color:#fff}
+  .gcard .week button.today i{box-shadow:inset 0 0 0 2px var(--pink)}
+  .gcard .dtop .hijri,.gcard .weeknav button{color:var(--mauve)}
+  .gcard .todo-add button{background:#3a3a3c;color:#fff}
+  .gcard .field.dark{background:#fff;border-color:var(--line);color:#3a3a3c}
+  .gcard .field.dark::placeholder{color:#b3a6aa}
+  .gcard .todo{border-top-color:#f6e7eb}
+  .gcard .todo .tick{color:#fff}
+  .cdots span{background:rgba(255,255,255,.35)}
+  body.night .footer{color:var(--mauve)}
+  /* ---------- Section page cards (rose theme) ---------- */
   .card{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
   .card h2{font-family:var(--serif);font-weight:600;font-size:23px;margin:0;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
   .card h2 small{font-family:var(--sans);font-size:12px;color:var(--muted);font-weight:500}
   .sub{font-size:12px;color:var(--muted);margin:2px 0 12px}
-
-  /* Date card */
-  .datecard{margin-top:18px}
-  .dtop{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-bottom:12px}
-  .dtop .dday{font-family:var(--serif);font-size:25px;font-weight:600;line-height:1.05}
-  .dtop .dfull{font-size:12.5px;color:var(--grey)}
-  .dtop .hijri{font-size:12px;color:var(--mauve);text-align:right;font-weight:500}
-  .week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
-  .week button{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;color:var(--grey)}
-  .week button i{font-style:normal;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--ink);background:var(--soft);transition:.15s}
-  .week button.today i{box-shadow:inset 0 0 0 2px var(--pink)}
-  .week button.sel i{background:var(--ink);color:#fff;box-shadow:none}
-  .week button:disabled{opacity:.35}
-  .weeknav{display:flex;justify-content:space-between;margin-top:10px;font-size:12px;color:var(--mauve)}
-  .weeknav button{color:var(--mauve);font-weight:500}
-
-  /* To do */
-  .todo-add{display:flex;gap:8px;margin-bottom:6px}
-  .todo-add input{flex:1}
-  .todo-add button{width:46px;border-radius:14px;background:var(--ink);color:#fff;font-size:22px}
-  .todo{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid var(--soft)}
-  .todo:first-child{border-top:none}
-  .tick{width:24px;height:24px;border-radius:50%;border:2px solid var(--dusty);flex:none;display:grid;place-items:center;color:#fff;font-size:13px;margin-top:1px;transition:.15s}
-  .todo.done .tick{background:var(--pink);border-color:var(--pink)}
-  .todo.done .tick::after{content:'✓'}
-  .todo .tt{flex:1;padding-top:2px;word-break:break-word}
-  .todo.done .tt{text-decoration:line-through;color:var(--muted)}
-  .todo .del{color:var(--dusty);font-size:15px;padding:2px 4px}
-  .empty{color:var(--muted);font-size:13px;padding:6px 0 2px}
-
-  /* Section tiles */
-  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-  .tile{position:relative;background:var(--card);border-radius:var(--r);padding:16px;text-align:left;box-shadow:var(--shadow);min-height:128px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
-  .tile .ic{width:42px;height:42px;border-radius:14px;background:var(--soft);display:grid;place-items:center;color:var(--mauve)}
-  .tile .ic svg{width:22px;height:22px}
-  .tile .tn{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.05;margin-top:12px}
-  .tile .ts{font-size:12px;color:var(--muted);margin-top:3px}
-  .tile .arrow{position:absolute;right:14px;top:16px;color:var(--dusty);font-size:18px}
-  .tile.feature{grid-column:1/-1;background:var(--ink);color:#fff;min-height:150px}
-  .tile.feature .ic{background:rgba(247,198,210,.16);color:var(--rose)}
-  .tile.feature .tn{font-size:30px}
-  .tile.feature .ts{color:#d5c7ca}
-  .tile.feature .arrow{width:44px;height:44px;border-radius:50%;background:var(--pink);color:var(--ink);display:grid;place-items:center;top:auto;bottom:16px;right:16px;font-size:18px}
-  .tile.feature .glow{position:absolute;right:-40px;top:-50px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(240,163,182,.45),rgba(240,163,182,0) 70%)}
-  .tile.wide{grid-column:1/-1;background:linear-gradient(120deg,var(--rose),#f9dbe2);min-height:112px}
-  .tile.wide .ic{background:rgba(255,255,255,.6)}
-  .tile.wide .ts{color:var(--mauve)}
-  .pips{display:flex;gap:5px;margin-top:10px}
-  .pips span{width:22px;height:6px;border-radius:9px;background:rgba(255,255,255,.18)}
-  .pips span.on{background:var(--pink)}
-  .soon{display:inline-block;font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;background:var(--soft);color:var(--mauve);padding:3px 8px;border-radius:99px;margin-top:6px;font-weight:600}
-  .tile.wide .soon{background:rgba(255,255,255,.7)}
-
-  .footer{text-align:center;font-family:var(--serif);font-style:italic;color:var(--mauve);margin:20px 0 4px;font-size:17px}
 
   /* ---------- Section page ---------- */
   .pagehead{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 10px;display:flex;align-items:center;gap:10px}
@@ -159,7 +195,7 @@
   .stepper .unit{color:var(--muted);font-size:13px}
 
   /* Inputs */
-  .field{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;background:var(--card);outline:none;transition:border .15s}
+  .field{color:var(--ink);width:100%;border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;background:var(--card);outline:none;transition:border .15s}
   .field:focus{border-color:var(--dusty)}
   textarea.field{resize:vertical;min-height:84px}
   .stack>*+*{margin-top:8px}
@@ -196,7 +232,7 @@
 
   /* Bottom sheet */
   .veil{position:fixed;inset:0;background:rgba(43,43,45,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
-  .sheet{background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));animation:up .22s ease}
+  .sheet{color:var(--ink);background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));animation:up .22s ease}
   @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
   .grab{width:42px;height:4px;border-radius:9px;background:var(--line);margin:4px auto 12px}
   .sheet h3{font-family:var(--serif);font-size:27px;margin:0 0 4px;font-weight:600}
@@ -242,33 +278,67 @@
 
 <!-- =================== HOME / DASHBOARD =================== -->
 <section id="home">
+  <div class="home-bg" aria-hidden="true"></div>
+  <div class="sky" aria-hidden="true"></div>
+
   <div class="topbar">
     <div class="logo">BE<i>.</i></div>
-    <button class="icon-btn" id="openSettings" aria-label="Settings">
+    <button class="icon-btn glass" id="openSettings" aria-label="Settings">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>
     </button>
   </div>
 
-  <!-- 1 + 2: Greeting & my picture -->
-  <div class="hero">
-    <div class="hero-bg"></div>
-    <div class="photo-wrap">
-      <span class="orb a"></span><span class="orb b"></span><span class="orb c"></span><span class="orb d"></span>
-      <button class="blob" id="photoBtn" aria-label="Change my photo"><div class="blob-in" id="photoIn">Tap to add<br>your photo</div></button>
-      <div class="badge"><b id="badgeTop">Kun fa yakun</b><span id="badgeSub">✦ BE.</span></div>
-      <button class="cam" id="camBtn" aria-label="Change photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
-      <input type="file" id="profileInput" accept="image/*" class="hidden">
-    </div>
-    <div class="hello">
-      <div class="salam">Assalamualaikum,</div>
-      <h1 id="helloName">Rozlinda</h1>
-      <div class="line" id="helloLine"></div>
-      <div class="tag">And so it becomes.</div>
-    </div>
+  <!-- 1: Greeting over the universe -->
+  <div class="hello">
+    <div class="salam">Assalamualaikum,</div>
+    <h1 id="helloName">Rozlinda</h1>
+    <div class="line" id="helloLine"></div>
+    <div class="tag">And so it becomes.</div>
   </div>
 
-  <!-- 3: Day & dates -->
-  <section class="card datecard">
+  <!-- 2: Swipe cards -->
+  <div class="carousel" id="carousel">
+    <button class="scard journal" data-go="journal">
+      <svg class="deco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/></svg>
+      <div class="sc-t">Journal</div>
+      <div class="sc-s">Mood · Syukur · Catatan</div>
+      <div class="sc-chip" id="tJournal">Tulis hari ini</div>
+    </button>
+    <button class="scard fitness" data-go="fitness">
+      <svg class="deco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M3 16c2 0 2-1.5 4-1.5S9 16 11 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 2-1.5"/><path d="M3 20c2 0 2-1.5 4-1.5S9 20 11 20s2-1.5 4-1.5 2 1.5 4 1.5"/><circle cx="15" cy="6" r="2"/><path d="M6 12l4-3 3 2 2-2"/></svg>
+      <div class="sc-t">Fitness</div>
+      <div class="sc-s">Swim · Walk · Gym · Yoga</div>
+      <div class="sc-chip" id="tFitness">Gerak badan</div>
+    </button>
+    <button class="scard menu" data-go="menu">
+      <svg class="deco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/></svg>
+      <div class="sc-t">Menu</div>
+      <div class="sc-s">Makan hari ini</div>
+      <div class="sc-chip" id="tMenu">Belum rekod</div>
+    </button>
+    <button class="scard finance" data-go="finance">
+      <svg class="deco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.3"/></svg>
+      <div class="sc-t">Finance</div>
+      <div class="sc-s">Debt-free, one step at a time</div>
+      <div class="sc-chip">Coming soon</div>
+    </button>
+  </div>
+  <div class="cdots" id="cdots"><span class="on"></span><span></span><span></span><span></span></div>
+
+  <!-- 3: Prayer (separate) -->
+  <button class="prayer-card" data-go="prayer">
+    <span class="pglow"></span>
+    <div class="pc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M17 4l.6 1.4L19 6l-1.4.6L17 8l-.6-1.4L15 6l1.4-.6z"/></svg></div>
+    <div class="pc-body">
+      <div class="pc-t">Prayer</div>
+      <div class="pc-s" id="tPrayer">Solat · Sunat · Al-Quran</div>
+      <div class="pips" id="pips"><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <span class="pc-arrow">→</span>
+  </button>
+
+  <!-- 4: Day & dates -->
+  <section class="gcard datecard">
     <div class="dtop">
       <div><div class="dday" id="hDay"></div><div class="dfull" id="hFull"></div></div>
       <div class="hijri" id="hHijri"></div>
@@ -277,55 +347,16 @@
     <div class="weeknav"><button id="wPrev">‹ Minggu lepas</button><button id="wToday">Hari ini</button><button id="wNext">Minggu depan ›</button></div>
   </section>
 
-  <!-- 4: To do list -->
-  <section class="card">
+  <!-- 5: To do list -->
+  <section class="gcard">
     <h2>To Do <small id="todoCount"></small></h2>
     <div class="sub">Satu-satu. Bismillah.</div>
     <div class="todo-add">
-      <input id="todoInput" class="field" placeholder="+ Tambah tugasan…" maxlength="300" enterkeyhint="done">
+      <input id="todoInput" class="field dark" placeholder="+ Tambah tugasan…" maxlength="300" enterkeyhint="done">
       <button id="todoAdd" aria-label="Add">+</button>
     </div>
     <div id="todoList"></div>
   </section>
-
-  <!-- 5: Section cards -->
-  <div class="tiles">
-    <button class="tile feature" data-go="prayer">
-      <span class="glow"></span>
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M17 4l.6 1.4L19 6l-1.4.6L17 8l-.6-1.4L15 6l1.4-.6z"/></svg></div>
-      <div>
-        <div class="tn">Prayer</div>
-        <div class="ts" id="tPrayer">Solat · Sunat · Al-Quran</div>
-        <div class="pips" id="pips"><span></span><span></span><span></span><span></span><span></span></div>
-      </div>
-      <span class="arrow">→</span>
-    </button>
-    <button class="tile" data-go="journal">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/></svg></div>
-      <div><div class="tn">Journal</div><div class="ts" id="tJournal">Mood · Syukur · Catatan</div></div>
-      <span class="arrow">›</span>
-    </button>
-    <button class="tile" data-go="menu">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/></svg></div>
-      <div><div class="tn">Menu</div><div class="ts" id="tMenu">Makan hari ini</div></div>
-      <span class="arrow">›</span>
-    </button>
-    <button class="tile" data-go="fitness">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 16c2 0 2-1.5 4-1.5S9 16 11 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 2-1.5"/><path d="M3 20c2 0 2-1.5 4-1.5S9 20 11 20s2-1.5 4-1.5 2 1.5 4 1.5"/><circle cx="15" cy="6" r="2"/><path d="M6 12l4-3 3 2 2-2"/></svg></div>
-      <div><div class="tn">Fitness</div><div class="ts" id="tFitness">Gerak badan</div></div>
-      <span class="arrow">›</span>
-    </button>
-    <button class="tile" data-go="finance">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.3"/></svg></div>
-      <div><div class="tn">Finance</div><div class="soon">Coming soon</div></div>
-      <span class="arrow">›</span>
-    </button>
-    <button class="tile wide" data-go="vision">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8L18 21l-.8-2.4-2-.8 2-.8z"/></svg></div>
-      <div><div class="tn">Vision Board</div><div class="ts">The life I am writing into being</div><div class="soon">Coming soon</div></div>
-      <span class="arrow">›</span>
-    </button>
-  </div>
 
   <div class="footer">Kun fa yakun — and so it becomes.</div>
 </section>
@@ -490,12 +521,15 @@
     <h3>Settings</h3>
     <label class="lbl">Nama panggilan (for greeting)</label>
     <input id="sName" class="field" placeholder="Rozlinda">
-    <label class="lbl">Words beside my photo</label>
-    <input id="sBadge" class="field" placeholder="Kun fa yakun">
+    <label class="lbl">Background — tap to choose, ＋ to add your own</label>
+    <div class="bg-grid" id="bgGrid"></div>
+    <input type="file" id="bgInput" accept="image/*" class="hidden">
+    <label class="lbl">Picture position (move up / down)</label>
+    <input type="range" id="bgPos" min="0" max="100" step="1">
     <button class="btn line mt hidden" id="installBtn">⬇ Install BE. on this phone</button>
     <button class="btn dark mt" id="setSave">Save</button>
     <button class="btn ghost mt" id="disconnect">Disconnect this phone</button>
-    <div class="status">BE. version 1.1 · Dashboard</div>
+    <div class="status">BE. version 1.3 · Your own backgrounds</div>
   </div>
 </div>
 
@@ -532,10 +566,16 @@ function isToday(s){ return s===todayStr(); }
 function isFriday(s){ return parseYmd(s).getDay()===5; }
 function mondayOf(s){ const d=parseYmd(s); const w=(d.getDay()+6)%7; d.setDate(d.getDate()-w); return ymd(d); }
 function blankDay(date){ const d={Date:date,meals:[]}; DAY_FIELDS.forEach(f=>d[f]=''); return d; }
+const HIJRI_MONTHS = ['Muharram','Safar','Rabiulawal','Rabiulakhir','Jamadilawal','Jamadilakhir','Rejab','Syaaban','Ramadan','Syawal','Zulkaedah','Zulhijjah'];
 function hijri(s){
   const d = parseYmd(s);
-  for (const loc of ['ms-MY-u-ca-islamic-umalqura','en-u-ca-islamic-umalqura','en-u-ca-islamic']){
-    try{ return new Intl.DateTimeFormat(loc,{day:'numeric',month:'long',year:'numeric'}).format(d).replace(/\s?(AH|H)$/,'') + ' H'; }catch(e){}
+  for (const cal of ['islamic-umalqura','islamic']){
+    try{
+      const parts = new Intl.DateTimeFormat('en-u-ca-'+cal,{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(d);
+      const g = t => Number((parts.find(p=>p.type===t)||{}).value);
+      const dd = g('day'), mm = g('month'), yy = g('year');
+      if (dd && mm && yy) return dd+' '+HIJRI_MONTHS[mm-1]+' '+yy+' H';
+    }catch(e){}
   }
   return '';
 }
@@ -561,13 +601,6 @@ function renderHello(){
   const wish = h<12 ? 'semoga hari ini penuh berkat.' : h<19 ? 'take a breath — you are doing well.' : 'rehat, Cimci dah tunggu. 🐾';
   $('#helloName').textContent = pref('be_name','Rozlinda');
   $('#helloLine').textContent = g + ' · ' + wish;
-  $('#badgeTop').textContent = pref('be_badge','Kun fa yakun');
-}
-
-function renderPhoto(src){
-  const el = $('#photoIn');
-  el.style.backgroundImage = src ? 'url("'+src+'")' : '';
-  el.classList.toggle('has', !!src);
 }
 
 function renderDateCard(){
@@ -603,8 +636,17 @@ function renderTiles(){
   const mins = Number(day.MoveMinutes)||0;
   $('#tFitness').textContent = (day.Movement||mins) ? [day.Movement, mins ? mins+' min' : ''].filter(Boolean).join(' · ') : 'Belum bergerak lagi';
   const gr = ['Gratitude1','Gratitude2','Gratitude3'].filter(k=>String(day[k]||'').trim()).length;
-  $('#tJournal').textContent = (day.Mood ? MOODS[day.Mood]+' ' : '') + (gr ? gr+'/3 syukur' : 'Mood · Syukur · Catatan');
+  $('#tJournal').textContent = (day.Mood ? MOODS[day.Mood]+' ' : '') + (gr ? gr+'/3 syukur' : 'Tulis hari ini');
 }
+
+/* Carousel dots follow the swipe */
+$('#carousel').addEventListener('scroll', () => {
+  const c = $('#carousel'), cards = c.children;
+  let idx = 0, best = 1e9;
+  for (let i=0;i<cards.length;i++){ const d = Math.abs(cards[i].offsetLeft - c.offsetLeft - c.scrollLeft - 16); if (d<best){best=d;idx=i;} }
+  if (c.scrollLeft + c.clientWidth >= c.scrollWidth - 4) idx = cards.length-1;
+  $$('#cdots span').forEach((d,i)=>d.classList.toggle('on', i===idx));
+}, { passive:true });
 
 function renderTodos(){
   const list = $('#todoList'); list.innerHTML = '';
@@ -652,20 +694,6 @@ async function removeTodo(t, btn){
 }
 $('#todoAdd').onclick = addTodo;
 $('#todoInput').addEventListener('keydown', e => { if (e.key==='Enter') addTodo(); });
-
-/* Profile photo */
-$('#photoBtn').onclick = () => $('#profileInput').click();
-$('#camBtn').onclick = () => $('#profileInput').click();
-$('#profileInput').onchange = async e => {
-  const file = e.target.files && e.target.files[0]; e.target.value='';
-  if (!file) return;
-  try{
-    const data = await resizeImage(file, 520, 0.85, true);
-    renderPhoto(data);
-    await BEDB.setProfilePhoto(data);
-    toast('Cantik! Photo saved ✓');
-  }catch(err){ toast(err.message==='bad image' ? 'Could not read that photo' : friendlyError(err)); }
-};
 
 /* Week strip */
 $('#wPrev').onclick = () => { weekStart = addDays(weekStart,-7); renderDateCard(); };
@@ -737,6 +765,8 @@ function route(){
   section = SECTIONS[h] ? h : '';
   $('#home').classList.toggle('hidden', !!section);
   $('#page').classList.toggle('hidden', !section);
+  document.body.classList.toggle('night', !section);
+  const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = section ? '#fbf1f3' : bgCurrent().end;
   if (section){ renderSection(); window.scrollTo(0,0); }
   else { saveNow(); renderTiles(); }
 }
@@ -952,24 +982,110 @@ $('#mealDelete').onclick = async () => {
 /* =================================================================
  *  SETTINGS, INSTALL, CONNECT
  * ================================================================= */
+/* ---------- Background (saved on this phone) ---------- */
+const BG_DEFAULT = { id:'default', src:'bg-night.jpg', end:'#1c2238', mid:'#3e3f4c', light:false, pos:0 };
+function bgList(){ try{ return JSON.parse(localStorage.getItem('be_bgs')||'[]'); }catch(e){ return []; } }
+function bgSave(list){ localStorage.setItem('be_bgs', JSON.stringify(list)); }
+function bgCurrent(){ const id = pref('be_bg_sel','default'); return bgList().find(b=>b.id===id) || BG_DEFAULT; }
+
+function applyBg(){
+  const b = bgCurrent();
+  const sky = $('.sky'), home = $('#home');
+  sky.style.backgroundImage = 'url("'+b.src+'")';
+  sky.style.backgroundPosition = 'center ' + (b.pos||0) + '%';
+  home.style.setProperty('--sky-end', b.end);
+  home.style.setProperty('--sky-mid', b.mid);
+  home.classList.toggle('light-sky', !!b.light);
+  const tc = document.querySelector('meta[name=theme-color]'); if (tc && !section) tc.content = b.end;
+}
+
+function renderBgGrid(){
+  const grid = $('#bgGrid'); grid.innerHTML = '';
+  const sel = pref('be_bg_sel','default');
+  [BG_DEFAULT].concat(bgList()).forEach(b => {
+    const it = document.createElement('button');
+    it.className = 'bg-item' + (b.id===sel ? ' sel' : '');
+    it.style.backgroundImage = 'url("'+b.src+'")';
+    it.onclick = () => { setPref('be_bg_sel', b.id); applyBg(); renderBgGrid(); $('#bgPos').value = b.pos||0; };
+    if (b.id!=='default'){
+      const x = document.createElement('span'); x.className='bx'; x.textContent='✕';
+      x.onclick = ev => {
+        ev.stopPropagation();
+        if (x.dataset.c!=='1'){ x.dataset.c='1'; x.textContent='?'; setTimeout(()=>{x.dataset.c='';x.textContent='✕';},2500); return; }
+        bgSave(bgList().filter(z=>z.id!==b.id));
+        if (pref('be_bg_sel','default')===b.id) setPref('be_bg_sel','default');
+        applyBg(); renderBgGrid();
+      };
+      it.appendChild(x);
+    }
+    grid.appendChild(it);
+  });
+  if (bgList().length < 8){
+    const add = document.createElement('button'); add.className='bg-add';
+    add.innerHTML = '<span><b>＋</b>Add<br>photo</span>';
+    add.onclick = () => $('#bgInput').click();
+    grid.appendChild(add);
+  }
+  $('#bgPos').value = bgCurrent().pos||0;
+}
+
+// Reads the colours at the bottom of a photo so the page blends into it
+function photoTone(dataUrl){
+  return new Promise(res => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas'); c.width = 20; c.height = 30;
+      const x = c.getContext('2d'); x.drawImage(img,0,0,20,30);
+      const avg = (y0,y1) => { const d = x.getImageData(0,y0,20,y1-y0).data; let r=0,g=0,b=0,n=0;
+        for (let i=0;i<d.length;i+=4){ r+=d[i]; g+=d[i+1]; b+=d[i+2]; n++; } return [r/n,g/n,b/n]; };
+      const lo = avg(24,30), mid = avg(14,24);
+      const hex = a => '#'+a.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+      const lum = a => (0.299*a[0]+0.587*a[1]+0.114*a[2]);
+      res({ end: hex(lo), mid: hex(lo.map((v,i)=>v*0.6+[138,131,140][i]*0.4)), light: lum(avg(16,30)) > 150 });
+    };
+    img.onerror = () => res({ end:'#1c2238', mid:'#3e3f4c', light:false });
+    img.src = dataUrl;
+  });
+}
+
+$('#bgInput').onchange = async e => {
+  const file = e.target.files && e.target.files[0]; e.target.value = '';
+  if (!file) return;
+  try{
+    const src = await resizeImage(file, 1100, 0.8);
+    const tone = await photoTone(src);
+    const item = Object.assign({ id:'bg'+Date.now(), src, pos:0 }, tone);
+    const list = bgList(); list.push(item);
+    try{ bgSave(list); }catch(err){ toast('Phone storage full — delete an old background first', 4000); return; }
+    setPref('be_bg_sel', item.id); applyBg(); renderBgGrid();
+    toast('New background ✓');
+  }catch(err){ toast('Could not read that photo'); }
+};
+
+$('#bgPos').oninput = () => {
+  const id = pref('be_bg_sel','default'), v = Number($('#bgPos').value);
+  if (id==='default'){ BG_DEFAULT.pos = v; setPref('be_bg_defpos', String(v)); }
+  else { const list = bgList(); const b = list.find(z=>z.id===id); if (b){ b.pos = v; try{ bgSave(list); }catch(e){} } }
+  applyBg();
+};
+BG_DEFAULT.pos = Number(pref('be_bg_defpos','0'));
+
 let installEvent = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; $('#installBtn').classList.remove('hidden'); });
 $('#installBtn').onclick = async () => { if (!installEvent) return; installEvent.prompt(); await installEvent.userChoice; installEvent=null; $('#installBtn').classList.add('hidden'); };
 
-$('#openSettings').onclick = () => { $('#sName').value = pref('be_name','Rozlinda'); $('#sBadge').value = pref('be_badge','Kun fa yakun'); $('#setVeil').classList.remove('hidden'); };
+$('#openSettings').onclick = () => { $('#sName').value = pref('be_name','Rozlinda'); renderBgGrid(); $('#setVeil').classList.remove('hidden'); };
 $('#setVeil').onclick = e => { if (e.target.id==='setVeil') $('#setVeil').classList.add('hidden'); };
-$('#setSave').onclick = () => { setPref('be_name', $('#sName').value.trim()||'Rozlinda'); setPref('be_badge', $('#sBadge').value.trim()||'Kun fa yakun'); renderHello(); $('#setVeil').classList.add('hidden'); };
+$('#setSave').onclick = () => { setPref('be_name', $('#sName').value.trim()||'Rozlinda'); renderHello(); $('#setVeil').classList.add('hidden'); };
 $('#disconnect').onclick = () => { BEDB.disconnect(); $('#setVeil').classList.add('hidden'); showConnect(); };
 
 function showConnect(){ $('#app').classList.add('hidden'); $('#connect').classList.remove('hidden'); }
 async function showApp(){
   $('#connect').classList.add('hidden'); $('#app').classList.remove('hidden');
-  renderHello();
+  renderHello(); applyBg();
   todos = BEDB.cachedTodos(); renderTodos();
-  const photo = BEDB.cachedProfilePhoto(); renderPhoto(photo);
   route();
   loadDay(todayStr(), true);
-  if (!photo){ try{ const p = await BEDB.getProfilePhoto(); if (p) renderPhoto(p); }catch(e){} }
 }
 
 $('#cGo').onclick = async () => {
