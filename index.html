@@ -302,7 +302,7 @@
       <svg class="deco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/></svg>
       <div class="sc-t">Journal</div>
       <div class="sc-s">Mood · Syukur · Catatan</div>
-      <div class="sc-chip" id="tJournal">Tulis hari ini</div>
+      <div class="sc-chip" id="tJournal">Demi pena, dan apa yang mereka tuliskan</div>
     </button>
     <button class="scard fitness" data-go="fitness">
       <svg class="deco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M3 16c2 0 2-1.5 4-1.5S9 16 11 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 2-1.5"/><path d="M3 20c2 0 2-1.5 4-1.5S9 20 11 20s2-1.5 4-1.5 2 1.5 4 1.5"/><circle cx="15" cy="6" r="2"/><path d="M6 12l4-3 3 2 2-2"/></svg>
@@ -636,7 +636,7 @@ function renderTiles(){
   const mins = Number(day.MoveMinutes)||0;
   $('#tFitness').textContent = (day.Movement||mins) ? [day.Movement, mins ? mins+' min' : ''].filter(Boolean).join(' · ') : 'Belum bergerak lagi';
   const gr = ['Gratitude1','Gratitude2','Gratitude3'].filter(k=>String(day[k]||'').trim()).length;
-  $('#tJournal').textContent = (day.Mood ? MOODS[day.Mood]+' ' : '') + (gr ? gr+'/3 syukur' : 'Tulis hari ini');
+  $('#tJournal').textContent = (day.Mood ? MOODS[day.Mood]+' ' : '') + (gr ? gr+'/3 syukur' : 'Demi pena, dan apa yang mereka tuliskan');
 }
 
 /* Carousel dots follow the swipe */
