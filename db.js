@@ -83,6 +83,14 @@
     updateTodo(todo) { return call('updateTodo', { todo: todo }); },
     deleteTodo(id) { return call('deleteTodo', { id: id }); },
 
+    /** Official JAKIM prayer times for a zone (whole month), cached on this phone */
+    cachedPrayerTimes(zone) { try { return JSON.parse(read('be_pt_' + zone) || 'null'); } catch (e) { return null; } },
+    async getPrayerTimes(zone) {
+      const pt = await call('prayerTimes', { zone: zone });
+      store('be_pt_' + zone, JSON.stringify(pt));
+      return pt;
+    },
+
     /** Profile photo (kept on this phone too, so it shows instantly) */
     cachedProfilePhoto() { return read('be_photo') || ''; },
     async setProfilePhoto(dataUrl) { store('be_photo', dataUrl); return call('setProfilePhoto', { photo: dataUrl }); },
