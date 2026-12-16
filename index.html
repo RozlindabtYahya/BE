@@ -39,7 +39,7 @@
 
   body.night{--gold:#f0a3b6;--gold2:#c9a3aa;--glass:rgba(255,255,255,.08);--gline:rgba(220,184,120,.18);--ntext:#f2ebe3;--nmuted:#c4b7c2}
   #home{position:relative}
-  .sky{position:absolute;left:-16px;right:-16px;top:calc(-1 * env(safe-area-inset-top));height:min(150vw,840px);z-index:0;
+  .sky{position:absolute;left:-16px;right:-16px;top:calc(-1 * env(safe-area-inset-top));height:min(150vw,840px);z-index:0;transition:transform .15s ease-out;
     background:url("bg-night.jpg") center top/cover no-repeat}
   .sky::before{content:'';position:absolute;inset:0 0 auto 0;height:120px;background:linear-gradient(to bottom,rgba(0,0,0,.28),rgba(0,0,0,0))}
   body.night .logo{text-shadow:0 1px 8px rgba(0,0,0,.3)}
@@ -308,13 +308,13 @@
       <svg class="deco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M3 16c2 0 2-1.5 4-1.5S9 16 11 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 2-1.5"/><path d="M3 20c2 0 2-1.5 4-1.5S9 20 11 20s2-1.5 4-1.5 2 1.5 4 1.5"/><circle cx="15" cy="6" r="2"/><path d="M6 12l4-3 3 2 2-2"/></svg>
       <div class="sc-t">Fitness</div>
       <div class="sc-s">Swim · Walk · Gym · Yoga</div>
-      <div class="sc-chip" id="tFitness">Gerak badan</div>
+      <div class="sc-chip" id="tFitness">Slim fit</div>
     </button>
     <button class="scard menu" data-go="menu">
       <svg class="deco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/></svg>
       <div class="sc-t">Menu</div>
       <div class="sc-s">Makan hari ini</div>
-      <div class="sc-chip" id="tMenu">Belum rekod</div>
+      <div class="sc-chip" id="tMenu">Good food</div>
     </button>
     <button class="scard finance" data-go="finance">
       <svg class="deco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.3"/></svg>
@@ -524,7 +524,7 @@
     <label class="lbl">Background — tap to choose, ＋ to add your own</label>
     <div class="bg-grid" id="bgGrid"></div>
     <input type="file" id="bgInput" accept="image/*" class="hidden">
-    <label class="lbl">Picture position (move up / down)</label>
+    <label class="lbl">Picture position — slide right to move the picture up</label>
     <input type="range" id="bgPos" min="0" max="100" step="1">
     <button class="btn line mt hidden" id="installBtn">⬇ Install BE. on this phone</button>
     <button class="btn dark mt" id="setSave">Save</button>
@@ -634,7 +634,7 @@ function renderTiles(){
   const n = (day.meals||[]).length;
   $('#tMenu').textContent = n ? kcal.toLocaleString('en-MY')+' kcal · '+n+' item'+(n>1?'s':'') : 'Good food';
   const mins = Number(day.MoveMinutes)||0;
-  $('#tFitness').textContent = (day.Movement||mins) ? [day.Movement, mins ? mins+' min' : ''].filter(Boolean).join(' · ') : 'Slim Fit';
+  $('#tFitness').textContent = (day.Movement||mins) ? [day.Movement, mins ? mins+' min' : ''].filter(Boolean).join(' · ') : 'Slim fit';
   const gr = ['Gratitude1','Gratitude2','Gratitude3'].filter(k=>String(day[k]||'').trim()).length;
   $('#tJournal').textContent = (day.Mood ? MOODS[day.Mood]+' ' : '') + (gr ? gr+'/3 syukur' : 'Demi pena');
 }
@@ -992,7 +992,18 @@ function applyBg(){
   const b = bgCurrent();
   const sky = $('.sky'), home = $('#home');
   sky.style.backgroundImage = 'url("'+b.src+'")';
-  sky.style.backgroundPosition = 'center ' + (b.pos||0) + '%';
+  sky.style.backgroundPosition = 'center top';
+  // Show the whole photo, then slide it up so the part you like sits above your greeting
+  const img = new Image();
+  img.onload = () => {
+    const ratio = Math.min(Math.max(img.naturalHeight / img.naturalWidth, 1.2), 2.3);  // height ÷ width
+    const w = sky.getBoundingClientRect().width || window.innerWidth;
+    const h = w * ratio;
+    sky.style.height = h + 'px';
+    const maxLift = Math.max(0, h - w * 1.05);           // how far it can move up
+    sky.style.transform = 'translateY(' + (-(b.pos||0) / 100 * maxLift) + 'px)';
+  };
+  img.src = b.src;
   home.style.setProperty('--sky-end', b.end);
   home.style.setProperty('--sky-mid', b.mid);
   home.classList.toggle('light-sky', !!b.light);
