@@ -85,7 +85,13 @@
 
     /** My Prayer Board */
     cachedBoard() { try { return JSON.parse(read('be_board') || '[]'); } catch (e) { return []; } },
-    cacheBoard(list) { try { store('be_board', JSON.stringify(list || [])); } catch (e) {} },
+    cacheBoard(list) {
+      list = list || [];
+      try { localStorage.setItem('be_board', JSON.stringify(list)); }
+      catch (e) { // phone storage full: keep the text, drop the small pictures
+        try { localStorage.setItem('be_board', JSON.stringify(list.map(b => Object.assign({}, b, { Thumb: '' })))); } catch (e2) {}
+      }
+    },
     async getBoard() { const b = await call('getBoard'); this.cacheBoard(b); return b; },
     saveBoard(item) { return call('saveBoard', { item: item }); },
     deleteBoard(id) { return call('deleteBoard', { id: id }); },
