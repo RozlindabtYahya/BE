@@ -79,7 +79,7 @@
   #home.light-sky .tright .cdate{color:#4a4a4e;text-shadow:none}
   .icon-btn.glass{background:rgba(255,255,255,.1);color:#f2ebe3;box-shadow:none;border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(10px)}
 
-  .hello{padding-top:min(112vw,630px);text-align:left;padding-left:4px}
+  .hello{padding-top:min(124vw,700px);text-align:left;padding-left:4px}
   .hello .salam{font-size:13px;color:var(--nmuted);letter-spacing:.6px}
   .hello h1{font-family:var(--serif);font-weight:600;font-size:38px;letter-spacing:-.5px;line-height:1;margin:2px 0 6px;color:#fff}
   .hello .line{font-size:13.5px;color:#d9d0c7}
@@ -119,8 +119,9 @@
   .pc-arrow{width:42px;height:42px;border-radius:50%;background:var(--gold);color:#1a1919;display:grid;place-items:center;font-size:18px;flex:none;position:relative}
 
   /* Prayer — on the background */
-  .pnow{position:relative;margin:8px -16px 0;height:165vw}
+  .pnow{position:relative;margin:4px -16px 0;height:165vw}
   .pbottom{position:absolute;left:20px;right:20px;bottom:7%;z-index:1}
+  .pnow>.pinfo{position:absolute;left:20px;right:20px;top:2%;z-index:1}
   .pimg{position:absolute;inset:0;background:#1c2238 center/cover no-repeat;transition:background-image .6s;
     -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 10%,#000 92%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 10%,#000 92%,transparent 100%)}
   .pimg::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0) 62%,rgba(0,0,0,.35) 85%,rgba(0,0,0,.25) 100%)}
@@ -403,11 +404,11 @@
   <!-- Prayer — sits on the background, which changes with each waktu solat -->
   <section class="pnow" id="pnow">
     <div class="pimg" id="pImg" aria-hidden="true"></div>
-    <div class="pbottom">
     <button class="pinfo" data-go="prayer">
       <div class="k" id="pWaktu">Solat seterusnya</div>
       <div class="pl"><span class="n" id="pNext">Prayer</span><span class="tm" id="pTime"></span><span class="go">›</span></div>
     </button>
+    <div class="pbottom">
     <div class="pbar" id="pBar"></div>
     </div>
   </section>
