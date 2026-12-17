@@ -420,17 +420,6 @@
     <div class="chips"><button class="chip" data-bool="AlKahfi">Surah Al-Kahfi — done</button></div>
   </section>
   <section class="card" data-sec="prayer">
-    <h2>Solat Fardhu <small id="fardhuCount">0/5</small></h2>
-    <div class="sub">Tap bila dah tunaikan</div>
-    <div class="prayers">
-      <button class="pray" data-bool="Subuh"><i></i>Subuh</button>
-      <button class="pray" data-bool="Zohor"><i></i>Zohor</button>
-      <button class="pray" data-bool="Asar"><i></i>Asar</button>
-      <button class="pray" data-bool="Maghrib"><i></i>Maghrib</button>
-      <button class="pray" data-bool="Isyak"><i></i>Isyak</button>
-    </div>
-  </section>
-  <section class="card" data-sec="prayer">
     <h2>Solat Sunat</h2>
     <div class="sub">Amalan tambahan hari ini</div>
     <div class="chips">
@@ -850,7 +839,6 @@ function changed(){
   pendingFields = {}; DAY_FIELDS.forEach(f => pendingFields[f] = day[f]);
   BEDB.cacheDay(current, day);
   renderTiles();
-  const f = FARDHU.filter(k=>day[k]).length; $('#fardhuCount').textContent = f+'/5';
   status('Saving…');
   clearTimeout(saveTimer);
   saveTimer = setTimeout(saveNow, 900);
@@ -901,7 +889,6 @@ function renderSection(){
   $('.daynav').style.visibility = noDates ? 'hidden' : 'visible';
 
   $$('[data-bool]').forEach(b => b.classList.toggle('on', !!day[b.dataset.bool]));
-  $('#fardhuCount').textContent = FARDHU.filter(k=>day[k]).length+'/5';
   $('#qPages').value = Number(day.QuranPages)||0;
   $('#mMins').value = Number(day.MoveMinutes)||0;
   $$('[data-move]').forEach(b => b.classList.toggle('on', day.Movement===b.dataset.move));
