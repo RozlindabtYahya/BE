@@ -111,11 +111,12 @@
   .pc-arrow{width:42px;height:42px;border-radius:50%;background:var(--gold);color:#1a1919;display:grid;place-items:center;font-size:18px;flex:none;position:relative}
 
   /* Prayer — on the background */
-  .pnow{position:relative;margin:20px -16px 0;padding:150px 20px 64px}
+  .pnow{position:relative;margin:8px -16px 0;height:165vw}
+  .pbottom{position:absolute;left:20px;right:20px;bottom:7%;z-index:1}
   .pimg{position:absolute;inset:0;background:#1c2238 center/cover no-repeat;transition:background-image .6s;
-    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 22%,#000 78%,transparent 100%)}
-  .pimg::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0) 20%,rgba(0,0,0,.28) 60%,rgba(0,0,0,.2) 100%)}
-  .pnow>.pinfo,.pnow>.pbar{position:relative;z-index:1}
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 10%,#000 92%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 10%,#000 92%,transparent 100%)}
+  .pimg::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0) 62%,rgba(0,0,0,.35) 85%,rgba(0,0,0,.25) 100%)}
+
   .pnow .pinfo{display:block;width:100%;text-align:left;color:#fff;padding:0 6px}
   .pnow .k{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#e6dbe0;text-shadow:0 1px 8px rgba(0,0,0,.4)}
   .pnow .pl{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:2px}
@@ -324,11 +325,13 @@
   <!-- Prayer — sits on the background, which changes with each waktu solat -->
   <section class="pnow" id="pnow">
     <div class="pimg" id="pImg" aria-hidden="true"></div>
+    <div class="pbottom">
     <button class="pinfo" data-go="prayer">
       <div class="k" id="pWaktu">Solat seterusnya</div>
       <div class="pl"><span class="n" id="pNext">Prayer</span><span class="tm" id="pTime"></span><span class="go">›</span></div>
     </button>
     <div class="pbar" id="pBar"></div>
+    </div>
   </section>
 
   <!-- 2: Swipe cards -->
@@ -693,7 +696,11 @@ function renderPrayerSky(){
     else if (nm < m[4]) { waktu='Maghrib'; next='Isyak';   nextT=T.Isyak;   mins=m[4]-nm; }
     else { waktu='Isyak'; next='Subuh'; const tm=tomorrowTimes()||T; nextT=tm.Subuh; mins=24*60-nm+toMin(tm.Subuh); }
   }
-  if (waktu !== currentWaktu){ currentWaktu = waktu; $('#pImg').style.backgroundImage = 'url("'+WAKTU_BG[waktu].src+'")'; $('#pImg').style.backgroundPosition = 'center '+WAKTU_BG[waktu].pos; }
+  if (waktu !== currentWaktu){ currentWaktu = waktu; $('#pImg').style.backgroundImage = 'url("'+WAKTU_BG[waktu].src+'")'; $('#pImg').style.backgroundPosition = 'center top';
+    const im = new Image(); im.onload = () => {
+      const r = Math.min(Math.max(im.naturalHeight / im.naturalWidth, 1.2), 2.0);
+      $('#pnow').style.height = ($('#pnow').getBoundingClientRect().width * r) + 'px';
+    }; im.src = WAKTU_BG[waktu].src; }
   $('#pWaktu').textContent = 'Waktu ' + waktu + ' · solat seterusnya';
   $('#pNext').textContent = next;
   $('#pTime').innerHTML = T ? '<b>'+fmt12(nextT)+'</b> · '+untilTxt(mins) : 'memuat waktu solat…';
