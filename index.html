@@ -56,6 +56,8 @@
   .bg-item.sel{border-color:var(--ink);box-shadow:0 0 0 2px #fff inset}
   .bg-item.sel::after{content:'✓';position:absolute;left:6px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;display:grid;place-items:center}
   .bg-item .bx{position:absolute;right:4px;top:4px;width:22px;height:22px;border-radius:50%;background:rgba(43,43,45,.65);color:#fff;font-size:11px;display:grid;place-items:center}
+  .bg-item .lb{position:absolute;left:0;right:0;bottom:0;padding:16px 6px 6px;background:linear-gradient(to top,rgba(0,0,0,.65),transparent);color:#fff;font-size:11px;font-weight:700;text-align:center;line-height:1.2}
+  .bg-item .lb small{font-weight:400;font-size:9.5px}
   .bg-add{aspect-ratio:2/3;border-radius:12px;border:1.5px dashed var(--dusty);display:grid;place-items:center;color:var(--mauve);font-size:12px;text-align:center;line-height:1.3;background:var(--soft)}
   .bg-add b{display:block;font-size:24px;font-weight:400}
   input[type=range]{width:100%;accent-color:var(--ink)}
@@ -108,16 +110,20 @@
   .pips span.on{background:var(--gold)}
   .pc-arrow{width:42px;height:42px;border-radius:50%;background:var(--gold);color:#1a1919;display:grid;place-items:center;font-size:18px;flex:none;position:relative}
 
-  /* Prayer sky — frameless, fades into the page */
-  .psky{position:relative;height:340px;margin:-6px -16px 0;color:#fff;overflow:hidden;
-    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 15%,#000 85%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 15%,#000 85%,transparent 100%)}
-  .psky .scene{position:absolute;inset:0;width:100%;height:100%}
-  .psky .pinfo{position:absolute;left:30px;top:62px;right:120px;text-align:left;color:#fff}
-  .psky .k{font-size:11px;letter-spacing:1px;text-transform:uppercase;opacity:.85}
-  .psky .n{font-family:var(--serif);font-size:42px;font-weight:600;line-height:1;margin-top:3px;text-shadow:0 2px 14px rgba(0,0,0,.25)}
-  .psky .tm{font-size:14px;margin-top:5px}
-  .psky .tm b{font-weight:700}
-  .psky .hj{position:absolute;right:30px;top:64px;font-size:11.5px;text-align:right;opacity:.9;line-height:1.45}
+  /* Prayer — on the background */
+  .pnow{position:relative;margin:20px -16px 0;padding:150px 20px 64px}
+  .pimg{position:absolute;inset:0;background:#1c2238 center/cover no-repeat;transition:background-image .6s;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 22%,#000 78%,transparent 100%)}
+  .pimg::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0) 20%,rgba(0,0,0,.28) 60%,rgba(0,0,0,.2) 100%)}
+  .pnow>.pinfo,.pnow>.pbar{position:relative;z-index:1}
+  .pnow .pinfo{display:block;width:100%;text-align:left;color:#fff;padding:0 6px}
+  .pnow .k{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#e6dbe0;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+  .pnow .pl{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:2px}
+  .pnow .n{font-family:var(--serif);font-size:34px;font-weight:600;line-height:1.05;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+  .pnow .tm{font-size:13.5px;color:#f1e8ec;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+  .pnow .tm b{font-weight:700;color:#fff}
+  .pnow .go{margin-left:auto;font-size:22px;color:var(--gold)}
+  .pnow .pbar{position:relative;left:auto;right:auto;bottom:auto;margin-top:12px}
   .pbar{position:absolute;left:24px;right:24px;bottom:56px;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;
     background:rgba(255,255,255,.17);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.3);border-radius:22px;padding:9px 2px}
   .pbar button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:#fff}
@@ -315,6 +321,16 @@
     <div class="tag">And so it becomes.</div>
   </div>
 
+  <!-- Prayer — sits on the background, which changes with each waktu solat -->
+  <section class="pnow" id="pnow">
+    <div class="pimg" id="pImg" aria-hidden="true"></div>
+    <button class="pinfo" data-go="prayer">
+      <div class="k" id="pWaktu">Solat seterusnya</div>
+      <div class="pl"><span class="n" id="pNext">Prayer</span><span class="tm" id="pTime"></span><span class="go">›</span></div>
+    </button>
+    <div class="pbar" id="pBar"></div>
+  </section>
+
   <!-- 2: Swipe cards -->
   <div class="carousel" id="carousel">
     <button class="scard journal" data-go="journal">
@@ -343,18 +359,6 @@
     </button>
   </div>
   <div class="cdots" id="cdots"><span class="on"></span><span></span><span></span><span></span></div>
-
-  <!-- 3: Prayer sky (changes with each waktu solat) -->
-  <section class="psky" id="psky">
-    <svg class="scene" id="pScene" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
-    <button class="pinfo" data-go="prayer">
-      <div class="k">Solat seterusnya</div>
-      <div class="n" id="pNext">Prayer</div>
-      <div class="tm" id="pTime">Tap to open</div>
-    </button>
-    <div class="hj" id="pHijri"></div>
-    <div class="pbar" id="pBar"></div>
-  </section>
 
   <!-- 4: Day & dates -->
   <section class="gcard datecard">
@@ -551,7 +555,7 @@
     <button class="btn line mt hidden" id="installBtn">⬇ Install BE. on this phone</button>
     <button class="btn dark mt" id="setSave">Save</button>
     <button class="btn ghost mt" id="disconnect">Disconnect this phone</button>
-    <div class="status">BE. version 1.4 · Prayer sky</div>
+    <div class="status">BE. version 1.5 · Waktu solat images</div>
   </div>
 </div>
 
@@ -663,74 +667,36 @@ function renderTiles(){
 /* =================================================================
  *  PRAYER SKY — scene changes with each waktu solat (JAKIM times)
  * ================================================================= */
-const SKY = {
-  Malam:   { sky:['#0e1233','#22265a','#45367a','#8a5a9c'], mosque:'#11143a', moon:{x:40,y:50,r:11}, stars:60, neb:.5, band:.7, spark:1.2, pc:'#45367a' },
-  Pagi:    { sky:['#3d3a78','#7d6bb0','#d995b8','#f8c1a6'], mosque:'#3a3263', sun:{x:30,y:70,r:12,c:'#fff1d6',glow:'#ffd6b0'}, stars:30, neb:.55, band:.5, spark:1, pc:'#7d6bb0' },
-  TengahHari:{ sky:['#4f8fd6','#7fb8ea','#b9dcf6','#f2dcef'], mosque:'#5a86b8', sun:{x:40,y:46,r:12,c:'#fffbe6',glow:'#fff3b8'}, stars:10, neb:.35, band:.25, spark:.7, pc:'#3f7cc4' },
-  Petang:  { sky:['#4d6fb2','#8b8fcf','#e0a9c0','#f4c08f'], mosque:'#55578f', sun:{x:34,y:60,r:12,c:'#fff3d0',glow:'#ffd58f'}, stars:16, neb:.45, band:.35, spark:.8, pc:'#6b6fb0' },
-  Senja:   { sky:['#5a3a86','#b5508a','#ee7a7f','#f8b37d'], mosque:'#5b2f5e', sun:{x:30,y:74,r:18,c:'#ffe3a6',glow:'#ffbd7a'}, stars:22, neb:.5, band:.35, spark:.9, pc:'#b5508a' }
-};
 const PRAYERS = ['Subuh','Zohor','Asar','Maghrib','Isyak'];
-
 function zone(){ return (pref('be_zone','NGS03')||'NGS03').toUpperCase(); }
 function toMin(t){ if(!t) return null; const [h,m]=t.split(':').map(Number); return h*60+m; }
 function fmt12(t){ if(!t) return '—'; let [h,m]=t.split(':').map(Number); const ap=h<12?'am':'pm'; h=h%12||12; return h+':'+String(m).padStart(2,'0')+' '+ap; }
 function untilTxt(mins){ const h=Math.floor(mins/60), m=mins%60; return 'dalam '+(h?h+'j ':'')+m+'m'; }
-
-function mosqueSvg(c){
-  return `<g fill="${c}"><path d="M200 120c-34 0-52 30-52 58v36h104v-36c0-28-18-58-52-58z"/>
-   <rect x="197" y="104" width="6" height="18"/><path d="M200 92a6 6 0 1 0 4 10 5 5 0 1 1-4-10z"/>
-   <path d="M135 165c-17 0-27 15-27 30v20h54v-20c0-15-10-30-27-30z"/><path d="M265 165c-17 0-27 15-27 30v20h54v-20c0-15-10-30-27-30z"/>
-   <rect x="86" y="118" width="12" height="96"/><path d="M92 98l8 20H84z"/><rect x="83" y="140" width="18" height="5"/>
-   <rect x="302" y="118" width="12" height="96"/><path d="M308 98l8 20h-16z"/><rect x="299" y="140" width="18" height="5"/>
-   <path d="M330 190c-10 0-16 9-16 18v6h32v-6c0-9-6-18-16-18z"/><path d="M60 192c-9 0-14 8-14 16v6h28v-6c0-8-5-16-14-16z"/>
-   <rect x="40" y="212" width="320" height="10"/></g>`;
-}
-function skySvg(name){
-  const s = SKY[name], W=400, H=250;
-  let stars=''; for(let i=0;i<s.stars;i++){ const x=(i*97+i*i*13)%390+5, y=(i*53+i*i*7)%150+6, r=(i%3===0)?1.4:0.8; stars+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${(.5+.5*((i*7)%10)/10).toFixed(2)}"/>`; }
-  let sp=''; [[22,30],[210,22],[300,40],[385,24],[250,95],[380,120],[180,60]].forEach(([x,y],i)=>{ const r=(i%2?3:4.5)*s.spark;
-    sp+=`<path d="M${x} ${y-r}L${x+r*.25} ${y-r*.25}L${x+r} ${y}L${x+r*.25} ${y+r*.25}L${x} ${y+r}L${x-r*.25} ${y+r*.25}L${x-r} ${y}L${x-r*.25} ${y-r*.25}Z" fill="#fff" opacity=".85"/>`; });
-  let orb='';
-  if (s.sun){ const cx=s.sun.x/100*W, cy=s.sun.y/100*H; orb=`<circle cx="${cx}" cy="${cy}" r="${s.sun.r*4}" fill="${s.sun.glow}" opacity=".25"/><circle cx="${cx}" cy="${cy}" r="${s.sun.r*2.4}" fill="${s.sun.glow}" opacity=".35"/><circle cx="${cx}" cy="${cy}" r="${s.sun.r*1.5}" fill="${s.sun.c}"/>`; }
-  if (s.moon){ const cx=s.moon.x/100*W, cy=s.moon.y/100*H, r=s.moon.r*1.5;
-    orb=`<circle cx="${cx}" cy="${cy}" r="${r*3}" fill="#9d86d6" opacity=".18"/><circle cx="${cx}" cy="${cy}" r="${r*1.9}" fill="#b7a3e6" opacity=".18"/><mask id="bemk"><rect width="400" height="250" fill="#fff"/><circle cx="${cx+r*.45}" cy="${cy-r*.25}" r="${r*.9}" fill="#000"/></mask><circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff6e0" mask="url(#bemk)"/>`; }
-  return `<defs><linearGradient id="besky" x1="0" y1="0" x2="0" y2="1">${s.sky.map((c,i)=>`<stop offset="${i/(s.sky.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>
-   <filter id="bebl"><feGaussianBlur stdDeviation="18"/></filter><filter id="bebs"><feGaussianBlur stdDeviation="6"/></filter></defs>
-   <rect width="400" height="250" fill="url(#besky)"/>
-   <g filter="url(#bebl)" opacity="${s.neb}"><ellipse cx="90" cy="70" rx="110" ry="45" fill="#f4a6c0"/><ellipse cx="300" cy="60" rx="120" ry="40" fill="#b79cf0"/><ellipse cx="220" cy="130" rx="90" ry="30" fill="#ffd9a8"/></g>
-   <g filter="url(#bebs)" opacity="${s.band}"><path d="M-20 170 C 90 110, 200 90, 420 20" stroke="#fff" stroke-width="26" fill="none" opacity=".35"/><path d="M-20 170 C 90 110, 200 90, 420 20" stroke="#ffe8f0" stroke-width="10" fill="none" opacity=".5"/></g>
-   ${stars}${sp}${orb}
-   <g opacity=".3" transform="translate(70 70) scale(.55)">${mosqueSvg(s.mosque)}</g>
-   <g transform="translate(168 38) scale(.72)">${mosqueSvg(s.mosque)}</g>
-   <rect x="0" y="196" width="400" height="60" fill="${s.mosque}"/>`;
-}
-
-let ptData = null, lastScene = '';
+let ptData = null;
 function todayTimes(){ return ptData && ptData.days ? ptData.days[todayStr()] : null; }
 function tomorrowTimes(){ return ptData && ptData.days ? ptData.days[addDays(todayStr(),1)] : null; }
 
+let currentWaktu = '';
+function guessWaktu(){ const h = new Date().getHours(); return h<6?'Isyak':h<13?'Subuh':h<16?'Zohor':h<19?'Asar':h<20?'Maghrib':'Isyak'; }
+
 function renderPrayerSky(){
-  if (!$('#psky')) return;
+  if (!$('#pnow')) return;
   const T = todayTimes(), now = new Date(), nm = now.getHours()*60 + now.getMinutes();
   // Which waktu are we in, and what's next?
-  let scene = 'Malam', next = 'Subuh', nextT = T ? T.Subuh : '', mins = null;
+  let waktu = guessWaktu(), next = 'Subuh', nextT = '', mins = null;
   if (T){
     const m = PRAYERS.map(p => toMin(T[p]));
-    if (nm < m[0]) { scene='Malam'; next='Subuh'; nextT=T.Subuh; mins=m[0]-nm; }
-    else if (nm < m[1]) { scene='Pagi'; next='Zohor'; nextT=T.Zohor; mins=m[1]-nm; }
-    else if (nm < m[2]) { scene='TengahHari'; next='Asar'; nextT=T.Asar; mins=m[2]-nm; }
-    else if (nm < m[3]) { scene='Petang'; next='Maghrib'; nextT=T.Maghrib; mins=m[3]-nm; }
-    else if (nm < m[4]) { scene='Senja'; next='Isyak'; nextT=T.Isyak; mins=m[4]-nm; }
-    else { scene='Malam'; next='Subuh'; const tm=tomorrowTimes()||T; nextT=tm.Subuh; mins=24*60-nm+toMin(tm.Subuh); }
-  } else {
-    const h = now.getHours(); scene = h<6?'Malam':h<13?'Pagi':h<16?'TengahHari':h<19?'Petang':h<20?'Senja':'Malam';
+    if (nm < m[0])      { waktu='Isyak';   next='Subuh';   nextT=T.Subuh;   mins=m[0]-nm; }
+    else if (nm < m[1]) { waktu='Subuh';   next='Zohor';   nextT=T.Zohor;   mins=m[1]-nm; }
+    else if (nm < m[2]) { waktu='Zohor';   next='Asar';    nextT=T.Asar;    mins=m[2]-nm; }
+    else if (nm < m[3]) { waktu='Asar';    next='Maghrib'; nextT=T.Maghrib; mins=m[3]-nm; }
+    else if (nm < m[4]) { waktu='Maghrib'; next='Isyak';   nextT=T.Isyak;   mins=m[4]-nm; }
+    else { waktu='Isyak'; next='Subuh'; const tm=tomorrowTimes()||T; nextT=tm.Subuh; mins=24*60-nm+toMin(tm.Subuh); }
   }
-  if (scene !== lastScene){ $('#pScene').innerHTML = skySvg(scene); lastScene = scene; $('#psky').style.setProperty('--pc', SKY[scene].pc); }
+  if (waktu !== currentWaktu){ currentWaktu = waktu; $('#pImg').style.backgroundImage = 'url("'+WAKTU_BG[waktu].src+'")'; $('#pImg').style.backgroundPosition = 'center '+WAKTU_BG[waktu].pos; }
+  $('#pWaktu').textContent = 'Waktu ' + waktu + ' · solat seterusnya';
   $('#pNext').textContent = next;
-  $('#pTime').innerHTML = T ? '<b>'+fmt12(nextT)+'</b> · '+untilTxt(mins) : 'Waktu solat sedang dimuat…';
-  $('#pHijri').innerHTML = hijri(todayStr()) + '<br>' + (pref('be_zone_name','Seremban'));
-  // Prayer ticks (for the day shown on the dashboard)
+  $('#pTime').innerHTML = T ? '<b>'+fmt12(nextT)+'</b> · '+untilTxt(mins) : 'memuat waktu solat…';
   const bar = $('#pBar');
   if (!bar.children.length){
     PRAYERS.forEach(p => {
@@ -1103,6 +1069,14 @@ $('#mealDelete').onclick = async () => {
  * ================================================================= */
 /* ---------- Background (saved on this phone) ---------- */
 const BG_DEFAULT = { id:'default', src:'bg-night.jpg', end:'#1c2238', mid:'#3e3f4c', light:false, pos:0 };
+const WAKTU_BG = {
+  Subuh:   { src:'bg-isyak.jpg',   end:'#4c4b45', mid:'#656162' , pos:'22%' },   /* crescent + golden stardust */
+  Zohor:   { src:'bg-zohor.jpg',   end:'#49454b', mid:'#635e65' , pos:'70%' },
+  Asar:    { src:'bg-asar.jpg',    end:'#462a3b', mid:'#614e5b' , pos:'34%' },
+  Maghrib: { src:'bg-maghrib.jpg', end:'#0e182c', mid:'#3f4352' , pos:'46%' },
+  Isyak:   { src:'bg-subuh.jpg',   end:'#1a1719', mid:'#474247' , pos:'72%' }    /* prayer mat, candle & tasbih */
+};
+function bgAuto(){ return Object.assign({ id:'auto', light:false, pos:Number(pref('be_bg_autopos','0')) }, WAKTU_BG[currentWaktu || guessWaktu()]); }
 function bgList(){ try{ return JSON.parse(localStorage.getItem('be_bgs')||'[]'); }catch(e){ return []; } }
 function bgSave(list){ localStorage.setItem('be_bgs', JSON.stringify(list)); }
 function bgCurrent(){ const id = pref('be_bg_sel','default'); return bgList().find(b=>b.id===id) || BG_DEFAULT; }
@@ -1136,8 +1110,9 @@ function renderBgGrid(){
     const it = document.createElement('button');
     it.className = 'bg-item' + (b.id===sel ? ' sel' : '');
     it.style.backgroundImage = 'url("'+b.src+'")';
+    if (b.id==='auto') it.innerHTML = '<span class="lb">✦ Auto<br><small>ikut waktu solat</small></span>';
     it.onclick = () => { setPref('be_bg_sel', b.id); applyBg(); renderBgGrid(); $('#bgPos').value = b.pos||0; };
-    if (b.id!=='default'){
+    if (b.id!=='default' && b.id!=='auto'){
       const x = document.createElement('span'); x.className='bx'; x.textContent='✕';
       x.onclick = ev => {
         ev.stopPropagation();
@@ -1215,7 +1190,7 @@ $('#installBtn').onclick = async () => { if (!installEvent) return; installEvent
 
 $('#openSettings').onclick = () => { $('#sName').value = pref('be_name','Rozlinda'); $('#sZone').value = zone(); $('#zoneMsg').textContent=''; renderBgGrid(); $('#setVeil').classList.remove('hidden'); };
 $('#setVeil').onclick = e => { if (e.target.id==='setVeil') $('#setVeil').classList.add('hidden'); };
-$('#setSave').onclick = () => { setPref('be_name', $('#sName').value.trim()||'Rozlinda'); const nz=($('#sZone').value||'NGS03').trim().toUpperCase(); if (nz!==zone()){ setPref('be_zone', nz); lastScene=''; loadPrayerTimes(true).catch(()=>{}); } renderHello(); $('#setVeil').classList.add('hidden'); };
+$('#setSave').onclick = () => { setPref('be_name', $('#sName').value.trim()||'Rozlinda'); const nz=($('#sZone').value||'NGS03').trim().toUpperCase(); if (nz!==zone()){ setPref('be_zone', nz); currentWaktu=''; loadPrayerTimes(true).catch(()=>{}); } renderHello(); $('#setVeil').classList.add('hidden'); };
 $('#disconnect').onclick = () => { BEDB.disconnect(); $('#setVeil').classList.add('hidden'); showConnect(); };
 
 function showConnect(){ $('#app').classList.add('hidden'); $('#connect').classList.remove('hidden'); }
