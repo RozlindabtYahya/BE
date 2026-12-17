@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
     /* BE. palette — charcoal, grey & rose */
@@ -19,7 +19,7 @@
     --rose:#f7c6d2; --pink:#f0a3b6; --dusty:#c9a3aa; --mauve:#a57c82;
     --bg:#fbf1f3; --card:#ffffff; --line:#f0dde2; --soft:#fbeef1; --muted:#9b8e92;
     --err:#b3261e;
-    --r:22px; --serif:'Cormorant Garamond', Georgia, serif; --sans:'Inter', system-ui, -apple-system, Roboto, sans-serif;
+    --r:22px; --serif:'Montserrat', system-ui, -apple-system, Roboto, sans-serif; --sans:'Montserrat', system-ui, -apple-system, Roboto, sans-serif;
     --shadow:0 8px 24px rgba(165,124,130,.13);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -62,7 +62,7 @@
   .bg-add b{display:block;font-size:24px;font-weight:400}
   input[type=range]{width:100%;accent-color:var(--ink)}
   .topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 2px 4px}
-  .logo{font-family:var(--serif);font-weight:700;font-size:28px;letter-spacing:.5px}
+  .logo{font-family:var(--serif);font-weight:700;font-size:24px;letter-spacing:.5px}
   .logo i{font-style:normal;color:var(--pink)}
   body.night .logo{color:#f2ebe3}
   body.night .logo i{color:var(--gold)}
@@ -71,9 +71,9 @@
   .icon-btn:disabled{opacity:.3}
   #home .topbar{align-items:flex-start;gap:10px;padding-top:18px}
   .kun .ar{font-family:'Amiri','Traditional Arabic',serif;font-size:32px;font-weight:700;line-height:1.15;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.45)}
-  .kun .tr{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--gold);margin-top:2px;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+  .kun .tr{font-family:var(--serif);font-style:italic;font-size:12px;color:var(--gold);margin-top:2px;text-shadow:0 1px 8px rgba(0,0,0,.45)}
   .tright{margin-left:auto;text-align:right;padding-top:4px}
-  .tright .clock{font-family:var(--serif);font-size:26px;font-weight:600;line-height:1;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+  .tright .clock{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.45)}
   .tright .cdate{font-size:11.5px;color:#e9dfe4;margin-top:4px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
   #home.light-sky .kun .ar,#home.light-sky .tright .clock{color:#2d2d30;text-shadow:0 1px 10px rgba(255,255,255,.6)}
   #home.light-sky .tright .cdate{color:#4a4a4e;text-shadow:none}
@@ -81,7 +81,7 @@
 
   .hello{padding-top:min(112vw,630px);text-align:left;padding-left:4px}
   .hello .salam{font-size:13px;color:var(--nmuted);letter-spacing:.6px}
-  .hello h1{font-family:var(--serif);font-weight:600;font-size:48px;line-height:1;margin:2px 0 6px;color:#fff}
+  .hello h1{font-family:var(--serif);font-weight:600;font-size:38px;letter-spacing:-.5px;line-height:1;margin:2px 0 6px;color:#fff}
   .hello .line{font-size:13.5px;color:#d9d0c7}
   .hello .tag{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:18px;margin-top:2px}
 
@@ -93,7 +93,7 @@
   .scard::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(15,12,12,.78) 0%,rgba(15,12,12,.35) 38%,rgba(15,12,12,0) 62%);z-index:0}
   .scard .deco{display:none}
   .scard>div{position:relative;z-index:1}
-  .sc-t{font-family:var(--serif);font-weight:600;font-size:36px;line-height:1;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+  .sc-t{font-family:var(--serif);font-weight:700;font-size:27px;line-height:1;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.35)}
   .sc-s{font-size:12.5px;margin-top:5px;color:rgba(255,255,255,.85)}
   .sc-chip{order:-1;margin-bottom:auto;background:rgba(255,255,255,.78);backdrop-filter:blur(6px);border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:600;color:#2b2b2d}
   .scard.journal{background:#cfd8d3 url("card-journal.jpg") center/cover}
@@ -128,7 +128,7 @@
   .pnow .pinfo{display:block;width:100%;text-align:left;color:#fff;padding:0 6px}
   .pnow .k{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#e6dbe0;text-shadow:0 1px 8px rgba(0,0,0,.4)}
   .pnow .pl{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:2px}
-  .pnow .n{font-family:var(--serif);font-size:34px;font-weight:600;line-height:1.05;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+  .pnow .n{font-family:var(--serif);font-size:26px;font-weight:600;line-height:1.05;text-shadow:0 2px 14px rgba(0,0,0,.35)}
   .pnow .tm{font-size:13.5px;color:#f1e8ec;text-shadow:0 1px 8px rgba(0,0,0,.4)}
   .pnow .tm b{font-weight:700;color:#fff}
   .pnow .go{margin-left:auto;font-size:22px;color:var(--gold)}
@@ -144,11 +144,11 @@
 
   /* Glass cards (date, to do) */
   .gcard{--ntext:#3a3a3c;--nmuted:#9b8e92;background:rgba(255,255,255,.88);box-shadow:0 8px 24px rgba(165,124,130,.15);border:1px solid rgba(255,255,255,.6);backdrop-filter:blur(14px);border-radius:24px;padding:16px;margin-bottom:12px;color:var(--ntext)}
-  .gcard h2{font-family:var(--serif);font-weight:600;font-size:24px;margin:0;display:flex;align-items:baseline;justify-content:space-between}
+  .gcard h2{font-family:var(--serif);font-weight:600;font-size:18px;margin:0;display:flex;align-items:baseline;justify-content:space-between}
   .gcard h2 small{font-family:var(--sans);font-size:12px;color:var(--nmuted);font-weight:500}
   .gcard .sub{color:var(--nmuted)}
   .dtop{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-bottom:12px}
-  .dtop .dday{font-family:var(--serif);font-size:26px;font-weight:600;line-height:1.05}
+  .dtop .dday{font-family:var(--serif);font-size:19px;font-weight:600;line-height:1.05}
   .dtop .dfull{font-size:12.5px;color:var(--nmuted)}
   .dtop .hijri{font-size:12px;color:var(--gold);text-align:right;font-weight:500}
   .week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
@@ -176,7 +176,7 @@
   .todo .del{color:var(--nmuted);font-size:15px;padding:2px 4px}
   .empty{color:var(--muted);font-size:13px;padding:6px 0 2px}
   body.night .empty{color:var(--nmuted)}
-  .footer{text-align:center;font-family:var(--serif);font-style:italic;color:var(--mauve);margin:20px 0 4px;font-size:17px}
+  .footer{text-align:center;font-family:var(--serif);font-style:italic;color:var(--mauve);margin:20px 0 4px;font-size:13px}
   body.night .footer{color:var(--gold)}
 
   .gcard .week button i{background:#fbeef1;color:#3a3a3c}
@@ -192,14 +192,14 @@
   body.night .footer{color:var(--mauve)}
   /* ---------- Section page cards (rose theme) ---------- */
   .card{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
-  .card h2{font-family:var(--serif);font-weight:600;font-size:23px;margin:0;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .card h2{font-family:var(--serif);font-weight:600;font-size:18px;margin:0;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
   .card h2 small{font-family:var(--sans);font-size:12px;color:var(--muted);font-weight:500}
   .sub{font-size:12px;color:var(--muted);margin:2px 0 12px}
 
   /* ---------- Section page ---------- */
   .pagehead{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 10px;display:flex;align-items:center;gap:10px}
   .pagehead .pt{flex:1}
-  .pagehead .pt b{display:block;font-family:var(--serif);font-size:28px;font-weight:600;line-height:1}
+  .pagehead .pt b{display:block;font-family:var(--serif);font-size:22px;font-weight:600;line-height:1}
   .pagehead .pt span{font-size:12px;color:var(--grey)}
   .daynav{display:flex;gap:6px}
   .daynav .icon-btn{width:38px;height:38px}
@@ -225,7 +225,7 @@
   /* Stepper */
   .stepper{display:flex;align-items:center;gap:10px}
   .stepper button{width:42px;height:42px;border-radius:50%;background:var(--soft);font-size:20px;color:var(--mauve)}
-  .stepper input{width:70px;text-align:center;font-family:var(--serif);font-size:32px;font-weight:600;border:none;background:none;outline:none}
+  .stepper input{width:70px;text-align:center;font-family:var(--serif);font-size:24px;font-weight:600;border:none;background:none;outline:none}
   .stepper .unit{color:var(--muted);font-size:13px}
 
   /* Inputs */
@@ -251,7 +251,7 @@
   .meal .mi{flex:1;min-width:0}
   .meal .mn{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .meal .mm{font-size:12px;color:var(--muted)}
-  .meal .mk{font-family:var(--serif);font-size:20px;font-weight:600;white-space:nowrap}
+  .meal .mk{font-family:var(--serif);font-size:16px;font-weight:600;white-space:nowrap}
   .meal .mk small{font-family:var(--sans);font-size:11px;color:var(--muted);font-weight:400}
   .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border-radius:16px;font-weight:600;font-size:14.5px}
   .btn.dark{background:var(--ink);color:#fff}
@@ -261,12 +261,12 @@
   .btn:disabled{opacity:.5}
   .mt{margin-top:12px}
   .soon-card{text-align:center;padding:34px 20px}
-  .soon-card .big{font-family:var(--serif);font-size:30px;font-weight:600}
+  .soon-card .big{font-family:var(--serif);font-size:22px;font-weight:600}
   .soon-card p{color:var(--grey);font-size:14px;margin:8px 0 0}
 
   /* ---------- My Prayer Board ---------- */
   .board{position:relative;padding-bottom:80px}
-  .bh{font-family:var(--serif);font-weight:600;font-size:34px;margin:4px 2px 10px;line-height:1}
+  .bh{font-family:var(--serif);font-weight:700;font-size:26px;margin:4px 2px 10px;line-height:1}
   .btabs{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 14px;padding:0 16px;scrollbar-width:none}
   .btabs::-webkit-scrollbar{display:none}
   .btabs button{white-space:nowrap;padding:7px 14px;border-radius:99px;background:#fff;font-size:13px;border:1.5px solid var(--line)}
@@ -275,9 +275,9 @@
   .fglow{position:absolute;right:-50px;top:-60px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(216,178,106,.35),transparent 70%)}
   .flbl{position:relative;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#d8b26a}
   .far{position:relative;font-family:'Amiri',serif;font-size:25px;line-height:1.9;text-align:right;margin:8px 0 6px}
-  .fimg{display:block;width:100%;border-radius:12px;margin:10px 0 6px}
+  .fimg{position:relative;display:block;width:100%;border-radius:12px;margin:10px 0 6px}
   .frumi{position:relative;font-style:italic;font-size:13px;color:#e8dcef}
-  .fmak{position:relative;font-size:13px;color:#d9cfe2;margin-top:6px;transition:filter .3s}
+  .fmak{position:relative;font-size:13.5px;color:#e6ddeb;margin-top:6px;transition:filter .3s;white-space:pre-wrap}
   .fmak.blur{filter:blur(5px)}
   .fsrc{position:relative;font-size:11.5px;color:#d8b26a;margin-top:8px}
   .fbtns{position:relative;display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
@@ -292,7 +292,7 @@
   .paper .s{font-size:10.5px;color:var(--mauve);margin-top:6px}
   .snap{background:#fff;padding:7px 7px 28px;box-shadow:0 6px 16px rgba(120,90,80,.18)}
   .snap img{display:block;width:100%;height:auto}
-  .snap .cap{position:absolute;left:10px;right:10px;bottom:6px;font-family:var(--serif);font-style:italic;font-size:13px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .snap .cap{position:absolute;left:10px;right:10px;bottom:7px;font-family:var(--serif);font-style:italic;font-size:11px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .tilt1{transform:rotate(-1.6deg)} .tilt2{transform:rotate(1.4deg)} .tilt3{transform:rotate(-.6deg)} .tilt4{transform:rotate(.9deg)}
   .bpill{display:inline-block;font-size:10px;font-weight:700;padding:3px 8px;border-radius:99px;margin-top:8px}
   .st0{background:#f3e6ea;color:var(--mauve)} .st1{background:#fff1d6;color:#9a6b00} .st2{background:#e4f3e8;color:#3d7a52}
@@ -315,10 +315,15 @@
   .bfab{position:fixed;right:20px;bottom:calc(24px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;background:var(--ink);color:#fff;font-size:28px;box-shadow:0 10px 24px rgba(58,58,60,.35);z-index:15}
   .bmenu{position:fixed;right:20px;bottom:calc(92px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;align-items:flex-end;z-index:15}
   .bmenu button{background:#fff;border-radius:99px;padding:10px 16px;font-size:13.5px;font-weight:600;box-shadow:0 6px 18px rgba(165,124,130,.25)}
-  .paste{border:1.5px dashed var(--dusty);border-radius:16px;min-height:96px;padding:14px;text-align:center;color:var(--mauve);font-size:13px;background:var(--soft) center/contain no-repeat;outline:none;caret-color:transparent;display:grid;place-items:center}
-  .paste.has span{display:none}
-  .paste.has{height:200px;border-style:solid;background-color:#fff}
-  .paste img{display:none}
+  .bq{margin:0 0 12px}
+  .bcount{font-size:12px;color:var(--muted);margin:0 2px 4px}
+  .bprev{height:200px;border-radius:16px;background:#fff center/contain no-repeat;border:1.5px solid var(--line);margin-bottom:8px}
+  .flink{position:relative;display:block;margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;font-size:13px;text-decoration:none;word-break:break-all}
+  .flink b{display:block;font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:#d8b26a;margin-bottom:2px}
+  .linkcard .dom{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--ink);overflow-wrap:break-word}
+  .linkcard .lk{font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--mauve);margin-bottom:4px}
+  .bit.sel .paper,.bit.sel .snap{outline:2px solid var(--ink);outline-offset:3px}
+  .fav svg{width:14px;height:14px}
   .arf{font-family:'Amiri',serif;font-size:19px;text-align:right}
 
   /* Bottom sheet */
@@ -326,13 +331,13 @@
   .sheet{color:var(--ink);background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));animation:up .22s ease}
   @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
   .grab{width:42px;height:4px;border-radius:9px;background:var(--line);margin:4px auto 12px}
-  .sheet h3{font-family:var(--serif);font-size:27px;margin:0 0 4px;font-weight:600}
+  .sheet h3{font-family:var(--serif);font-size:20px;margin:0 0 4px;font-weight:600}
   .photo-drop{border:1.5px dashed var(--dusty);border-radius:18px;height:170px;display:grid;place-items:center;color:var(--muted);background:var(--soft) center/cover no-repeat;position:relative;overflow:hidden;width:100%}
   .photo-drop.has{border-style:solid;border-color:var(--line)}
   .photo-drop.has span:first-child{display:none}
   .photo-x{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;background:rgba(43,43,45,.6);color:#fff;font-size:16px;display:grid;place-items:center}
   .ai-box{background:var(--soft);border-radius:16px;padding:12px 14px;margin-top:10px;font-size:13px}
-  .ai-box b{font-family:var(--serif);font-size:22px}
+  .ai-box b{font-family:var(--serif);font-size:18px}
   .ai-box ul{margin:6px 0 0;padding-left:18px}
   .ai-box .note{font-style:italic;margin-top:6px}
   .ai-btn{white-space:nowrap;padding:11px 14px;border-radius:14px;background:var(--ink);color:#fff;font-weight:600;font-size:13.5px}
@@ -347,8 +352,8 @@
 
   /* Connect screen */
   .connect{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:30px 24px;background:radial-gradient(70% 50% at 80% 20%,var(--rose),transparent 70%)}
-  .connect .logo{font-size:76px}
-  .connect .tagline{font-family:var(--serif);font-style:italic;color:var(--mauve);font-size:22px;margin-bottom:34px}
+  .connect .logo{font-size:56px}
+  .connect .tagline{font-family:var(--serif);font-style:italic;color:var(--mauve);font-size:16px;margin-bottom:34px}
 </style>
 </head>
 <body>
@@ -472,28 +477,32 @@
 
   <!-- PRAYER -->
   <section class="card kahfi hidden" data-sec="prayer" id="kahfiCard">
-    <h2>Jumaat Mubarak ✦</h2>
-    <div class="sub">Sunnah membaca Surah Al-Kahfi pada hari Jumaat</div>
-    <div class="chips"><button class="chip" data-bool="AlKahfi">Surah Al-Kahfi — done</button></div>
+    <h2>Jumu'ah Mubarak</h2>
+    <div class="sub">It is sunnah to read Surah Al-Kahfi on Friday</div>
+    <div class="chips"><button class="chip" data-bool="AlKahfi">Surah Al-Kahfi — read</button></div>
   </section>
   <!-- MY PRAYER BOARD -->
   <section class="board" data-sec="prayer">
     <h1 class="bh">My Prayer Board</h1>
+    <input id="bQ" class="field bq" placeholder="Search your board" type="search" autocomplete="off">
     <div class="btabs" id="bTabs"></div>
     <div class="feat hidden" id="bFeat">
       <span class="fglow"></span>
-      <div class="flbl">✦ Hafalan minggu ini</div>
-      <div class="far" id="fAr" dir="rtl" lang="ar"></div>
+      <div class="flbl" id="fLbl"></div>
       <img class="fimg hidden" id="fImg" alt="">
+      <div class="far hidden" id="fAr" dir="rtl" lang="ar"></div>
       <div class="frumi" id="fRumi"></div>
-      <div class="fmak blur" id="fMak"></div>
+      <div class="fmak" id="fMak"></div>
+      <a class="flink hidden" id="fLink" target="_blank" rel="noopener"></a>
       <div class="fsrc" id="fSrc"></div>
-      <div class="fbtns"><button id="fShow">👁 Tunjuk maksud</button><button id="fNext">🔁 Seterusnya</button><button class="g" id="fDone">✓ Sudah hafal</button></div>
+      <div class="fbtns"><button id="fHide">Hide meaning</button><button id="fMem">Mark as memorised</button><button id="fFav">Favourite</button><button class="g" id="fEdit">Edit</button></div>
     </div>
+    <div class="bcount" id="bCount"></div>
     <div class="book" id="bBook"></div>
-    <div class="empty hidden" id="bEmpty">Your board is empty. Tap ＋ to add your first doa or ayat. ✦</div>
-    <div class="bmenu hidden" id="bMenu"><button id="bmWrite">✍ Tulis doa / ayat</button><button id="bmPaste">🖼 Tampal gambar</button></div>
-    <button class="bfab" id="bFab" aria-label="Add">＋</button>
+    <button class="btn line hidden" id="bMore" style="margin-top:8px">Show more</button>
+    <div class="empty hidden" id="bEmpty">Your board is empty. Tap + to add your first clipping.</div>
+    <div class="bmenu hidden" id="bMenu"><button id="bmImage">Add image</button><button id="bmText">Write doa or ayat</button><button id="bmLink">Save a link</button></div>
+    <button class="bfab" id="bFab" aria-label="Add">+</button>
   </section>
 
   <!-- MENU -->
@@ -570,21 +579,23 @@
   <div class="sheet" role="dialog" aria-label="My Prayer Board">
     <div class="grab"></div>
     <h3 id="bTitle">Add to My Prayer Board</h3>
-    <label class="lbl">Jenis</label>
-    <div class="chips" id="bType"><button class="chip" data-bt="Doa">Doa</button><button class="chip" data-bt="Al-Quran">Al-Quran</button><button class="chip" data-bt="Hadith">Hadith</button><button class="chip" data-bt="Zikir">Zikir</button></div>
-    <label class="lbl">Gambar (tampal atau pilih dari galeri)</label>
-    <div class="paste" id="bPaste" contenteditable="true" inputmode="none" spellcheck="false"><span>📋 Tekan lama di sini → <b>Paste</b><br><small>atau tap 🖼 di bawah untuk pilih gambar / screenshot</small></span></div>
-    <div class="row mt" style="margin-top:8px"><button class="btn line" id="bPick" type="button" style="padding:9px">🖼 Pilih dari galeri</button><button class="btn ghost hidden" id="bNoImg" type="button" style="padding:9px;width:auto">✕ Buang</button></div>
+    <label class="lbl">Category</label>
+    <div class="chips" id="bType"><button class="chip" data-bt="Doa">Doa</button><button class="chip" data-bt="Al-Quran">Quran</button><button class="chip" data-bt="Hadith">Hadith</button><button class="chip" data-bt="Zikir">Zikir</button></div>
+    <label class="lbl">Image</label>
+    <div class="bprev hidden" id="bPrev"></div>
+    <div class="row"><button class="btn line" id="bPick" type="button" style="padding:10px">Choose image</button><button class="btn ghost hidden" id="bNoImg" type="button" style="padding:10px;width:auto">Remove</button></div>
     <input type="file" id="bFile" accept="image/*" class="hidden">
-    <label class="lbl">Teks Arab (pilihan)</label>
+    <label class="lbl">Link (optional)</label>
+    <input id="bLink" class="field" type="url" inputmode="url" placeholder="https://" autocomplete="off">
+    <label class="lbl">Arabic text (optional)</label>
     <textarea id="bAr" class="field arf" rows="2" dir="rtl" lang="ar"></textarea>
-    <label class="lbl">Rumi</label><textarea id="bRumi" class="field" rows="2"></textarea>
-    <label class="lbl">Maksud</label><textarea id="bMak" class="field" rows="2"></textarea>
-    <label class="lbl">Sumber</label><input id="bSrc" class="field" placeholder="cth: Al-Baqarah 2:201">
-    <label class="lbl">Status hafalan</label>
-    <div class="chips" id="bStat"><button class="chip" data-bs="Belum hafal">○ Belum hafal</button><button class="chip" data-bs="Sedang hafal">◐ Sedang hafal</button><button class="chip" data-bs="Sudah hafal">✓ Sudah hafal</button></div>
-    <button class="chip mt" id="bFav" type="button" style="margin-top:12px">☆ Favourite</button>
-    <button class="btn dark mt" id="bSave">Simpan ✦</button>
+    <label class="lbl">Transliteration</label><textarea id="bRumi" class="field" rows="2"></textarea>
+    <label class="lbl">Meaning or notes</label><textarea id="bMak" class="field" rows="2"></textarea>
+    <label class="lbl">Source or title</label><input id="bSrc" class="field" placeholder="e.g. Al-Baqarah 2:201">
+    <label class="lbl">Memorising</label>
+    <div class="chips" id="bStat"><button class="chip" data-bs="Not memorised">Not memorised</button><button class="chip" data-bs="Memorising">Memorising</button><button class="chip" data-bs="Memorised">Memorised</button></div>
+    <button class="chip" id="bFav" type="button" style="margin-top:12px">Favourite</button>
+    <button class="btn dark mt" id="bSave">Save</button>
     <button class="btn ghost mt hidden" id="bDel">Delete</button>
     <button class="btn mt" id="bCancel">Cancel</button>
   </div>
@@ -642,7 +653,7 @@
     <button class="btn line mt hidden" id="installBtn">⬇ Install BE. on this phone</button>
     <button class="btn dark mt" id="setSave">Save</button>
     <button class="btn ghost mt" id="disconnect">Disconnect this phone</button>
-    <div class="status">BE. version 1.7 · My Prayer Board</div>
+    <div class="status">BE. version 1.8 · Montserrat</div>
   </div>
 </div>
 
@@ -1013,180 +1024,196 @@ $$('[data-text]').forEach(el => el.addEventListener('input', () => { day[el.data
 /* =================================================================
  *  MY PRAYER BOARD
  * ================================================================= */
-let board = [], bFilter = 'Semua', featIdx = 0, boardLoaded = false;
-const BTABS = ['Semua','Doa','Al-Quran','Hadith','Zikir','★ Favourite'];
+let board = [], bFilter = 'All', bSel = '', bShown = 24, boardLoaded = false;
+const BTABS = [['All','All'],['Doa','Doa'],['Al-Quran','Quran'],['Hadith','Hadith'],['Zikir','Zikir'],['Links','Links'],['Fav','Favourites']];
 const PHOTO_CACHE = {};
+const STAR = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
 function hashN(id, n){ let h = 7; for (const c of String(id)) h = (h*31 + c.charCodeAt(0)) >>> 0; return h % n; }
-function stCls(st){ return st==='Sudah hafal' ? 'st2' : st==='Sedang hafal' ? 'st1' : 'st0'; }
-function stTxt(st){ return st==='Sudah hafal' ? '✓ Sudah hafal' : st==='Sedang hafal' ? '◐ Sedang hafal' : '○ Belum hafal'; }
+function normStatus(st){ return st==='Sudah hafal' ? 'Memorised' : st==='Sedang hafal' ? 'Memorising' : (st==='Memorised'||st==='Memorising') ? st : 'Not memorised'; }
+function stCls(st){ return st==='Memorised' ? 'st2' : st==='Memorising' ? 'st1' : 'st0'; }
+function typeName(t){ return t==='Al-Quran' ? 'Quran' : (t||'Doa'); }
+function domainOf(u){ try{ return new URL(u).hostname.replace(/^www\./,''); }catch(e){ return u; } }
 function el(tag, cls, txt){ const e = document.createElement(tag); if (cls) e.className = cls; if (txt!=null) e.textContent = txt; return e; }
+function fmtDay(s){ const d = new Date(String(s).replace(' ','T')); return isNaN(d) ? '' : d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}); }
 
 async function loadBoard(){
-  if (!boardLoaded){ board = BEDB.cachedBoard(); renderBoard(); }
-  try{ board = await BEDB.getBoard(); boardLoaded = true; renderBoard(); }
+  if (!boardLoaded){ board = BEDB.cachedBoard().map(b => Object.assign(b,{Status:normStatus(b.Status)})); renderBoard(); }
+  try{ board = (await BEDB.getBoard()).map(b => Object.assign(b,{Status:normStatus(b.Status)})); boardLoaded = true; renderBoard(); }
   catch(e){ if (!board.length) toast(friendlyError(e)); }
+}
+
+function boardFiltered(){
+  const q = ($('#bQ').value||'').trim().toLowerCase();
+  return board.filter(b => {
+    if (bFilter==='Fav' && !b.Fav) return false;
+    if (bFilter==='Links' && !b.Link) return false;
+    if (!['All','Fav','Links'].includes(bFilter) && b.Type!==bFilter) return false;
+    if (q){ const hay = [b.Arabic,b.Rumi,b.Meaning,b.Source,b.Link,typeName(b.Type)].join(' ').toLowerCase(); if (!hay.includes(q)) return false; }
+    return true;
+  });
 }
 
 function renderBoard(){
   // tabs
   const tabs = $('#bTabs'); tabs.innerHTML = '';
-  BTABS.forEach(t => {
-    const n = t==='Semua' ? board.length : t==='★ Favourite' ? board.filter(b=>b.Fav).length : board.filter(b=>b.Type===t).length;
-    const b = el('button', t===bFilter ? 'on' : '', t + (n ? ' · '+n : ''));
-    b.onclick = () => { bFilter = t; renderBoard(); };
+  BTABS.forEach(([key,label]) => {
+    const n = key==='All' ? board.length : key==='Fav' ? board.filter(b=>b.Fav).length : key==='Links' ? board.filter(b=>b.Link).length : board.filter(b=>b.Type===key).length;
+    const b = el('button', key===bFilter ? 'on' : '', label + (n ? ' · '+n : ''));
+    b.onclick = () => { bFilter = key; bSel = ''; bShown = 24; renderBoard(); };
     tabs.appendChild(b);
   });
-  // book
-  const list = board.filter(b => bFilter==='Semua' ? true : bFilter==='★ Favourite' ? b.Fav : b.Type===bFilter);
-  const book = $('#bBook'); book.innerHTML = '';
+  const list = boardFiltered();
   $('#bEmpty').classList.toggle('hidden', !!board.length);
-  list.forEach(it => {
-    const hasText = String(it.Arabic||it.Meaning||it.Rumi||'').trim();
-    const w = el('button', 'bit tilt' + (1 + hashN(it.ID+'t', 4)));
-    const tape = el('span', 'tape t' + hashN(it.ID, 12) + (hashN(it.ID+'r',2) ? ' r' : ''));
-    w.appendChild(tape);
-    if (it.Fav) w.appendChild(el('span','fav','★'));
-    if (it.Thumb && !hasText){
-      const p = el('div','snap'); const img = new Image(); img.src = it.Thumb; img.alt = ''; p.appendChild(img);
-      p.appendChild(el('span','cap', it.Source || it.Type || ''));
-      w.appendChild(p);
-    } else {
-      const p = el('div','paper');
-      if (it.Thumb){ const img = new Image(); img.src = it.Thumb; img.alt=''; img.style.cssText='display:block;width:100%;border-radius:4px;margin-bottom:8px'; p.appendChild(img); }
-      if (it.Arabic){ const a = el('div','ar', it.Arabic); a.dir='rtl'; a.lang='ar'; p.appendChild(a); }
-      if (it.Rumi) p.appendChild(el('div','rm', it.Rumi));
-      if (it.Meaning) p.appendChild(el('div','m', it.Meaning));
-      if (it.Source) p.appendChild(el('div','s', it.Source));
-      p.appendChild(el('span','bpill '+stCls(it.Status), stTxt(it.Status)));
-      w.appendChild(p);
-    }
-    w.onclick = () => openBoard(it);
-    book.appendChild(w);
-  });
-  renderFeat();
+  // main display = the clipping you tapped, or the most recent in this tab
+  let sel = list.find(b => b.ID===bSel) || list[0];
+  bSel = sel ? sel.ID : '';
+  renderFeat(sel);
+  // the rest, pinned with washi tape
+  const rest = list.filter(b => !sel || b.ID!==sel.ID);
+  $('#bCount').textContent = list.length ? list.length + (list.length===1 ? ' clipping' : ' clippings') : (board.length ? 'Nothing found' : '');
+  const book = $('#bBook'); book.innerHTML = '';
+  rest.slice(0, bShown).forEach(it => book.appendChild(clipEl(it)));
+  $('#bMore').classList.toggle('hidden', rest.length <= bShown);
 }
 
-function featList(){
-  const notDone = board.filter(b => b.Status!=='Sudah hafal');
-  return notDone.filter(b=>b.Status==='Sedang hafal').concat(notDone.filter(b=>b.Status!=='Sedang hafal'));
+function clipEl(it){
+  const hasText = String(it.Arabic||it.Meaning||it.Rumi||'').trim();
+  const w = el('button', 'bit tilt' + (1 + hashN(it.ID+'t', 4)));
+  w.appendChild(el('span', 'tape t' + hashN(it.ID, 12) + (hashN(it.ID+'r',2) ? ' r' : '')));
+  if (it.Fav){ const f = el('span','fav'); f.innerHTML = STAR; w.appendChild(f); }
+  if (it.Thumb && !hasText){
+    const p = el('div','snap'); const img = new Image(); img.src = it.Thumb; img.alt = ''; img.loading = 'lazy'; p.appendChild(img);
+    p.appendChild(el('span','cap', it.Source || typeName(it.Type)));
+    w.appendChild(p);
+  } else if (it.Link && !hasText && !it.Thumb){
+    const p = el('div','paper linkcard');
+    p.appendChild(el('div','lk','Link · ' + typeName(it.Type)));
+    p.appendChild(el('div','dom', it.Source || domainOf(it.Link)));
+    if (it.Source) p.appendChild(el('div','s', domainOf(it.Link)));
+    w.appendChild(p);
+  } else {
+    const p = el('div','paper');
+    if (it.Thumb){ const img = new Image(); img.src = it.Thumb; img.alt=''; img.loading='lazy'; img.style.cssText='display:block;width:100%;border-radius:4px;margin-bottom:8px'; p.appendChild(img); }
+    if (it.Arabic){ const a = el('div','ar', it.Arabic); a.dir='rtl'; a.lang='ar'; p.appendChild(a); }
+    if (it.Rumi) p.appendChild(el('div','rm', it.Rumi));
+    if (it.Meaning) p.appendChild(el('div','m', it.Meaning));
+    if (it.Source) p.appendChild(el('div','s', it.Source));
+    if (it.Link) p.appendChild(el('div','s', 'Link: ' + domainOf(it.Link)));
+    p.appendChild(el('span','bpill '+stCls(it.Status), it.Status));
+    w.appendChild(p);
+  }
+  w.onclick = () => { bSel = it.ID; renderBoard(); $('#bFeat').scrollIntoView({behavior:'smooth', block:'start'}); };
+  return w;
 }
-async function renderFeat(){
-  const L = featList(), box = $('#bFeat');
-  if (!L.length){ box.classList.add('hidden'); return; }
-  box.classList.remove('hidden');
-  const it = L[featIdx % L.length];
-  $('#fAr').textContent = it.Arabic || '';
-  $('#fAr').classList.toggle('hidden', !it.Arabic);
+
+async function renderFeat(it){
+  const box = $('#bFeat');
+  if (!it){ box.classList.add('hidden'); return; }
+  box.classList.remove('hidden'); box.dataset.id = it.ID;
+  $('#fLbl').textContent = [typeName(it.Type), fmtDay(it.CreatedAt)].filter(Boolean).join(' · ');
+  $('#fAr').textContent = it.Arabic || ''; $('#fAr').classList.toggle('hidden', !it.Arabic);
   $('#fRumi').textContent = it.Rumi || '';
-  $('#fMak').textContent = it.Meaning || '';
-  $('#fMak').classList.add('blur'); $('#fShow').textContent = '👁 Tunjuk maksud';
-  $('#fShow').classList.toggle('hidden', !it.Meaning);
-  $('#fSrc').textContent = [it.Type, it.Source].filter(Boolean).join(' · ');
-  $('#fNext').classList.toggle('hidden', L.length < 2);
+  $('#fMak').textContent = it.Meaning || ''; $('#fMak').classList.remove('blur');
+  $('#fHide').textContent = 'Hide meaning'; $('#fHide').classList.toggle('hidden', !it.Meaning);
+  $('#fSrc').textContent = it.Source || '';
+  const lk = $('#fLink');
+  if (it.Link){ lk.href = it.Link; lk.innerHTML = '<b>Open link</b>'; lk.appendChild(document.createTextNode(domainOf(it.Link))); lk.classList.remove('hidden'); } else lk.classList.add('hidden');
+  $('#fMem').textContent = it.Status==='Memorised' ? 'Memorised' : 'Mark as memorised';
+  $('#fMem').classList.toggle('g', it.Status==='Memorised');
+  $('#fFav').textContent = it.Fav ? 'Remove from favourites' : 'Add to favourites';
   const img = $('#fImg');
-  if (it.Thumb && !it.Arabic){
+  if (it.Thumb){
     img.src = PHOTO_CACHE[it.PhotoId] || it.Thumb; img.classList.remove('hidden');
-    if (it.PhotoId && !PHOTO_CACHE[it.PhotoId]){ try{ PHOTO_CACHE[it.PhotoId] = await BEDB.getPhoto(it.PhotoId); if (featList()[featIdx % featList().length]===it) img.src = PHOTO_CACHE[it.PhotoId]; }catch(e){} }
+    if (it.PhotoId && !PHOTO_CACHE[it.PhotoId]){
+      try{ PHOTO_CACHE[it.PhotoId] = await BEDB.getPhoto(it.PhotoId); if ($('#bFeat').dataset.id===it.ID) img.src = PHOTO_CACHE[it.PhotoId]; }catch(e){}
+    }
   } else img.classList.add('hidden');
-  box.dataset.id = it.ID;
 }
-$('#fShow').onclick = () => { const m = $('#fMak'); m.classList.toggle('blur'); $('#fShow').textContent = m.classList.contains('blur') ? '👁 Tunjuk maksud' : '🙈 Sembunyi'; };
-$('#fNext').onclick = () => { featIdx++; renderFeat(); };
-$('#fDone').onclick = async () => {
-  const it = board.find(b => b.ID===$('#bFeat').dataset.id); if (!it) return;
-  it.Status = 'Sudah hafal'; BEDB.cacheBoard(board); renderBoard(); toast('Alhamdulillah, sudah hafal ✦');
-  try{ await BEDB.saveBoard({ ID: it.ID, Status: 'Sudah hafal' }); }catch(e){ toast(friendlyError(e)); }
-};
+function featItem(){ return board.find(b => b.ID===$('#bFeat').dataset.id); }
+async function patchItem(it, patch){
+  Object.assign(it, patch); BEDB.cacheBoard(board); renderBoard();
+  try{ await BEDB.saveBoard(Object.assign({ ID: it.ID }, patch)); }catch(e){ toast(friendlyError(e)); }
+}
+$('#fHide').onclick = () => { const m = $('#fMak'); m.classList.toggle('blur'); $('#fHide').textContent = m.classList.contains('blur') ? 'Show meaning' : 'Hide meaning'; };
+$('#fMem').onclick = () => { const it = featItem(); if (it) patchItem(it, { Status: it.Status==='Memorised' ? 'Memorising' : 'Memorised' }); };
+$('#fFav').onclick = () => { const it = featItem(); if (it) patchItem(it, { Fav: !it.Fav }); };
+$('#fEdit').onclick = () => { const it = featItem(); if (it) openBoard(it); };
+$('#fImg').onclick = () => { $('#viewerImg').src = $('#fImg').src; $('#viewer').classList.remove('hidden'); };
+$('#bQ').addEventListener('input', () => { bSel = ''; bShown = 24; renderBoard(); });
+$('#bMore').onclick = () => { bShown += 24; renderBoard(); };
 
-/* FAB menu */
+/* + menu */
 $('#bFab').onclick = () => $('#bMenu').classList.toggle('hidden');
-$('#bmWrite').onclick = () => { $('#bMenu').classList.add('hidden'); openBoard(null); };
-$('#bmPaste').onclick = () => { $('#bMenu').classList.add('hidden'); openBoard(null, 'paste'); };
+$('#bmImage').onclick = () => { $('#bMenu').classList.add('hidden'); openBoard(null); $('#bFile').click(); };
+$('#bmText').onclick = () => { $('#bMenu').classList.add('hidden'); openBoard(null); setTimeout(()=>$('#bAr').focus(), 250); };
+$('#bmLink').onclick = () => { $('#bMenu').classList.add('hidden'); openBoard(null); setTimeout(()=>$('#bLink').focus(), 250); };
 
 /* Add / edit sheet */
-let bEditing = null, bPhoto = null, bThumb = null, bRemove = false, bTypeSel = 'Doa', bStatSel = 'Belum hafal', bFavSel = false;
-const PASTE_HTML = '<span>📋 Tekan lama di sini → <b>Paste</b><br><small>atau tap 🖼 di bawah untuk pilih gambar / screenshot</small></span>';
+let bEditing = null, bPhoto = null, bThumb = null, bRemove = false, bTypeSel = 'Doa', bStatSel = 'Not memorised', bFavSel = false;
 function setChips(sel, attr, val){ $$(sel+' ['+attr+']').forEach(c => c.classList.toggle('on', c.getAttribute(attr)===val)); }
-function showBoardImg(src){
-  const z = $('#bPaste'); z.innerHTML = PASTE_HTML;
-  z.style.backgroundImage = src ? 'url("'+src+'")' : ''; z.classList.toggle('has', !!src);
-  $('#bNoImg').classList.toggle('hidden', !src);
-}
-function openBoard(it, mode){
+function showBoardImg(src){ const p = $('#bPrev'); p.style.backgroundImage = src ? 'url("'+src+'")' : ''; p.classList.toggle('hidden', !src); $('#bNoImg').classList.toggle('hidden', !src); $('#bPick').textContent = src ? 'Change image' : 'Choose image'; }
+function setFavBtn(){ $('#bFav').classList.toggle('on', bFavSel); }
+function openBoard(it){
   bEditing = it || null; bPhoto = null; bThumb = null; bRemove = false;
-  bTypeSel = it ? (it.Type||'Doa') : 'Doa'; bStatSel = it ? (it.Status||'Belum hafal') : 'Belum hafal'; bFavSel = !!(it && it.Fav);
-  $('#bTitle').textContent = it ? 'Edit · My Prayer Board' : 'Add to My Prayer Board';
-  setChips('#bType','data-bt',bTypeSel); setChips('#bStat','data-bs',bStatSel);
-  $('#bFav').textContent = bFavSel ? '★ Favourite' : '☆ Favourite'; $('#bFav').classList.toggle('on', bFavSel);
+  bTypeSel = it ? (it.Type||'Doa') : (['Doa','Al-Quran','Hadith','Zikir'].includes(bFilter) ? bFilter : 'Doa');
+  bStatSel = it ? normStatus(it.Status) : 'Not memorised'; bFavSel = !!(it && it.Fav);
+  $('#bTitle').textContent = it ? 'Edit clipping' : 'Add to My Prayer Board';
+  setChips('#bType','data-bt',bTypeSel); setChips('#bStat','data-bs',bStatSel); setFavBtn();
   $('#bAr').value = it ? (it.Arabic||'') : ''; $('#bRumi').value = it ? (it.Rumi||'') : '';
   $('#bMak').value = it ? (it.Meaning||'') : ''; $('#bSrc').value = it ? (it.Source||'') : '';
-  showBoardImg(it && it.Thumb ? it.Thumb : null);
-  if (it && it.PhotoId){ BEDB.getPhoto(it.PhotoId).then(p => { if (bEditing===it && !bPhoto && !bRemove) showBoardImg(p); }).catch(()=>{}); }
+  $('#bLink').value = it ? (it.Link||'') : '';
+  showBoardImg(it && it.Thumb ? (PHOTO_CACHE[it.PhotoId] || it.Thumb) : null);
   $('#bDel').classList.toggle('hidden', !it);
   $('#boardVeil').classList.remove('hidden');
-  if (mode==='paste') setTimeout(()=>$('#bPaste').focus(), 250);
 }
 function closeBoard(){ $('#boardVeil').classList.add('hidden'); bEditing = null; }
 $$('#bType [data-bt]').forEach(c => c.onclick = () => { bTypeSel = c.dataset.bt; setChips('#bType','data-bt',bTypeSel); });
 $$('#bStat [data-bs]').forEach(c => c.onclick = () => { bStatSel = c.dataset.bs; setChips('#bStat','data-bs',bStatSel); });
-$('#bFav').onclick = () => { bFavSel = !bFavSel; $('#bFav').textContent = bFavSel ? '★ Favourite' : '☆ Favourite'; $('#bFav').classList.toggle('on', bFavSel); };
+$('#bFav').onclick = () => { bFavSel = !bFavSel; setFavBtn(); };
 $('#bCancel').onclick = closeBoard;
 $('#boardVeil').onclick = e => { if (e.target.id==='boardVeil') closeBoard(); };
-
 async function setBoardImgFromBlob(blob){
   try{
-    bPhoto = await resizeImage(blob, 1200, 0.82);
+    bPhoto = await resizeImage(blob, 1400, 0.85);
     bThumb = await resizeImage(blob, 340, 0.62);
     if (bThumb.length > 44000) bThumb = await resizeImage(blob, 260, 0.55);
     bRemove = false; showBoardImg(bPhoto);
-  }catch(e){ toast('Could not read that picture'); }
+  }catch(e){ toast('Could not read that image'); }
 }
-// Paste a picture (long-press → Paste)
-$('#bPaste').addEventListener('paste', e => {
-  e.preventDefault();
-  const items = (e.clipboardData && e.clipboardData.items) || [];
-  for (const it of items){
-    if (it.kind==='file' && it.type.startsWith('image/')){ setBoardImgFromBlob(it.getAsFile()); return; }
-  }
-  const txt = e.clipboardData && e.clipboardData.getData('text');
-  if (txt){ if (/[\u0600-\u06FF]/.test(txt) && !$('#bAr').value) $('#bAr').value = txt.trim(); else if (!$('#bMak').value) $('#bMak').value = txt.trim(); toast('Teks ditampal ✓'); }
-  else toast('Tiada gambar untuk ditampal — copy gambar dulu');
-});
-// Some keyboards insert the picture directly
-$('#bPaste').addEventListener('input', async () => {
-  const z = $('#bPaste'); const img = z.querySelector('img');
-  if (img && img.src && img.src.startsWith('data:')){ try{ const b = await (await fetch(img.src)).blob(); setBoardImgFromBlob(b); }catch(e){} }
-  else if (img) toast('Gambar ini tak boleh ditampal terus — simpan dulu, kemudian pilih dari galeri');
-  showBoardImg(bPhoto || (bEditing && !bRemove ? bEditing.Thumb : null));
-});
 $('#bPick').onclick = () => $('#bFile').click();
 $('#bFile').onchange = e => { const f = e.target.files && e.target.files[0]; e.target.value=''; if (f) setBoardImgFromBlob(f); };
 $('#bNoImg').onclick = () => { bPhoto = null; bThumb = null; bRemove = !!(bEditing && bEditing.PhotoId); showBoardImg(null); };
 
 $('#bSave').onclick = async () => {
   const ar = $('#bAr').value.trim(), rumi = $('#bRumi').value.trim(), mak = $('#bMak').value.trim(), src = $('#bSrc').value.trim();
+  let link = $('#bLink').value.trim();
+  if (link && !/^https?:\/\//i.test(link)) link = 'https://' + link;
   const hasImg = bPhoto || (bEditing && bEditing.Thumb && !bRemove);
-  if (!ar && !rumi && !mak && !hasImg){ toast('Tampal gambar atau tulis doa dulu'); return; }
-  const item = { Type: bTypeSel, Arabic: ar, Rumi: rumi, Meaning: mak, Source: src, Status: bStatSel, Fav: bFavSel };
+  if (!ar && !rumi && !mak && !hasImg && !link){ toast('Add an image, a link or some text first'); return; }
+  const item = { Type: bTypeSel, Arabic: ar, Rumi: rumi, Meaning: mak, Source: src, Link: link, Status: bStatSel, Fav: bFavSel };
   if (bEditing) item.ID = bEditing.ID;
   if (bPhoto){ item.photo = bPhoto; item.thumb = bThumb; }
   if (bRemove) item.removePhoto = true;
-  const btn = $('#bSave'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Saving…';
+  const btn = $('#bSave'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Saving';
   try{
     const saved = await BEDB.saveBoard(item);
+    saved.Status = normStatus(saved.Status);
     if (saved.PhotoId && bPhoto) PHOTO_CACHE[saved.PhotoId] = bPhoto;
     const i = board.findIndex(b => b.ID===saved.ID);
     if (i>=0) board[i] = saved; else board.unshift(saved);
-    BEDB.cacheBoard(board); renderBoard(); closeBoard(); toast('Disimpan ✦');
+    bSel = saved.ID;
+    if (!['All','Fav','Links'].includes(bFilter) && bFilter!==saved.Type) bFilter = saved.Type;
+    BEDB.cacheBoard(board); renderBoard(); closeBoard(); toast('Saved');
+    $('#bFeat').scrollIntoView({behavior:'smooth', block:'start'});
   }catch(e){ toast(friendlyError(e), 4000); }
-  finally{ btn.disabled = false; btn.textContent = 'Simpan ✦'; }
+  finally{ btn.disabled = false; btn.textContent = 'Save'; }
 };
 $('#bDel').onclick = async () => {
   if (!bEditing) return;
   const btn = $('#bDel');
   if (btn.dataset.c!=='1'){ btn.dataset.c='1'; btn.textContent='Tap again to delete'; setTimeout(()=>{ btn.dataset.c=''; btn.textContent='Delete'; },3000); return; }
   const id = bEditing.ID; btn.disabled = true;
-  try{ await BEDB.deleteBoard(id); board = board.filter(b => b.ID!==id); BEDB.cacheBoard(board); renderBoard(); closeBoard(); toast('Deleted'); }
+  try{ await BEDB.deleteBoard(id); board = board.filter(b => b.ID!==id); if (bSel===id) bSel=''; BEDB.cacheBoard(board); renderBoard(); closeBoard(); toast('Deleted'); }
   catch(e){ toast(friendlyError(e)); }
   finally{ btn.disabled = false; btn.dataset.c=''; btn.textContent='Delete'; }
 };
