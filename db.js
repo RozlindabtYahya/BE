@@ -83,6 +83,13 @@
     updateTodo(todo) { return call('updateTodo', { todo: todo }); },
     deleteTodo(id) { return call('deleteTodo', { id: id }); },
 
+    /** My Prayer Board */
+    cachedBoard() { try { return JSON.parse(read('be_board') || '[]'); } catch (e) { return []; } },
+    cacheBoard(list) { try { store('be_board', JSON.stringify(list || [])); } catch (e) {} },
+    async getBoard() { const b = await call('getBoard'); this.cacheBoard(b); return b; },
+    saveBoard(item) { return call('saveBoard', { item: item }); },
+    deleteBoard(id) { return call('deleteBoard', { id: id }); },
+
     /** Official JAKIM prayer times for a zone (whole month), cached on this phone */
     cachedPrayerTimes(zone) { try { return JSON.parse(read('be_pt_' + zone) || 'null'); } catch (e) { return null; } },
     async getPrayerTimes(zone) {
