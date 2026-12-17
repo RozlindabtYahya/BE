@@ -1069,12 +1069,12 @@ $('#mealDelete').onclick = async () => {
  * ================================================================= */
 /* ---------- Background (saved on this phone) ---------- */
 const BG_DEFAULT = { id:'default', src:'bg-night.jpg', end:'#1c2238', mid:'#3e3f4c', light:false, pos:0 };
-const WAKTU_BG = {
-  Subuh:   { src:'bg-isyak.jpg',   end:'#4c4b45', mid:'#656162' , pos:'22%' },   /* crescent + golden stardust */
-  Zohor:   { src:'bg-zohor.jpg',   end:'#49454b', mid:'#635e65' , pos:'70%' },
-  Asar:    { src:'bg-asar.jpg',    end:'#462a3b', mid:'#614e5b' , pos:'34%' },
-  Maghrib: { src:'bg-maghrib.jpg', end:'#0e182c', mid:'#3f4352' , pos:'46%' },
-  Isyak:   { src:'bg-subuh.jpg',   end:'#1a1719', mid:'#474247' , pos:'72%' }    /* prayer mat, candle & tasbih */
+const WAKTU_BG = {   /* file names exactly as on GitHub */
+  Subuh:   { src:'bg-subuh.jpeg',  end:'#4c4b45', mid:'#656162', pos:'22%' },   /* crescent + golden stardust */
+  Zohor:   { src:'bg-zohor.jpeg',  end:'#49454b', mid:'#635e65', pos:'70%' },   /* Milky Way, glowing horizon */
+  Asar:    { src:'bg-asar.jpeg',   end:'#462a3b', mid:'#614e5b', pos:'34%' },   /* purple glitter beach */
+  Maghrib: { src:'bg-magrib.jpeg', end:'#0e182c', mid:'#3f4352', pos:'46%' },   /* sunset rays over the sea */
+  Isyak:   { src:'bg-isyak.jpeg',  end:'#1a1719', mid:'#474247', pos:'72%' }    /* prayer mat, candle & tasbih */
 };
 function bgAuto(){ return Object.assign({ id:'auto', light:false, pos:Number(pref('be_bg_autopos','0')) }, WAKTU_BG[currentWaktu || guessWaktu()]); }
 function bgList(){ try{ return JSON.parse(localStorage.getItem('be_bgs')||'[]'); }catch(e){ return []; } }
