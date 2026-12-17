@@ -330,7 +330,8 @@
   .veil{position:fixed;inset:0;background:rgba(43,43,45,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
   .sheet{color:var(--ink);background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));animation:up .22s ease}
   @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
-  .grab{width:42px;height:4px;border-radius:9px;background:var(--line);margin:4px auto 12px}
+  .grab{width:60px;height:5px;border-radius:9px;background:var(--pink);margin:2px auto 12px;position:relative;cursor:pointer}
+  .grab::before{content:'';position:absolute;left:-40px;right:-40px;top:-16px;bottom:-16px}
   .sheet h3{font-family:var(--serif);font-size:20px;margin:0 0 4px;font-weight:600}
   .photo-drop{border:1.5px dashed var(--dusty);border-radius:18px;height:170px;display:grid;place-items:center;color:var(--muted);background:var(--soft) center/cover no-repeat;position:relative;overflow:hidden;width:100%}
   .photo-drop.has{border-style:solid;border-color:var(--line)}
@@ -345,7 +346,8 @@
   /* Viewer & toast */
   .viewer{position:fixed;inset:0;background:#000;z-index:30;display:grid;place-items:center}
   .viewer img{max-width:100%;max-height:100%}
-  .viewer button{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;color:#fff;font-size:26px;width:44px;height:44px}
+  .viewer button{position:absolute;top:calc(16px + env(safe-area-inset-top));left:16px;display:flex;align-items:center;gap:6px;color:#fff;font-size:14px;font-weight:600;padding:10px 16px 10px 12px;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px)}
+  .viewer button svg{width:18px;height:18px}
   .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:99px;font-size:13px;z-index:40;max-width:90vw;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.2)}
   .spin{width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;display:inline-block}
   @keyframes sp{to{transform:rotate(360deg)}}
@@ -657,7 +659,7 @@
   </div>
 </div>
 
-<div class="viewer hidden" id="viewer"><img id="viewerImg" alt=""><button id="viewerClose" aria-label="Close">✕</button></div>
+<div class="viewer hidden" id="viewer"><img id="viewerImg" alt=""><button id="viewerClose" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>Back</button></div>
 <div class="toast hidden" id="toast"></div>
 
 <script src="db.js"></script>
@@ -1293,7 +1295,6 @@ $('#photoInput').onchange = async e => {
   try{ photoData = await resizeImage(file, 1024, 0.8); thumbData = await resizeImage(file, 160, 0.6); removePhoto = false; setPhotoPreview(photoData); }
   catch(err){ toast('Could not read that photo'); }
 };
-$('#viewerClose').onclick = () => $('#viewer').classList.add('hidden');
 
 function resizeImage(file, max, quality, square){
   return new Promise((resolve, reject) => {
@@ -1521,6 +1522,35 @@ document.addEventListener('visibilitychange', () => {
     renderHello();
     if (!section) loadDay(current, true);
   }
+});
+
+/* ---------- Pop-ups: back gesture, pink handle, swipe down ---------- */
+function overlays(){ return $$('.veil, .viewer'); }
+function closeAllOverlays(){ overlays().forEach(o => o.classList.add('hidden')); $('#bMenu') && $('#bMenu').classList.add('hidden'); }
+let ovDepth = 0;
+const ovObserver = new MutationObserver(muts => {
+  muts.forEach(m => {
+    const elx = m.target, open = !elx.classList.contains('hidden'), was = elx.dataset.open==='1';
+    if (open && !was){ elx.dataset.open='1'; ovDepth++; history.pushState({ beOverlay: elx.id }, ''); }
+    else if (!open && was){ elx.dataset.open=''; ovDepth = Math.max(0, ovDepth-1); if (!elx._byBack && history.state && history.state.beOverlay===elx.id) history.back(); elx._byBack = false; }
+  });
+});
+overlays().forEach(o => ovObserver.observe(o, { attributes:true, attributeFilter:['class'] }));
+window.addEventListener('popstate', () => {
+  const open = overlays().filter(o => !o.classList.contains('hidden'));
+  const top = open[open.length-1];
+  if (top){ top._byBack = true; top.classList.add('hidden'); }
+});
+$('#viewerClose').onclick = () => $('#viewer').classList.add('hidden');
+$('#viewer').onclick = e => { if (e.target.id==='viewer' || e.target.id==='viewerImg') $('#viewer').classList.add('hidden'); };
+$$('.sheet').forEach(sh => {
+  const veil = sh.closest('.veil');
+  const g = sh.querySelector('.grab');
+  if (g) g.onclick = () => veil.classList.add('hidden');
+  let y0 = null, dy = 0;
+  sh.addEventListener('touchstart', e => { if (sh.scrollTop <= 0){ y0 = e.touches[0].clientY; dy = 0; } else y0 = null; }, { passive:true });
+  sh.addEventListener('touchmove', e => { if (y0===null) return; dy = e.touches[0].clientY - y0; if (dy > 0){ sh.style.transform = 'translateY('+dy+'px)'; } }, { passive:true });
+  sh.addEventListener('touchend', () => { if (y0!==null && dy > 90) veil.classList.add('hidden'); sh.style.transform = ''; y0 = null; dy = 0; });
 });
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
