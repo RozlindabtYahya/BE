@@ -96,10 +96,14 @@
   .sc-t{font-family:var(--serif);font-weight:700;font-size:27px;line-height:1;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.35)}
   .sc-s{font-size:12.5px;margin-top:5px;color:rgba(255,255,255,.85)}
   .sc-chip{order:-1;margin-bottom:auto;background:rgba(255,255,255,.78);backdrop-filter:blur(6px);border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:600;color:#2b2b2d}
-  .scard.journal{background:#cfd8d3 url("card-journal.jpg") center/cover}
-  .scard.fitness{background:#d9dccf url("card-fitness.jpg") center/cover}
-  .scard.menu{background:#d8cfc6 url("card-menu.jpg") center/cover}
-  .scard.finance{background:#e9dfcf url("card-finance.jpg") center/cover}
+  .scard.journal{background:#2a2a35 url("card-journal.jpg") center/cover}
+  .scard.fitness{background:#6b4a35 url("card-fitness.jpg") center/cover}
+  .scard.menu{background:#2b2427 url("card-menu.jpg") center/cover}
+  .scard.finance{background:#5a4220 url("card-finance.jpg") center/cover}
+  .scard.pics{background-size:114% auto;background-repeat:no-repeat;animation:pan 20s ease-in-out infinite alternate}
+  @keyframes pan{from{background-position:0% 25%}to{background-position:100% 75%}}
+  body.still .scard,body.nocard .scard{animation:none}
+  body.nocard .scard .magic{display:none}
   .cdots{display:flex;justify-content:center;gap:6px;margin:-12px 0 18px}
   .cdots span{width:6px;height:6px;border-radius:9px;background:rgba(255,255,255,.25);transition:.2s}
   .cdots span.on{width:20px;background:var(--gold)}
@@ -515,7 +519,7 @@
     <button class="scard menu" data-go="menu">
       <svg class="deco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/></svg>
       <div class="sc-t">Menu</div>
-      <div class="sc-s">Makan hari ini</div>
+      <div class="sc-s">Hidangan hari ini</div>
       <div class="sc-chip" id="tMenu">Good food</div>
     </button>
     <button class="scard finance" data-go="finance">
@@ -595,7 +599,7 @@
 
   <!-- MENU -->
   <section class="card" data-sec="menu">
-    <h2>Makan hari ini <small id="kcalTotal">0 kcal</small></h2>
+    <h2>Hidangan hari ini <small id="kcalTotal">0 kcal</small></h2>
     <div class="sub">Gambar, nota & anggaran kalori</div>
     <div id="mealList"></div>
     <button class="btn pink mt" id="addMeal">+ Add food</button>
@@ -830,6 +834,8 @@
     <div class="status" id="zoneMsg" style="text-align:left;margin-top:6px"></div>
     <label class="lbl">Moving background</label>
     <div class="chips" id="motionChips"><button class="chip" data-motion="on" type="button">On</button><button class="chip" data-motion="off" type="button">Off</button></div>
+    <label class="lbl">Sparkle on the swipe cards</label>
+    <div class="chips" id="cardFxChips"><button class="chip" data-cardfx="on" type="button">On</button><button class="chip" data-cardfx="off" type="button">Off</button></div>
     <label class="lbl">Vision Board picture</label>
     <div class="chips" id="vpicChips"><button class="chip" data-vpic="sparks" type="button">Sparks in my hand</button><button class="chip" data-vpic="galaxy" type="button">Spinning galaxy</button></div>
     <label class="lbl">Background — tap to choose, ＋ to add your own</label>
@@ -848,6 +854,7 @@
 <div class="toast hidden" id="toast"></div>
 
 <script src="vision-pics.js" onerror="window.BE_PICS={}"></script>
+<script src="card-pics.js" onerror="window.BE_CARDS={}"></script>
 <script src="db.js"></script>
 <script>
 /* =================================================================
@@ -1025,6 +1032,43 @@ async function loadPrayerTimes(force){
 }
 setInterval(() => { if (!section) renderPrayerSky(); }, 30000);
 
+/* ---------- Swipe cards: new pictures, gentle sparkle, auto-move ---------- */
+const CARD_MAGIC = {
+  menu:    { seed: 51, glitter: [{ n: 10, cls:'tw g', x0: 0, x1: 100, y0: 0, y1: 55, fast: true }] },
+  finance: { seed: 52, glitter: [{ n: 10, cls:'tw g', x0: 0, x1: 100, y0: 0, y1: 75, fast: true }],
+             fall: { n: 12, x0: 0, x1: 75, y0: -8, y1: 20, dx: -12, dy: 210 } },
+  fitness: { seed: 53, glows: [[57, 76, 'sun pulse', 55]], dust: 8, dustTop: 60, dustBottom: 95 },
+  journal: { seed: 54, fall: { n: 16, x0: 36, x1: 64, y0: 62, y1: 76, dx: 0, dy: -170 },
+             glitter: [{ n: 10, cls:'tw g', x0: 15, x1: 85, y0: 5, y1: 55, fast: true }] }
+};
+function applyCards(){
+  const P = window.BE_CARDS || {};
+  Object.keys(CARD_MAGIC).forEach(k => {
+    const c = document.querySelector('.scard.'+k); if (!c) return;
+    if (P[k]){ c.style.backgroundImage = 'url("'+P[k]+'")'; c.classList.add('pics'); }
+    buildMagic(c, CARD_MAGIC[k]);
+  });
+}
+function applyCardFx(){
+  const on = pref('be_cardfx','on')==='on';
+  document.body.classList.toggle('nocard', !on);
+  $$('#cardFxChips [data-cardfx]').forEach(c => c.classList.toggle('on', c.dataset.cardfx===(on?'on':'off')));
+}
+$$('#cardFxChips [data-cardfx]').forEach(c => c.onclick = () => { setPref('be_cardfx', c.dataset.cardfx); applyCardFx(); });
+
+/* The carousel moves by itself every 4.5 seconds; it pauses when you touch it */
+let carTimer = null, carIdle = null;
+function carStep(){
+  const c = $('#carousel'); if (!c || section || document.hidden || document.body.classList.contains('still')) return;
+  const step = c.children[0].offsetWidth + 14;
+  const atEnd = c.scrollLeft + c.clientWidth >= c.scrollWidth - 4;
+  c.scrollTo({ left: atEnd ? 0 : (Math.round(c.scrollLeft/step) + 1) * step, behavior: 'smooth' });
+}
+function carStart(){ clearInterval(carTimer); carTimer = setInterval(carStep, 4500); }
+function carPause(){ clearInterval(carTimer); clearTimeout(carIdle); carIdle = setTimeout(carStart, 15000); }
+['pointerdown','touchstart','wheel'].forEach(ev => $('#carousel').addEventListener(ev, carPause, { passive:true }));
+$$('#carousel .scard').forEach(c => c.addEventListener('click', () => { clearInterval(carTimer); clearTimeout(carIdle); }));
+
 /* Carousel dots follow the swipe */
 $('#carousel').addEventListener('scroll', () => {
   const c = $('#carousel'), cards = c.children;
@@ -1150,7 +1194,7 @@ function route(){
   document.body.classList.toggle('night', !section);
   const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = section ? '#fbf1f3' : bgCurrent().end;
   if (section){ renderSection(); window.scrollTo(0,0); if (section==='prayer') loadBoard(); if (section==='vision') loadVision(); if (section==='calendar') loadCalendar(); }
-  else { saveNow(); renderTiles(); requestAnimationFrame(() => { applyBg(); if (visionPic().swirl) placeSwirl(); }); }
+  else { saveNow(); renderTiles(); requestAnimationFrame(() => { applyBg(); if (visionPic().swirl) placeSwirl(); }); carStart(); }
 }
 window.addEventListener('hashchange', route);
 $$('[data-go]').forEach(b => b.onclick = () => { location.hash = b.dataset.go; });
@@ -2044,6 +2088,7 @@ async function showApp(){
   renderHello(); applyBg();
   todos = BEDB.cachedTodos(); renderTodos();
   loadPrayerTimes();
+  applyCards(); applyCardFx(); carStart();
   applyVisionPic(); window.addEventListener('resize', () => { if (visionPic().swirl) placeSwirl(); });
   vItems = BEDB.cached('vision'); vSummary(); loadVision();
   route();
