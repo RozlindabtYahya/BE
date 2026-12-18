@@ -83,6 +83,20 @@
     updateTodo(todo) { return call('updateTodo', { todo: todo }); },
     deleteTodo(id) { return call('deleteTodo', { id: id }); },
 
+    /** Vision Board & Calendar reminders */
+    cached(key) { try { return JSON.parse(read('be_' + key) || '[]'); } catch (e) { return []; } },
+    cacheList(key, list) {
+      list = list || [];
+      try { localStorage.setItem('be_' + key, JSON.stringify(list)); }
+      catch (e) { try { localStorage.setItem('be_' + key, JSON.stringify(list.map(b => Object.assign({}, b, { Thumb: '' })))); } catch (e2) {} }
+    },
+    async getVision() { const l = await call('getVision'); this.cacheList('vision', l); return l; },
+    saveVision(item) { return call('saveVision', { item: item }); },
+    deleteVision(id) { return call('deleteVision', { id: id }); },
+    async getReminders() { const l = await call('getReminders'); this.cacheList('reminders', l); return l; },
+    saveReminder(item) { return call('saveReminder', { item: item }); },
+    deleteReminder(id) { return call('deleteReminder', { id: id }); },
+
     /** My Prayer Board */
     cachedBoard() { try { return JSON.parse(read('be_board') || '[]'); } catch (e) { return []; } },
     cacheBoard(list) {
