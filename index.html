@@ -119,7 +119,7 @@
   .pc-arrow{width:42px;height:42px;border-radius:50%;background:var(--gold);color:#1a1919;display:grid;place-items:center;font-size:18px;flex:none;position:relative}
 
   /* Prayer — on the background */
-  .pnow{position:relative;margin:4px -16px 0;height:165vw}
+  .pnow{position:relative;margin:4px -16px 0;aspect-ratio:1 / 1.65}
   .pbottom{position:absolute;left:20px;right:20px;bottom:7%;z-index:1}
   .pnow>.pinfo{position:absolute;left:20px;right:20px;top:14%;z-index:1}
   .pimg{position:absolute;inset:0;background:#1c2238 center/cover no-repeat;transition:background-image .6s;
@@ -992,7 +992,7 @@ function renderPrayerSky(){
   if (waktu !== currentWaktu){ currentWaktu = waktu; $('#pImg').style.backgroundImage = 'url("'+WAKTU_BG[waktu].src+'")'; $('#pImg').style.backgroundPosition = 'center top';
     const im = new Image(); im.onload = () => {
       const r = Math.min(Math.max(im.naturalHeight / im.naturalWidth, 1.2), 2.0);
-      $('#pnow').style.height = ($('#pnow').getBoundingClientRect().width * r) + 'px';
+      $('#pnow').style.height = 'auto'; $('#pnow').style.aspectRatio = '1 / ' + r.toFixed(4);
     }; im.src = WAKTU_BG[waktu].src;
     buildMagic($('#pImg'), WAKTU_MAGIC[waktu]); }
   $('#pWaktu').textContent = 'Waktu ' + waktu + ' · solat seterusnya';
@@ -1150,7 +1150,7 @@ function route(){
   document.body.classList.toggle('night', !section);
   const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = section ? '#fbf1f3' : bgCurrent().end;
   if (section){ renderSection(); window.scrollTo(0,0); if (section==='prayer') loadBoard(); if (section==='vision') loadVision(); if (section==='calendar') loadCalendar(); }
-  else { saveNow(); renderTiles(); }
+  else { saveNow(); renderTiles(); requestAnimationFrame(() => { applyBg(); if (visionPic().swirl) placeSwirl(); }); }
 }
 window.addEventListener('hashchange', route);
 $$('[data-go]').forEach(b => b.onclick = () => { location.hash = b.dataset.go; });
@@ -1437,6 +1437,7 @@ function placeSwirl(){
   if (!sw){ sw = document.createElement('div'); sw.className = 'swirl'; host.prepend(sw); }
   sw.style.backgroundImage = 'url("'+visionPic().src+'")';
   const W = host.clientWidth, H = host.clientHeight, ratio = 1308/736;
+  if (!W || !H) return;
   const imgW = Math.max(W, H/ratio), imgH = imgW*ratio;            // background-size: cover
   const offY = (H - imgH)*0.38, offX = (W - imgW)/2;               // background-position: center 38%
   const cx = offX + imgW*0.51, cy = offY + imgH*0.455, S = imgW*0.66;
