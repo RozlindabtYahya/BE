@@ -410,6 +410,7 @@
   .rrow .rt{flex:1}
   .rrow .rt b{display:block;font-size:14px}
   .rrow .rt span{font-size:12px;color:var(--muted)}
+  .rlink{align-self:center;font-size:12px;font-weight:600;color:var(--ink);padding:6px 10px;border-radius:99px;border:1.5px solid var(--line);text-decoration:none;white-space:nowrap}
 
   /* Bottom sheet */
   .veil{position:fixed;inset:0;background:rgba(43,43,45,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
@@ -767,8 +768,16 @@
       <div style="flex:1"><label class="lbl">Time (optional)</label><input id="rTime" class="field" type="time"></div>
     </div>
     <button class="chip" id="rYearly" type="button" style="margin-top:12px">Repeat every year</button>
+    <label class="lbl">Link (optional)</label>
+    <input id="rLink" class="field" type="url" inputmode="url" placeholder="Paste a link to an email, document or page">
     <label class="lbl">Note</label>
     <textarea id="rNote" class="field" rows="2"></textarea>
+    <label class="lbl">Alarm</label>
+    <button class="chip" id="rAlarm" type="button">Set an alarm</button>
+    <div id="rAlarmBox" class="hidden">
+      <div class="chips" id="rMin" style="margin-top:10px"><button class="chip" data-am="0" type="button">At the time</button><button class="chip" data-am="10" type="button">10 min before</button><button class="chip" data-am="30" type="button">30 min before</button><button class="chip" data-am="60" type="button">1 hour before</button><button class="chip" data-am="1440" type="button">1 day before</button></div>
+      <div class="sub" style="margin-top:8px">The alarm rings through your Google Calendar app. If no time is set, BE. uses 9:00 am.</div>
+    </div>
     <button class="btn dark mt" id="rSave">Save</button>
     <button class="btn ghost mt hidden" id="rDel">Delete</button>
     <button class="btn mt" id="rCancel">Cancel</button>
@@ -1620,8 +1629,9 @@ function remRow(r, d, withDate){
   t.appendChild(el('b', null, r.Title || r.Type));
   const days = Math.round((parseYmd(d) - parseYmd(todayStr()))/86400000);
   const when = withDate ? parseYmd(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'}) + ' · ' + (days===0 ? 'today' : days===1 ? 'tomorrow' : 'in ' + days + ' days') : '';
-  t.appendChild(el('span', null, [when, r.Time ? fmt12(r.Time) : '', (r.Type||'Reminder') + yearsTxt(r, d), r.Note].filter(Boolean).join(' · ')));
+  t.appendChild(el('span', null, [when, r.Time ? fmt12(r.Time) : '', (r.Type||'Reminder') + yearsTxt(r, d), r.Alarm ? 'Alarm on' : '', r.Note].filter(Boolean).join(' · ')));
   b.appendChild(t);
+  if (r.Link){ const a = el('a','rlink','Open link'); a.href = r.Link; a.target = '_blank'; a.rel = 'noopener'; a.onclick = e => e.stopPropagation(); b.appendChild(a); }
   b.onclick = () => openRem(r);
   return b;
 }
@@ -1630,7 +1640,10 @@ $('#calNext').onclick = () => { const [Y,M] = calYM.split('-').map(Number); calY
 $('#cdAdd').onclick = () => openRem(null);
 $('#cdOpen').onclick = async () => { await saveNow(); weekStart = mondayOf(calSel); loadDay(calSel); location.hash = 'journal'; };
 
-let rEditing = null, rTypeSel = 'Reminder', rYearly = false;
+let rEditing = null, rTypeSel = 'Reminder', rYearly = false, rAlarm = false, rMinSel = '0';
+function setAlarm(v){ rAlarm = v; $('#rAlarm').classList.toggle('on', v); $('#rAlarm').textContent = v ? 'Alarm on' : 'Set an alarm'; $('#rAlarmBox').classList.toggle('hidden', !v); }
+$('#rAlarm').onclick = () => setAlarm(!rAlarm);
+$$('#rMin [data-am]').forEach(c => c.onclick = () => { rMinSel = c.dataset.am; setChips('#rMin','data-am',rMinSel); });
 function setYearly(v){ rYearly = v; $('#rYearly').classList.toggle('on', v); }
 function openRem(r){
   rEditing = r || null;
@@ -1639,6 +1652,8 @@ function openRem(r){
   $('#rName').value = r ? (r.Title||'') : ''; $('#rNote').value = r ? (r.Note||'') : '';
   $('#rDate').value = r ? String(r.Date).slice(0,10) : calSel; $('#rTime').value = r ? (r.Time||'') : '';
   setChips('#rType','data-rt',rTypeSel); setYearly(r ? !!r.Yearly : false);
+  $('#rLink').value = r ? (r.Link||'') : '';
+  setAlarm(!!(r && r.Alarm)); rMinSel = r && r.AlarmMin!=='' && r.AlarmMin!=null ? String(r.AlarmMin) : '0'; setChips('#rMin','data-am',rMinSel);
   $('#rDateTxt').textContent = '';
   $('#rDel').classList.toggle('hidden', !r);
   $('#remVeil').classList.remove('hidden');
@@ -1651,14 +1666,17 @@ $('#rSave').onclick = async () => {
   const title = $('#rName').value.trim(), date = $('#rDate').value;
   if (!title){ toast('Please write what to remember'); return; }
   if (!date){ toast('Please choose a date'); return; }
-  const item = { Title: title, Type: rTypeSel, Date: date, Time: $('#rTime').value, Yearly: rYearly, Note: $('#rNote').value.trim() };
+  let link = $('#rLink').value.trim(); if (link && !/^https?:\/\//i.test(link)) link = 'https://' + link;
+  if (rAlarm && !$('#rTime').value) $('#rTime').value = '09:00';
+  const item = { Title: title, Type: rTypeSel, Date: date, Time: $('#rTime').value, Yearly: rYearly, Note: $('#rNote').value.trim(),
+    Link: link, Alarm: rAlarm, AlarmMin: rAlarm ? rMinSel : '' };
   if (rEditing) item.ID = rEditing.ID;
   const btn = $('#rSave'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Saving';
   try{
-    const saved = await BEDB.saveReminder(item); saved.Yearly = !!saved.Yearly;
+    const saved = await BEDB.saveReminder(item); saved.Yearly = !!saved.Yearly; saved.Alarm = !!saved.Alarm;
     const i = rems.findIndex(x => x.ID===saved.ID); if (i>=0) rems[i] = saved; else rems.push(saved);
     calSel = date; calYM = date.slice(0,7);
-    BEDB.cacheList('reminders', rems); renderCal(); $('#remVeil').classList.add('hidden'); toast('Saved');
+    BEDB.cacheList('reminders', rems); renderCal(); $('#remVeil').classList.add('hidden'); toast(saved.Warning ? saved.Warning : saved.Alarm ? 'Saved. Alarm set in Google Calendar' : 'Saved', saved.Warning ? 6000 : 2600);
   }catch(e){ toast(friendlyError(e), 4000); }
   finally{ btn.disabled = false; btn.textContent = 'Save'; }
 };
