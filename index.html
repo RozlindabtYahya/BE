@@ -43,9 +43,9 @@
     background:url("bg-night.jpg") center top/cover no-repeat}
   .sky::before{content:'';position:absolute;inset:0 0 auto 0;height:120px;background:linear-gradient(to bottom,rgba(0,0,0,.28),rgba(0,0,0,0))}
   body.night .logo{text-shadow:0 1px 8px rgba(0,0,0,.3)}
-  .sky{-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 97%);mask-image:linear-gradient(to bottom,#000 62%,transparent 97%)}
+  .sky{-webkit-mask-image:linear-gradient(to bottom,#000 88%,transparent 100%);mask-image:linear-gradient(to bottom,#000 88%,transparent 100%)}
   #home>*:not(.sky):not(.home-bg){position:relative;z-index:1}
-  .hello h1,.hello .line,.hello .salam{text-shadow:0 1px 10px rgba(0,0,0,.35)}
+  .hello h1,.hello .line,.hello .salam{text-shadow:0 1px 3px rgba(0,0,0,.55),0 2px 16px rgba(0,0,0,.6)}
   #home.light-sky .hello h1{color:#2d2d30;text-shadow:0 1px 12px rgba(255,255,255,.6)}
   #home.light-sky .hello .line,#home.light-sky .hello .salam{color:#4a4a4e;text-shadow:0 1px 10px rgba(255,255,255,.6)}
   #home.light-sky .logo{color:#2d2d30}
@@ -692,7 +692,7 @@
       <h2 id="cdTitle"></h2>
       <div class="sub" id="cdSub"></div>
       <div id="cdList"></div>
-      <div class="row mt"><button class="btn dark" id="cdAdd">Add reminder</button><button class="btn line" id="cdOpen">Open this day</button></div>
+      <button class="btn dark mt" id="cdAdd">Add reminder</button>
     </section>
     <section class="card">
       <h2>Coming up</h2>
@@ -1658,7 +1658,6 @@ function renderCal(){
   const rs = remsOn(calSel);
   if (!rs.length) L.appendChild(el('div','empty','No reminders on this day.'));
   rs.forEach(r => L.appendChild(remRow(r, calSel)));
-  $('#cdOpen').classList.toggle('hidden', calSel > todayStr());
   // coming up (next 60 days)
   const U = $('#calUp'); U.innerHTML = ''; let n = 0;
   for (let i=0;i<60 && n<6;i++){
@@ -1683,7 +1682,6 @@ function remRow(r, d, withDate){
 $('#calPrev').onclick = () => { const [Y,M] = calYM.split('-').map(Number); calYM = ymd(new Date(Y, M-2, 1)).slice(0,7); renderCal(); };
 $('#calNext').onclick = () => { const [Y,M] = calYM.split('-').map(Number); calYM = ymd(new Date(Y, M, 1)).slice(0,7); renderCal(); };
 $('#cdAdd').onclick = () => openRem(null);
-$('#cdOpen').onclick = async () => { await saveNow(); weekStart = mondayOf(calSel); loadDay(calSel); location.hash = 'journal'; };
 
 let rEditing = null, rTypeSel = 'Reminder', rYearly = false, rAlarm = false, rMinSel = '0';
 function setAlarm(v){ rAlarm = v; $('#rAlarm').classList.toggle('on', v); $('#rAlarm').textContent = v ? 'Alarm on' : 'Set an alarm'; $('#rAlarmBox').classList.toggle('hidden', !v); }
