@@ -467,6 +467,60 @@
   .connect{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:30px 24px;background:radial-gradient(70% 50% at 80% 20%,var(--rose),transparent 70%)}
   .connect .logo{font-size:56px}
   .connect .tagline{font-family:var(--serif);font-style:italic;color:var(--mauve);font-size:16px;margin-bottom:34px}
+
+  /* ================= NIGHT GLASS: inner pages and pop-up sheets ================= */
+  body.inner,.sheet,.bmenu{--ink:#f6eff3;--grey:#cbbfca;--muted:#b9abb7;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.16);
+    --soft:rgba(255,255,255,.06);--dusty:rgba(240,163,182,.55);--shadow:0 12px 30px rgba(0,0,0,.28)}
+  html:has(body.inner){background:#171a2e}
+  body.inner{background:#171a2e;color:var(--ink)}
+  .pagesky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+    background:radial-gradient(70% 40% at 85% 0%,rgba(120,90,160,.35),transparent 70%),
+               radial-gradient(60% 35% at 0% 100%,rgba(240,163,182,.18),transparent 70%),
+               linear-gradient(180deg,#151a30 0%,#1d1d38 45%,#2a2340 100%)}
+  body:not(.inner) .pagesky{display:none}
+  #page>*:not(.pagesky){position:relative;z-index:1}
+  body.inner .pagehead{background:rgba(21,25,46,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    margin:0 -16px;padding:14px 16px 10px;border-bottom:1px solid rgba(255,255,255,.07)}
+  body.inner .pagehead .pt span{color:#e8b9c6}
+  body.inner .icon-btn{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.14)}
+  body.inner .card,body.inner .calgrid{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 12px 30px rgba(0,0,0,.25)}
+  body.inner .card h2,body.inner .bh{color:#fff}
+  body.inner .bh{text-shadow:0 2px 14px rgba(240,163,182,.25)}
+  body.inner .card.kahfi{background:linear-gradient(130deg,rgba(165,124,130,.75),rgba(240,163,182,.45));border-color:rgba(255,255,255,.2)}
+  body.inner .aff{background:linear-gradient(120deg,rgba(240,163,182,.32),rgba(249,223,196,.16));border:1px solid rgba(240,163,182,.4);color:#fff}
+  body.inner .aff *{color:inherit}
+  body.inner .feat{border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+  body.inner .footer{color:#c9a3aa}
+  /* selected and main buttons: soft pink with charcoal words */
+  body.inner .chip.on,.sheet .chip.on,body.inner .btabs button.on,body.inner .dots button.on,.sheet .dots button.on,
+  body.inner .btn.dark,.sheet .btn.dark,body.inner .cd.sel,body.inner .pray.on i,body.inner .bfab,.sheet .ai-btn,body.inner .ai-btn
+    {background:var(--pink);color:#2b2b2d;border-color:var(--pink)}
+  body.inner .btn.pink,.sheet .btn.pink{color:#2b2b2d}
+  body.inner .bfab{box-shadow:0 10px 26px rgba(240,163,182,.35)}
+  body.inner .btabs button,.sheet .bg-item{background:rgba(255,255,255,.07)}
+  body.inner .cd{color:#f6eff3}
+  body.inner .cd.sel .dots i{box-shadow:0 0 0 1px #2b2b2d}
+  body.inner .scale button.on,.sheet .scale button.on{background:rgba(240,163,182,.22);border-color:var(--pink)}
+  body.inner .field,.sheet .field{background:rgba(255,255,255,.07);color:#fff;border-color:rgba(255,255,255,.16)}
+  body.inner .field::placeholder,.sheet .field::placeholder{color:#a99aa8}
+  body.inner .field:focus,.sheet .field:focus{border-color:var(--pink)}
+  body.inner select.field option,.sheet select.field option{color:#2b2b2d}
+  body.inner .bit.sel .paper,body.inner .bit.sel .snap{outline-color:var(--pink)}
+  /* paper clippings and polaroids keep their warm paper look */
+  .paper,.snap,.linkcard{--ink:#3a3a3c;--muted:#8d8085;--grey:#7b7b7d;color:#3a3a3c}
+  /* pop-up sheets: deep night glass */
+  .sheet{background:linear-gradient(180deg,rgba(36,34,62,.97),rgba(26,27,48,.98));color:var(--ink);
+    border:1px solid rgba(255,255,255,.1);border-bottom:none;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  .sheet h2,.sheet h3{color:#fff}
+  .sheet .bprev{background-color:rgba(255,255,255,.05)}
+  .bmenu button{background:rgba(36,34,62,.95);color:#fff;border:1px solid rgba(255,255,255,.14)}
+  .toast{background:rgba(36,34,62,.95);border:1px solid rgba(240,163,182,.4)}
+  body.inner .status{color:#cbbfca}
+  body.inner .scale.dots button.on,.sheet .scale.dots button.on{background:var(--pink);color:#2b2b2d;border-color:var(--pink)}
+  .scale button svg{width:28px;height:28px;display:block;margin:0 auto}
+  .scale button{color:var(--ink)}
+  body.inner .scale button.on{color:var(--pink)}
 </style>
 </head>
 <body>
@@ -479,7 +533,7 @@
   <input id="cUrl" class="field" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
   <label class="lbl">PIN</label>
   <input id="cPin" class="field" type="password" inputmode="numeric" placeholder="••••">
-  <button id="cGo" class="btn dark mt">Bismillah — Connect</button>
+  <button id="cGo" class="btn dark mt">Bismillah · Connect</button>
   <div id="cMsg" class="status"></div>
 </section>
 
@@ -532,7 +586,7 @@
     <button class="scard journal" data-go="journal">
       <svg class="deco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/></svg>
       <div class="sc-t">Journal</div>
-      <div class="sc-s">Mood · Syukur · Catatan</div>
+      <div class="sc-s">Mood · Gratitude · Notes</div>
       <div class="sc-chip" id="tJournal">Demi pena</div>
     </button>
     <button class="scard fitness" data-go="fitness">
@@ -544,7 +598,7 @@
     <button class="scard menu" data-go="menu">
       <svg class="deco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/></svg>
       <div class="sc-t">Menu</div>
-      <div class="sc-s">Hidangan hari ini</div>
+      <div class="sc-s">Today's meals</div>
       <div class="sc-chip" id="tMenu">Good food</div>
     </button>
     <button class="scard finance" data-go="finance">
@@ -569,9 +623,9 @@
   <!-- 5: To do list -->
   <section class="gcard">
     <h2>To Do <small id="todoCount"></small></h2>
-    <div class="sub">Satu-satu. Bismillah.</div>
+    <div class="sub">One at a time. Bismillah.</div>
     <div class="todo-add">
-      <input id="todoInput" class="field dark" placeholder="+ Tambah tugasan…" maxlength="300" enterkeyhint="done">
+      <input id="todoInput" class="field dark" placeholder="+ Add a task…" maxlength="300" enterkeyhint="done">
       <button id="todoAdd" aria-label="Add">+</button>
     </div>
     <div id="todoList"></div>
@@ -583,6 +637,7 @@
 
 <!-- =================== SECTION PAGE =================== -->
 <section id="page" class="hidden">
+  <div class="pagesky" id="pageSky" aria-hidden="true"></div>
   <div class="pagehead">
     <button class="icon-btn" id="backBtn" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
     <div class="pt"><b id="pageTitle">Prayer</b><span id="pageDate"></span></div>
@@ -625,8 +680,8 @@
 
   <!-- MENU -->
   <section class="card" data-sec="menu">
-    <h2>Hidangan hari ini <small id="kcalTotal">0 kcal</small></h2>
-    <div class="sub">Gambar, nota & anggaran kalori</div>
+    <h2>Today's meals <small id="kcalTotal">0 kcal</small></h2>
+    <div class="sub">Photos, notes and calorie estimates</div>
     <div id="mealList"></div>
     <button class="btn pink mt" id="addMeal">+ Add food</button>
   </section>
@@ -634,40 +689,40 @@
   <!-- FITNESS -->
   <section class="card" data-sec="fitness">
     <h2>Movement</h2>
-    <div class="sub">Gerak badan hari ini</div>
+    <div class="sub">How you moved today</div>
     <div class="chips">
-      <button class="chip" data-move="Swim">🏊 Swim</button>
-      <button class="chip" data-move="Walk">🚶 Walk</button>
-      <button class="chip" data-move="Gym">🏋 Gym</button>
-      <button class="chip" data-move="Yoga">🧘 Yoga</button>
-      <button class="chip" data-move="Lain-lain">Lain-lain</button>
+      <button class="chip" data-move="Swim">Swim</button>
+      <button class="chip" data-move="Walk">Walk</button>
+      <button class="chip" data-move="Gym">Gym</button>
+      <button class="chip" data-move="Yoga">Yoga</button>
+      <button class="chip" data-move="Other">Other</button>
     </div>
-    <label class="lbl">Berapa minit?</label>
+    <label class="lbl">How many minutes?</label>
     <div class="stepper">
       <button id="mMinus" aria-label="Less">−</button>
       <input id="mMins" type="number" inputmode="numeric" min="0" value="0">
       <button id="mPlus" aria-label="More">+</button>
-      <span class="unit">minit</span>
+      <span class="unit">min</span>
     </div>
   </section>
 
   <!-- JOURNAL -->
   <section class="card" data-sec="journal">
     <h2>Mood & Stress</h2>
-    <div class="sub">Macam mana hati hari ini?</div>
+    <div class="sub">How is your heart today?</div>
     <div class="scale" id="moodScale">
-      <button data-mood="1">😞</button><button data-mood="2">😕</button><button data-mood="3">😐</button><button data-mood="4">🙂</button><button data-mood="5">😊</button>
+      <button data-mood="1" aria-label="Sad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><circle cx="9" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r=".9" fill="currentColor" stroke="none"/><path d="M8.5 16.5q3.5-3 7 0"/></svg></button><button data-mood="2" aria-label="Low"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><circle cx="9" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r=".9" fill="currentColor" stroke="none"/><path d="M9 16q3-1.4 6 0"/></svg></button><button data-mood="3" aria-label="Okay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><circle cx="9" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r=".9" fill="currentColor" stroke="none"/><path d="M9 15.5h6"/></svg></button><button data-mood="4" aria-label="Good"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><circle cx="9" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r=".9" fill="currentColor" stroke="none"/><path d="M8.8 14.6q3.2 2.6 6.4 0"/></svg></button><button data-mood="5" aria-label="Happy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><circle cx="9" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r=".9" fill="currentColor" stroke="none"/><path d="M8 14q4 4.4 8 0"/></svg></button>
     </div>
-    <div class="scale-lbl"><span>Sedih</span><span>Bahagia</span></div>
-    <label class="lbl">Tahap stress</label>
+    <div class="scale-lbl"><span>Sad</span><span>Happy</span></div>
+    <label class="lbl">Stress level</label>
     <div class="scale dots">
       <button data-stress="1">1</button><button data-stress="2">2</button><button data-stress="3">3</button><button data-stress="4">4</button><button data-stress="5">5</button>
     </div>
-    <div class="scale-lbl"><span>Tenang</span><span>Sangat stress</span></div>
+    <div class="scale-lbl"><span>Calm</span><span>Very stressed</span></div>
   </section>
   <section class="card" data-sec="journal">
-    <h2>Syukur</h2>
-    <div class="sub">3 perkara saya bersyukur hari ini</div>
+    <h2>Gratitude</h2>
+    <div class="sub">3 things I'm grateful for today</div>
     <div class="stack">
       <input class="field" data-text="Gratitude1" placeholder="Alhamdulillah, …">
       <input class="field" data-text="Gratitude2" placeholder="Alhamdulillah, …">
@@ -675,9 +730,9 @@
     </div>
   </section>
   <section class="card" data-sec="journal">
-    <h2>Catatan</h2>
+    <h2>Notes</h2>
     <div class="sub">Write freely. This space is only yours.</div>
-    <textarea class="field" data-text="Note" rows="7" placeholder="Hari ini…"></textarea>
+    <textarea class="field" data-text="Note" rows="7" placeholder="Today…"></textarea>
   </section>
 
   <!-- FINANCE & VISION (coming next) -->
@@ -819,27 +874,27 @@
   <div class="sheet" role="dialog" aria-label="Food">
     <div class="grab"></div>
     <h3 id="mealTitle">Add food</h3>
-    <label class="lbl">Waktu makan</label>
+    <label class="lbl">Meal</label>
     <div class="chips">
-      <button class="chip" data-type="Sarapan">Sarapan</button>
+      <button class="chip" data-type="Breakfast">Breakfast</button>
       <button class="chip" data-type="Lunch">Lunch</button>
-      <button class="chip" data-type="Minum petang">Minum petang</button>
+      <button class="chip" data-type="Tea time">Tea time</button>
       <button class="chip" data-type="Dinner">Dinner</button>
       <button class="chip" data-type="Snack">Snack</button>
     </div>
     <div class="row">
-      <div style="flex:2"><label class="lbl">Nama makanan</label><input id="mName" class="field" placeholder="cth: Nasi lemak ayam"></div>
-      <div style="flex:1"><label class="lbl">Masa</label><input id="mTime" class="field" type="time"></div>
+      <div style="flex:2"><label class="lbl">Food name</label><input id="mName" class="field" placeholder="e.g. Nasi lemak ayam"></div>
+      <div style="flex:1"><label class="lbl">Time</label><input id="mTime" class="field" type="time"></div>
     </div>
-    <label class="lbl">Gambar</label>
-    <button class="photo-drop" id="photoDrop" type="button"><span>📷 Tap untuk ambil / pilih gambar</span></button>
+    <label class="lbl">Photo</label>
+    <button class="photo-drop" id="photoDrop" type="button"><span>Tap to take or choose a photo</span></button>
     <input id="photoInput" type="file" accept="image/*" class="hidden">
     <label class="lbl">Description / remark</label>
-    <textarea id="mDesc" class="field" rows="3" placeholder="cth: separuh nasi, ayam goreng 1 ketul, tak ambil kuah"></textarea>
-    <label class="lbl">Kalori (kcal)</label>
+    <textarea id="mDesc" class="field" rows="3" placeholder="e.g. half portion of rice, 1 piece of fried chicken, no gravy"></textarea>
+    <label class="lbl">Calories (kcal)</label>
     <div class="row">
       <input id="mKcal" class="field" type="number" inputmode="numeric" placeholder="—" style="flex:1">
-      <button class="ai-btn" id="aiBtn">✨ Teka kalori</button>
+      <button class="ai-btn" id="aiBtn">Guess calories</button>
     </div>
     <div class="ai-box hidden" id="aiBox"></div>
     <button class="btn dark mt" id="mealSave">Save</button>
@@ -853,9 +908,9 @@
   <div class="sheet">
     <div class="grab"></div>
     <h3>Settings</h3>
-    <label class="lbl">Nama panggilan (for greeting)</label>
+    <label class="lbl">Your name (for the greeting)</label>
     <input id="sName" class="field" placeholder="Rozlinda">
-    <label class="lbl">Zon waktu solat (JAKIM) — Seremban: NGS03</label>
+    <label class="lbl">Prayer time zone (JAKIM) · Seremban: NGS03</label>
     <div class="row"><input id="sZone" class="field" placeholder="NGS03" maxlength="5" style="flex:1;text-transform:uppercase"><button class="ai-btn" id="zoneTest" type="button">Test</button></div>
     <div class="status" id="zoneMsg" style="text-align:left;margin-top:6px"></div>
     <label class="lbl">Moving background</label>
@@ -894,7 +949,8 @@ const DAY_FIELDS = ['Subuh','Zohor','Asar','Maghrib','Isyak','Tahajud','Dhuha','
 const FARDHU = ['Subuh','Zohor','Asar','Maghrib','Isyak'];
 const SUNAT = ['Tahajud','Dhuha','Hajat','Istikharah'];
 const SECTIONS = { prayer:'Prayer', journal:'Journal', menu:'Menu', fitness:'Fitness', finance:'Finance', vision:'Vision Board', calendar:'Calendar' };
-const MOODS = {1:'😞',2:'😕',3:'😐',4:'🙂',5:'😊'};
+const ICON_PLATE = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/></svg>';
+const MOODS = {1:'Sad',2:'Low',3:'Okay',4:'Good',5:'Happy'};
 
 let current = ymd(new Date());
 let weekStart = mondayOf(current);
@@ -911,7 +967,7 @@ function isToday(s){ return s===todayStr(); }
 function isFriday(s){ return parseYmd(s).getDay()===5; }
 function mondayOf(s){ const d=parseYmd(s); const w=(d.getDay()+6)%7; d.setDate(d.getDate()-w); return ymd(d); }
 function blankDay(date){ const d={Date:date,meals:[]}; DAY_FIELDS.forEach(f=>d[f]=''); return d; }
-const HIJRI_MONTHS = ['Muharram','Safar','Rabiulawal','Rabiulakhir','Jamadilawal','Jamadilakhir','Rejab','Syaaban','Ramadan','Syawal','Zulkaedah','Zulhijjah'];
+const HIJRI_MONTHS = ['Muharram','Safar','Rabi al-Awwal','Rabi al-Thani','Jumada al-Ula','Jumada al-Akhirah','Rajab','Shaban','Ramadan','Shawwal','Dhul Qadah','Dhul Hijjah'];
 function hijri(s){
   const d = parseYmd(s);
   for (const cal of ['islamic-umalqura','islamic']){
@@ -930,7 +986,7 @@ function toast(msg, ms){ const t=$('#toast'); t.textContent=msg; t.classList.rem
 function status(msg, isErr){ const s=$('#status'); s.textContent=msg||''; s.classList.toggle('err', !!isErr); }
 function friendlyError(e){
   const m = (e && e.message) || String(e);
-  if (m==='OFFLINE') return 'Tiada internet — not saved yet';
+  if (m==='OFFLINE') return 'No internet · not saved yet';
   if (m==='WRONG_PIN') return 'PIN salah. Please reconnect in Settings.';
   return m;
 }
@@ -944,15 +1000,15 @@ function renderClock(){
   const d = new Date();
   let h = d.getHours(); const m = String(d.getMinutes()).padStart(2,'0'); const ap = h<12 ? 'am' : 'pm'; h = h%12 || 12;
   if ($('#hClock')) $('#hClock').innerHTML = h+':'+m+' <small style="font-size:14px;font-weight:500">'+ap+'</small>';
-  if ($('#hDate')) $('#hDate').textContent = d.toLocaleDateString('ms-MY',{weekday:'long'}) + ', ' + d.toLocaleDateString('ms-MY',{day:'numeric',month:'short',year:'numeric'});
+  if ($('#hDate')) $('#hDate').textContent = d.toLocaleDateString('en-GB',{weekday:'long'}) + ', ' + d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 }
 setInterval(renderClock, 15000);
 
 function renderHello(){
   renderClock();
   const h = new Date().getHours();
-  const g = h<12 ? 'Selamat pagi' : h<15 ? 'Selamat tengah hari' : h<19 ? 'Selamat petang' : 'Selamat malam';
-  const wish = h<12 ? 'semoga hari ini penuh berkat.' : h<19 ? 'take a breath — you are doing well.' : 'rehat, Cimci dah tunggu. 🐾';
+  const g = h<12 ? 'Good morning' : h<19 ? 'Good afternoon' : 'Good evening';
+  const wish = h<12 ? 'may today be full of barakah.' : h<19 ? 'take a breath, you are doing well.' : 'time to rest, Cimci is waiting.';
   $('#helloName').textContent = pref('be_name','Rozlinda');
   $('#helloLine').textContent = g + ' · ' + wish;
 }
@@ -960,8 +1016,8 @@ function renderHello(){
 function renderDateCard(){
   if (!$('#week')) return;
   const d = parseYmd(current);
-  $('#hDay').textContent = d.toLocaleDateString('ms-MY',{weekday:'long'}) + (isToday(current) ? '' : '');
-  $('#hFull').textContent = d.toLocaleDateString('ms-MY',{day:'numeric',month:'long',year:'numeric'}) + (isToday(current) ? ' · Hari ini' : '');
+  $('#hDay').textContent = d.toLocaleDateString('en-GB',{weekday:'long'}) + (isToday(current) ? '' : '');
+  $('#hFull').textContent = d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}) + (isToday(current) ? ' · Today' : '');
   $('#hHijri').textContent = hijri(current);
   const wk = $('#week'); wk.innerHTML = '';
   const names = ['Isn','Sel','Rab','Kha','Jum','Sab','Aha'];
@@ -990,7 +1046,7 @@ function renderTiles(){
   const mins = Number(day.MoveMinutes)||0;
   $('#tFitness').textContent = (day.Movement||mins) ? [day.Movement, mins ? mins+' min' : ''].filter(Boolean).join(' · ') : 'Slim fit';
   const gr = ['Gratitude1','Gratitude2','Gratitude3'].filter(k=>String(day[k]||'').trim()).length;
-  $('#tJournal').textContent = (day.Mood ? MOODS[day.Mood]+' ' : '') + (gr ? gr+'/3 syukur' : 'Demi pena');
+  $('#tJournal').textContent = (day.Mood ? MOODS[day.Mood]+' ' : '') + (gr ? gr+'/3 grateful' : 'By the pen');
 }
 
 /* =================================================================
@@ -1140,8 +1196,8 @@ $('#carousel').addEventListener('scroll', () => {
 function renderTodos(){
   const list = $('#todoList'); list.innerHTML = '';
   const open = todos.filter(t=>!t.Done).length;
-  $('#todoCount').textContent = todos.length ? open+' lagi' : '';
-  if (!todos.length){ list.innerHTML = '<div class="empty">Tiada tugasan. Alhamdulillah ✨</div>'; return; }
+  $('#todoCount').textContent = todos.length ? open+' left' : '';
+  if (!todos.length){ list.innerHTML = '<div class="empty">All done. Alhamdulillah.</div>'; return; }
   todos.forEach(t => {
     const row = document.createElement('div');
     row.className = 'todo' + (t.Done ? ' done' : '');
@@ -1245,12 +1301,20 @@ document.addEventListener('visibilitychange', ()=>{ if (document.visibilityState
  * ================================================================= */
 let section = '';
 
+/* gentle stars behind the inner pages */
+function skyForPage(){
+  const h = $('#pageSky'); if (!h || h.querySelector('.magic')) return;
+  buildMagic(h, { seed: 21, stars: 46, starTop: 0, starBottom: 100,
+    glitter: [{ n: 14, cls: 'tw p', x0: 0, x1: 100, y0: 40, y1: 100, size: 1.2 }], shoot: 1 });
+}
 function route(){
   const h = location.hash.replace('#','');
   section = SECTIONS[h] ? h : '';
   $('#home').classList.toggle('hidden', !!section);
   $('#page').classList.toggle('hidden', !section);
   document.body.classList.toggle('night', !section);
+  document.body.classList.toggle('inner', !!section);
+  if (section) skyForPage();
   const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = section ? '#fbf1f3' : bgCurrent().end;
   if (section){ renderSection(); window.scrollTo(0,0); if (section==='prayer') loadBoard(); if (section==='vision') loadVision(); if (section==='calendar') loadCalendar(); }
   else { saveNow(); renderTiles(); requestAnimationFrame(() => { applyBg(); if (visionPic().swirl) placeSwirl(); }); carStart(); }
@@ -1263,7 +1327,7 @@ function renderSection(){
   if (!section) return;
   $('#pageTitle').textContent = SECTIONS[section];
   const d = parseYmd(current);
-  $('#pageDate').textContent = d.toLocaleDateString('ms-MY',{weekday:'long',day:'numeric',month:'long'}) + (isToday(current)?' · Hari ini':'');
+  $('#pageDate').textContent = d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}) + (isToday(current)?' · Today':'');
   $('#nextDay').disabled = isToday(current);
   $$('[data-sec]').forEach(c => c.classList.toggle('hidden', c.dataset.sec!==section));
   $('#kahfiCard').classList.toggle('hidden', !(section==='prayer' && isFriday(current)));
@@ -1272,6 +1336,7 @@ function renderSection(){
 
   $$('[data-bool]').forEach(b => b.classList.toggle('on', !!day[b.dataset.bool]));
   $('#mMins').value = Number(day.MoveMinutes)||0;
+  if (day.Movement==='Lain-lain') day.Movement = 'Other';
   $$('[data-move]').forEach(b => b.classList.toggle('on', day.Movement===b.dataset.move));
   $$('[data-mood]').forEach(b => b.classList.toggle('on', String(day.Mood)===b.dataset.mood));
   $$('[data-stress]').forEach(b => b.classList.toggle('on', String(day.Stress)===b.dataset.stress));
@@ -1799,14 +1864,14 @@ function renderMeals(){
   const meals = day.meals||[];
   const kcal = meals.reduce((a,m)=>a+(Number(m.Calories)||0),0);
   $('#kcalTotal').textContent = kcal.toLocaleString('en-MY')+' kcal';
-  if (!meals.length){ list.innerHTML = '<div class="empty">Belum ada makanan direkod.</div>'; return; }
+  if (!meals.length){ list.innerHTML = '<div class="empty">No meals recorded yet.</div>'; return; }
   meals.forEach(m => {
     const b = document.createElement('button'); b.className = 'meal';
     const th = document.createElement('div'); th.className = 'thumb';
-    if (m.Thumb) th.style.backgroundImage = 'url("'+m.Thumb+'")'; else th.textContent = '🍽';
+    if (m.Thumb) th.style.backgroundImage = 'url("'+m.Thumb+'")'; else th.innerHTML = ICON_PLATE;
     const info = document.createElement('div'); info.className='mi';
     const n = document.createElement('div'); n.className='mn'; n.textContent = m.Name || '(no name)';
-    const meta = document.createElement('div'); meta.className='mm'; meta.textContent = [m.MealType, m.Time].filter(Boolean).join(' · ');
+    const meta = document.createElement('div'); meta.className='mm'; meta.textContent = [mealTypeEn(m.MealType), m.Time].filter(Boolean).join(' · ');
     info.append(n, meta);
     const k = document.createElement('div'); k.className='mk';
     k.innerHTML = (m.Calories!==''&&m.Calories!=null ? Number(m.Calories).toLocaleString('en-MY') : '—') + ' <small>kcal</small>';
@@ -1816,7 +1881,8 @@ function renderMeals(){
 }
 
 let editing = null, photoData = null, thumbData = null, removePhoto = false, calSource = '';
-function guessMealType(){ const h = new Date().getHours(); return h<11?'Sarapan':h<15?'Lunch':h<18?'Minum petang':h<22?'Dinner':'Snack'; }
+function mealTypeEn(t){ return ({Sarapan:'Breakfast','Minum petang':'Tea time'})[t] || t || ''; }
+function guessMealType(){ const h = new Date().getHours(); return h<11?'Breakfast':h<15?'Lunch':h<18?'Tea time':h<22?'Dinner':'Snack'; }
 function setMealType(t){ $$('[data-type]').forEach(c => c.classList.toggle('on', c.dataset.type===t)); }
 function getMealType(){ const c = $('[data-type].on'); return c ? c.dataset.type : ''; }
 $$('[data-type]').forEach(c => c.onclick = () => setMealType(c.dataset.type));
@@ -1836,7 +1902,7 @@ function openMeal(m){
   editing = m || null; photoData = null; thumbData = null; removePhoto = false;
   calSource = m ? (m.CalSource||'') : '';
   $('#mealTitle').textContent = m ? 'Edit food' : 'Add food';
-  setMealType(m ? m.MealType : guessMealType());
+  setMealType(m ? mealTypeEn(m.MealType) : guessMealType());
   $('#mName').value = m ? (m.Name||'') : '';
   $('#mTime').value = m ? (m.Time||'') : new Date().toTimeString().slice(0,5);
   $('#mDesc').value = m ? (m.Description||'') : '';
@@ -1886,7 +1952,7 @@ function resizeImage(file, max, quality, square){
 
 $('#aiBtn').onclick = async () => {
   const name = $('#mName').value.trim(), desc = $('#mDesc').value.trim();
-  if (!name && !desc && !photoData){ toast('Tulis nama makanan atau ambil gambar dulu'); return; }
+  if (!name && !desc && !photoData){ toast('Write the food name or add a photo first'); return; }
   const btn = $('#aiBtn'); const label = btn.innerHTML;
   btn.disabled = true; btn.innerHTML = '<span class="spin"></span>';
   try{
@@ -1910,7 +1976,7 @@ $('#mKcal').addEventListener('input', () => { calSource = calSource==='AI' ? 'AI
 
 $('#mealSave').onclick = async () => {
   const name = $('#mName').value.trim();
-  if (!name){ toast('Please isi nama makanan'); $('#mName').focus(); return; }
+  if (!name){ toast('Please fill in the food name'); $('#mName').focus(); return; }
   const aiBox = $('#aiBox');
   const meal = { Date: current, Time: $('#mTime').value, MealType: getMealType(), Name: name,
     Description: $('#mDesc').value.trim(), Calories: $('#mKcal').value,
@@ -1988,7 +2054,7 @@ function renderBgGrid(){
     const it = document.createElement('button');
     it.className = 'bg-item' + (b.id===sel ? ' sel' : '');
     it.style.backgroundImage = 'url("'+b.src+'")';
-    if (b.id==='auto') it.innerHTML = '<span class="lb">✦ Auto<br><small>ikut waktu solat</small></span>';
+    if (b.id==='auto') it.innerHTML = '<span class="lb">✦ Auto<br><small>follows prayer times</small></span>';
     it.onclick = () => { setPref('be_bg_sel', b.id); applyBg(); renderBgGrid(); $('#bgPos').value = b.pos||0; };
     if (b.id!=='default' && b.id!=='auto'){
       const x = document.createElement('span'); x.className='bx'; x.textContent='✕';
