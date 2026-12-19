@@ -127,6 +127,17 @@
   .pnow{position:relative;margin:4px -16px 0;aspect-ratio:1 / 1.65}
   .pbottom{position:absolute;left:20px;right:20px;bottom:7%;z-index:1}
   .pnow>.pinfo{position:absolute;left:20px;right:20px;top:14%;z-index:1}
+  .light{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6),0 2px 14px rgba(0,0,0,.55)}
+  .light .lk{font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .light .lar{font-family:'Amiri',serif;font-size:25px;line-height:1.75;text-align:right;margin:8px 0 4px}
+  .light .lrm{font-style:italic;font-size:13px;color:#f0e6ee}
+  .light .lmn{font-size:14px;line-height:1.5;margin-top:6px;transition:filter .3s}
+  .light .lmn.blur{filter:blur(6px)}
+  .light .lq{font-size:19px;font-weight:600;line-height:1.35;margin-top:6px}
+  .light .lsrc{font-size:11.5px;color:#e8dcc8;margin-top:6px}
+  .light .lbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;text-shadow:none}
+  .light .lbtns button{padding:8px 14px;border-radius:99px;font-size:12px;font-weight:600;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px)}
+  .light .lbtns button.g{background:var(--gold);color:#2b2b2d;border-color:var(--gold)}
   .pimg{position:absolute;inset:0;background:#1c2238 center/cover no-repeat;transition:background-image .6s;
     -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 10%,#000 92%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 10%,#000 92%,transparent 100%)}
   .pimg::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0) 62%,rgba(0,0,0,.35) 85%,rgba(0,0,0,.25) 100%)}
@@ -501,11 +512,18 @@
   <section class="pnow" id="pnow">
     <div class="pimg" id="pImg" aria-hidden="true"></div>
     <button class="pinfo" data-go="prayer">
-      <div class="k" id="pWaktu">Solat seterusnya</div>
+      <div class="k" id="pWaktu">Next prayer</div>
       <div class="pl"><span class="n" id="pNext">Prayer</span><span class="tm" id="pTime"></span><span class="go">›</span></div>
     </button>
     <div class="pbottom">
-    <div class="pbar" id="pBar"></div>
+      <div class="light" id="tLight">
+        <div class="lk" id="tlLabel">Today's Light</div>
+        <div class="lar" id="tlAr" dir="rtl" lang="ar"></div>
+        <div class="lrm" id="tlRumi"></div>
+        <div class="lmn" id="tlMean"></div>
+        <div class="lsrc" id="tlSrc"></div>
+        <div class="lbtns" id="tlBtns"></div>
+      </div>
     </div>
   </section>
 
@@ -982,7 +1000,7 @@ const PRAYERS = ['Subuh','Zohor','Asar','Maghrib','Isyak'];
 function zone(){ return (pref('be_zone','NGS03')||'NGS03').toUpperCase(); }
 function toMin(t){ if(!t) return null; const [h,m]=t.split(':').map(Number); return h*60+m; }
 function fmt12(t){ if(!t) return '—'; let [h,m]=t.split(':').map(Number); const ap=h<12?'am':'pm'; h=h%12||12; return h+':'+String(m).padStart(2,'0')+' '+ap; }
-function untilTxt(mins){ const h=Math.floor(mins/60), m=mins%60; return 'dalam '+(h?h+'j ':'')+m+'m'; }
+function untilTxt(mins){ const h=Math.floor(mins/60), m=mins%60; return 'in '+(h?h+'h ':'')+m+'m'; }
 let ptData = null;
 function todayTimes(){ return ptData && ptData.days ? ptData.days[todayStr()] : null; }
 function tomorrowTimes(){ return ptData && ptData.days ? ptData.days[addDays(todayStr(),1)] : null; }
@@ -1010,24 +1028,57 @@ function renderPrayerSky(){
       $('#pnow').style.height = 'auto'; $('#pnow').style.aspectRatio = '1 / ' + r.toFixed(4);
     }; im.src = WAKTU_BG[waktu].src;
     buildMagic($('#pImg'), WAKTU_MAGIC[waktu]); }
-  $('#pWaktu').textContent = 'Waktu ' + waktu + ' · solat seterusnya';
+  $('#pWaktu').textContent = waktu + ' · Next prayer';
   $('#pNext').textContent = next;
-  $('#pTime').innerHTML = T ? '<b>'+fmt12(nextT)+'</b> · '+untilTxt(mins) : 'memuat waktu solat…';
-  const bar = $('#pBar');
-  if (!bar.children.length){
-    PRAYERS.forEach(p => {
-      const b = document.createElement('button'); b.dataset.pray = p;
-      b.innerHTML = '<i></i><span>'+p+'</span><small></small>';
-      b.onclick = () => { day[p] = !day[p]; if (day[p] && navigator.vibrate) navigator.vibrate(15); changed(); };
-      bar.appendChild(b);
-    });
+  $('#pTime').innerHTML = T ? '<b>'+fmt12(nextT)+'</b> · '+untilTxt(mins) : 'loading prayer times…';
+  renderLight(waktu);
+}
+
+/* ---------- Today's Light: something meaningful for each waktu ---------- */
+const LIGHT_DEFAULT = {
+  morning: { Arabic:'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ', Rumi:'Asbahna wa asbahal-mulku lillah',
+             Meaning:'We have entered the morning, and all dominion belongs to Allah.', Source:'Morning remembrance' },
+  memorise:{ Arabic:'فَإِنَّ مَعَ الْعُسْرِ يُسْرًا', Rumi:'Fa inna ma\'al-\'usri yusra',
+             Meaning:'So surely with hardship comes ease.', Source:'Ash-Sharh 94:5' },
+  evening: { Arabic:'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ', Rumi:'Amsayna wa amsal-mulku lillah',
+             Meaning:'We have entered the evening, and all dominion belongs to Allah.', Source:'Evening remembrance' }
+};
+const LIGHT_SLOT = { Subuh:'morning', Zohor:'memorise', Asar:'memorise', Maghrib:'evening', Isyak:'gratitude' };
+const LIGHT_TITLE = { morning:"Today's Light · Morning remembrance", memorise:"Today's Light · Memorising this week",
+                      evening:"Today's Light · Evening remembrance", gratitude:"Today's Light · Before you rest" };
+function boardForLight(){ return (typeof board!=='undefined' && board.length) ? board : BEDB.cachedBoard(); }
+function pickLight(slot){
+  const B = boardForLight().filter(b => String(b.Arabic||b.Meaning||'').trim());
+  const dayN = Math.floor(Date.now()/86400000);
+  let L = [];
+  if (slot==='memorise'){
+    L = B.filter(b => normStatus(b.Status)==='Memorising');
+    if (!L.length) L = B.filter(b => normStatus(b.Status)==='Not memorised');
+  } else if (slot==='morning' || slot==='evening'){
+    L = B.filter(b => ['Zikir','Doa'].includes(b.Type) && normStatus(b.Status)!=='Memorised');
   }
-  $$('#pBar button').forEach(b => {
-    const p = b.dataset.pray;
-    b.classList.toggle('on', !!day[p]);
-    b.classList.toggle('now', isToday(current) && p===next && !!T);
-    b.querySelector('small').textContent = T ? fmt12(T[p]).replace(/ (am|pm)$/,'') : '';
-  });
+  return L.length ? Object.assign({ fromBoard:true }, L[dayN % L.length]) : LIGHT_DEFAULT[slot];
+}
+function renderLight(waktu){
+  const slot = LIGHT_SLOT[waktu] || 'memorise';
+  $('#tlLabel').textContent = LIGHT_TITLE[slot];
+  const btns = $('#tlBtns'); btns.innerHTML = '';
+  const mk = (txt, fn, gold) => { const b = el('button', gold ? 'g' : '', txt); b.onclick = e => { e.stopPropagation(); fn(); }; btns.appendChild(b); return b; };
+  if (slot==='gratitude'){
+    $('#tlAr').textContent = ''; $('#tlRumi').textContent = ''; $('#tlSrc').textContent = '';
+    $('#tlMean').innerHTML = '<div class="lq">What are you grateful for today?</div>'; $('#tlMean').classList.remove('blur');
+    mk('Write in my Journal', () => { location.hash = 'journal'; }, true);
+    return;
+  }
+  const it = pickLight(slot);
+  $('#tlAr').textContent = it.Arabic || '';
+  $('#tlRumi').textContent = it.Rumi || '';
+  $('#tlMean').textContent = it.Meaning || '';
+  $('#tlSrc').textContent = it.Source || '';
+  const hide = slot==='memorise' && !!it.Meaning;
+  $('#tlMean').classList.toggle('blur', hide);
+  if (hide){ const b = mk('Reveal meaning', () => { $('#tlMean').classList.toggle('blur'); b.textContent = $('#tlMean').classList.contains('blur') ? 'Reveal meaning' : 'Hide meaning'; }, true); }
+  mk('My Prayer Board', () => { location.hash = 'prayer'; });
 }
 
 async function loadPrayerTimes(force){
