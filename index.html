@@ -760,6 +760,7 @@
   .pltwo{display:flex;gap:10px}.pltwo>div{flex:1}
   .plhint{font-size:11.5px;color:#b08a5a;margin-top:6px;min-height:14px}
   #plRep .chip.on,#plAlarm .chip.on{background:#4f8584;border-color:#4f8584;color:#fff}
+  .bever{text-align:center;font-size:11px;color:#b3a6aa;margin-top:14px}
   /* More sheet */
   .mlist{display:flex;flex-direction:column;gap:4px;margin-top:6px}
   .mitem{display:flex;align-items:center;gap:14px;padding:12px 6px;border-radius:14px;text-align:left}
@@ -1247,6 +1248,7 @@
     <div class="mlist">
 <button class="mitem" data-more="menu"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="3.5"/></svg></span><span><b>Meals</b><small>Photos, notes and calories</small></span></button><button class="mitem" data-more="fitness"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10z"/></svg></span><span><b>Wellness</b><small>Movement, mood and stress</small></span></button><button class="mitem" data-more="finance"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg></span><span><b>Finance</b><small>Coming soon</small></span></button><button class="mitem" data-more="planner"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Plan My Day</b><small>Your day, around your prayers</small></span></button><button class="mitem" data-more="calendar"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>Calendar</b><small>Reminders and special days</small></span></button><button class="mitem" data-more="todo"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7h11M9 12h11M9 17h11"/><path d="M3.5 7l1 1 2-2M3.5 12l1 1 2-2"/></svg></span><span><b>To Do</b><small>One at a time</small></span></button><button class="mitem" data-more="settings"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span><span><b>Settings</b><small>Name, prayer zone, motion</small></span></button>
     </div>
+    <div class="bever">BE. version 3.4 · be-v44</div>
   </div>
 </div>
 
@@ -1628,14 +1630,14 @@ $('#plDel').onclick = async () => {
 };
 
 /* ---------- Beautiful Quotes: a scrapbook that takes turns on Home ---------- */
-let quotes = [], qFilter = 'All', qEditing = null, qPhoto = '', qThumb = '', qRemove = false, qFavSel = false;
+let quotesLoaded = false, quotes = [], qFilter = 'All', qEditing = null, qPhoto = '', qThumb = '', qRemove = false, qFavSel = false;
 function qPrefs(){ let p = {}; try{ p = JSON.parse(localStorage.getItem('be_quotes')||'{}'); }catch(e){} return { per: Number(p.per)||1, twice: p.twice!==false }; }
 function setQPrefs(o){ localStorage.setItem('be_quotes', JSON.stringify(Object.assign(qPrefs(), o))); }
 function cachedQuotes(){ const q = BEDB.cached('quotes'); return Array.isArray(q) ? q : []; }
 function isEvening(){ const T = todayTimes(), now = new Date(), nm = now.getHours()*60+now.getMinutes(); const mg = T ? toMin(T.Maghrib) : null; return nm >= (mg ?? 19*60); }
 function qOrder(list){ const r = seeded(4242); return list.slice().sort((a,b) => String(a.ID).localeCompare(String(b.ID))).map(q => [r(), q]).sort((a,b) => a[0]-b[0]).map(x => x[1]); }
 function todaysQuotes(){
-  const L = (quotes.length ? quotes : cachedQuotes()).filter(q => String(q.Meaning||'').trim() || q.Thumb);
+  const L = (quotesLoaded || quotes.length ? quotes : cachedQuotes()).filter(q => String(q.Meaning||'').trim() || q.Thumb);
   if (!L.length) return [];
   const P = qPrefs(), per = Math.min(P.per, L.length);
   const dayN = Math.floor((midnight(new Date()) - new Date(2026,0,1)) / 86400000);
@@ -1675,14 +1677,14 @@ $('#qCar').addEventListener('scroll', () => { const c = $('#qCar'); const i = Ma
 $('#tLight').onclick = e => { if (e.target.closest('#qCar') && $('#qCar').children.length > 1 && Math.abs($('#qCar').scrollLeft % ($('#qCar').clientWidth+8)) > 4) return; location.hash = 'quotes'; };
 function splitBoard(all){
   all = all || [];
-  quotes = all.filter(b => b.Type==='Quote');
+  quotes = all.filter(b => b.Type==='Quote'); quotesLoaded = true;
   BEDB.cacheList('quotes', quotes);
   return all.filter(b => b.Type!=='Quote');
 }
 function renderQuotesPage(){
   const P = qPrefs();
   setChips('#qPer','data-qn',String(P.per)); setChips('#qTwice','data-qt',P.twice ? '1' : '0'); setChips('#qFilt','data-qf',qFilter);
-  if (!quotes.length) quotes = cachedQuotes();
+  if (!quotesLoaded && !quotes.length) quotes = cachedQuotes();
   const L = quotes;
   $('#qCount').textContent = L.length ? L.length + (L.length===1 ? ' quote' : ' quotes') : '';
   const show = L.filter(q => qFilter==='All' || (qFilter==='Fav' && q.Fav) || (qFilter==='Img' && q.Thumb) || (qFilter==='Txt' && !q.Thumb));
@@ -2077,7 +2079,7 @@ function route(){
   const main = ['','prayer','journal','vision'];
   $$('#bnav [data-nav]').forEach(b => b.classList.toggle('on', b.dataset.nav===section));
   $('#navMore').classList.toggle('on', !main.includes(section));
-  if (section){ renderSection(); window.scrollTo(0,0); if (section==='prayer') loadBoard(); if (section==='vision') loadVision(); if (section==='calendar') loadCalendar(); if (section==='quotes'){ if (!quotes.length) quotes = cachedQuotes(); renderQuotesPage(); loadBoard(); } if (section==='planner'){ renderPlanner(); requestAnimationFrame(scrollPlanner); loadPlans(); } }
+  if (section){ renderSection(); window.scrollTo(0,0); if (section==='prayer') loadBoard(); if (section==='vision') loadVision(); if (section==='calendar') loadCalendar(); if (section==='quotes'){ if (!quotesLoaded && !quotes.length) quotes = cachedQuotes(); renderQuotesPage(); loadBoard(); } if (section==='planner'){ renderPlanner(); requestAnimationFrame(scrollPlanner); loadPlans(); } }
   else { saveNow(); renderTiles(); renderBoardCard(); }
 }
 window.addEventListener('hashchange', route);
