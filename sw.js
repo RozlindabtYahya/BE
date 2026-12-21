@@ -1,6 +1,6 @@
 /* BE. service worker — makes BE open fast and work as an installed app.
    When you update index.html or db.js, change the version below (v1 → v2). */
-const CACHE = 'be-v35';
+const CACHE = 'be-v36';
 const SHELL = ['./', 'index.html', 'db.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'bg-night.jpg', 'vision-pics.js', 'card-pics.js', 'bg-subuh.jpeg', 'bg-zohor.jpeg', 'bg-asar.jpeg', 'bg-magrib.jpeg', 'bg-isyak.jpeg', 'card-journal.jpg', 'card-fitness.jpg', 'card-menu.jpg', 'card-finance.jpg'];
 
 self.addEventListener('install', e => {
