@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BE. — And so it becomes</title>
 <meta name="description" content="BE. — And so it becomes. My daily life journal.">
-<meta name="theme-color" content="#1c2238">
+<meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -469,7 +469,7 @@
   .connect .tagline{font-family:var(--serif);font-style:italic;color:var(--mauve);font-size:16px;margin-bottom:34px}
 
   /* ================= NIGHT GLASS: inner pages and pop-up sheets ================= */
-  body.inner,.sheet,.bmenu{--ink:#f6eff3;--grey:#cbbfca;--muted:#b9abb7;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.16);
+  body.inner{--ink:#f6eff3;--grey:#cbbfca;--muted:#b9abb7;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.16);
     --soft:rgba(255,255,255,.06);--dusty:rgba(240,163,182,.55);--shadow:0 12px 30px rgba(0,0,0,.28)}
   html:has(body.inner){background:#171a2e}
   body.inner{background:#171a2e;color:var(--ink)}
@@ -493,34 +493,150 @@
   body.inner .feat{border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 34px rgba(0,0,0,.35)}
   body.inner .footer{color:#c9a3aa}
   /* selected and main buttons: soft pink with charcoal words */
-  body.inner .chip.on,.sheet .chip.on,body.inner .btabs button.on,body.inner .dots button.on,.sheet .dots button.on,
-  body.inner .btn.dark,.sheet .btn.dark,body.inner .cd.sel,body.inner .pray.on i,body.inner .bfab,.sheet .ai-btn,body.inner .ai-btn
+  body.inner .chip.on,body.inner .sheet .chip.on,body.inner .btabs button.on,body.inner .dots button.on,body.inner .sheet .dots button.on,
+  body.inner .btn.dark,body.inner .sheet .btn.dark,body.inner .cd.sel,body.inner .pray.on i,body.inner .bfab,body.inner .sheet .ai-btn,body.inner .ai-btn
     {background:var(--pink);color:#2b2b2d;border-color:var(--pink)}
-  body.inner .btn.pink,.sheet .btn.pink{color:#2b2b2d}
+  body.inner .btn.pink,body.inner .sheet .btn.pink{color:#2b2b2d}
   body.inner .bfab{box-shadow:0 10px 26px rgba(240,163,182,.35)}
-  body.inner .btabs button,.sheet .bg-item{background:rgba(255,255,255,.07)}
+  body.inner .btabs button,body.inner .sheet .bg-item{background:rgba(255,255,255,.07)}
   body.inner .cd{color:#f6eff3}
   body.inner .cd.sel .dots i{box-shadow:0 0 0 1px #2b2b2d}
-  body.inner .scale button.on,.sheet .scale button.on{background:rgba(240,163,182,.22);border-color:var(--pink)}
-  body.inner .field,.sheet .field{background:rgba(255,255,255,.07);color:#fff;border-color:rgba(255,255,255,.16)}
-  body.inner .field::placeholder,.sheet .field::placeholder{color:#a99aa8}
-  body.inner .field:focus,.sheet .field:focus{border-color:var(--pink)}
-  body.inner select.field option,.sheet select.field option{color:#2b2b2d}
+  body.inner .scale button.on,body.inner .sheet .scale button.on{background:rgba(240,163,182,.22);border-color:var(--pink)}
+  body.inner .field,body.inner .sheet .field{background:rgba(255,255,255,.07);color:#fff;border-color:rgba(255,255,255,.16)}
+  body.inner .field::placeholder,body.inner .sheet .field::placeholder{color:#a99aa8}
+  body.inner .field:focus,body.inner .sheet .field:focus{border-color:var(--pink)}
+  body.inner select.field option,body.inner .sheet select.field option{color:#2b2b2d}
   body.inner .bit.sel .paper,body.inner .bit.sel .snap{outline-color:var(--pink)}
   /* paper clippings and polaroids keep their warm paper look */
-  .paper,.snap,.linkcard{--ink:#3a3a3c;--muted:#8d8085;--grey:#7b7b7d;color:#3a3a3c}
+  body.inner .paper,body.inner .snap,body.inner .linkcard{--ink:#3a3a3c;--muted:#8d8085;--grey:#7b7b7d;color:#3a3a3c}
   /* pop-up sheets: deep night glass */
-  .sheet{background:linear-gradient(180deg,rgba(36,34,62,.97),rgba(26,27,48,.98));color:var(--ink);
+  body.inner .sheet{background:linear-gradient(180deg,rgba(36,34,62,.97),rgba(26,27,48,.98));color:var(--ink);
     border:1px solid rgba(255,255,255,.1);border-bottom:none;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-  .sheet h2,.sheet h3{color:#fff}
-  .sheet .bprev{background-color:rgba(255,255,255,.05)}
-  .bmenu button{background:rgba(36,34,62,.95);color:#fff;border:1px solid rgba(255,255,255,.14)}
-  .toast{background:rgba(36,34,62,.95);border:1px solid rgba(240,163,182,.4)}
+  .sheet h2,body.inner .sheet h3{color:#fff}
+  body.inner .sheet .bprev{background-color:rgba(255,255,255,.05)}
+  body.inner .bmenu button{background:rgba(36,34,62,.95);color:#fff;border:1px solid rgba(255,255,255,.14)}
+  body.inner .toast{background:rgba(36,34,62,.95);border:1px solid rgba(240,163,182,.4)}
   body.inner .status{color:#cbbfca}
-  body.inner .scale.dots button.on,.sheet .scale.dots button.on{background:var(--pink);color:#2b2b2d;border-color:var(--pink)}
+  body.inner .scale.dots button.on,body.inner .sheet .scale.dots button.on{background:var(--pink);color:#2b2b2d;border-color:var(--pink)}
   .scale button svg{width:28px;height:28px;display:block;margin:0 auto}
   .scale button{color:var(--ink)}
   body.inner .scale button.on{color:var(--pink)}
+
+  /* ================= BE 3.0 · WHITE HOME ================= */
+  :root{--bg:#ffffff;--pk:#e8879f;--teal:#8fb0b1;--gold3:#c9a35d}
+  html,body{background:#fff}
+  body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  .card{border:1px solid #f1e6ea}
+  .htop{display:flex;justify-content:space-between;align-items:flex-end;padding:18px 6px 0}
+  .hkun{position:relative}
+  .hkun .ar{font-family:'Amiri',serif;font-size:30px;line-height:1.15;color:#2b2b2d;display:inline-block;position:relative;text-align:left}
+  .hkun .tr{font-size:12.5px;font-style:italic;color:#5c5a5e;margin-top:4px}
+  .ks{position:absolute;fill:var(--gold3);animation:kst 2.8s ease-in-out infinite}
+  .ks svg{width:100%;height:100%;display:block}
+  .k1{left:calc(100% + 6px);top:0;width:13px;height:13px}.k2{left:calc(100% + 22px);top:18px;width:8px;height:8px;animation-delay:-.9s}
+  .k3{left:calc(100% - 2px);top:-6px;width:6px;height:6px;animation-delay:-1.6s}.k4{left:calc(100% + 34px);top:2px;width:5px;height:5px;animation-delay:-2.2s}
+  .hkun .tr{display:block}
+  @keyframes kst{0%,100%{opacity:.35;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
+  .hdt{text-align:right;font-size:12.5px;line-height:1.3;color:#2b2b2d}
+  .hdt .d1{font-weight:600}.hdt .d2{color:#8c8389}.hdt .d3{margin-top:4px;font-weight:600}
+  .hgreet{padding:30px 6px 14px}
+  .hgreet .salam{font-size:15px;color:#2b2b2d;font-weight:500}
+  .hgreet h1{margin:0;font-size:32px;font-weight:700;color:var(--pk);letter-spacing:-.4px;line-height:1.15}
+  .hbanner{position:relative;margin:0 -16px 16px;aspect-ratio:1080/696;max-height:340px;width:calc(100% + 32px);overflow:hidden;
+    background:linear-gradient(160deg,#e9e3e5 0%,#c6d6d6 60%,#8fb0b1 100%) center/cover no-repeat}
+  .hbanner .bt{position:absolute;left:18px;top:18px;right:18px;font-size:19px;font-weight:700;color:#4f5053;letter-spacing:-.2px;z-index:2}
+  .hbanner .bs{position:absolute;left:18px;top:46px;font-size:12px;color:#6b6c70;z-index:2}
+  .bfx{position:absolute;inset:0;pointer-events:none;z-index:1}
+  .bfx .lg{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,200,.95) 0,rgba(255,206,150,.55) 22%,rgba(255,190,140,0) 65%);animation:blp 2.4s ease-in-out infinite;mix-blend-mode:screen}
+  @keyframes blp{0%,100%{opacity:.55;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+  .bfx .gl{position:absolute;margin:-7px 0 0 -7px;fill:#fff;filter:drop-shadow(0 0 4px rgba(255,255,255,.9));animation:bgl 2.4s ease-in-out infinite}
+  .bfx .gl.g{fill:#f3d9a0;filter:drop-shadow(0 0 4px rgba(255,220,150,.9))}
+  .bfx .gl svg{width:100%;height:100%;display:block}
+  @keyframes bgl{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+  .bfx .du{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 6px 1px rgba(255,255,255,.9);animation:bdu 3s ease-in-out infinite}
+  @keyframes bdu{0%,100%{opacity:0}50%{opacity:.9}}
+  body.still .bfx,body.still .ks{animation:none} body.still .bfx{display:none}
+  @media (prefers-reduced-motion: reduce){ .bfx{display:none} .ks{animation:none} }
+  .hbody{padding:0 2px}
+  .hcard{display:block;width:100%;text-align:left;background:#fff;border:1px solid #f1e6ea;border-radius:22px;padding:14px 16px;margin-bottom:12px;box-shadow:0 8px 22px rgba(165,124,130,.10);color:#2b2b2d}
+  .hcard .lbl,.hpb .lbl{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;font-weight:700;color:var(--pk);margin:0}
+  .hnp{display:flex;align-items:center;gap:10px}
+  .hnp b{display:block;font-size:20px;font-weight:700;margin-top:2px}
+  .hnp em{display:block;font-style:normal;color:#8c8389;font-size:12.5px}
+  .pdots{display:flex;gap:6px;margin-left:auto}
+  .pdots i{width:28px;height:28px;border-radius:50%;border:1.4px solid #e6d8de;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:700;color:#8c8389}
+  .pdots i.d{background:var(--pk);border-color:var(--pk);color:#fff}
+  .pdots i.n{border-color:var(--pk);color:var(--pk)}
+  .qg{position:relative;overflow:hidden;background:linear-gradient(135deg,#a9c9c8 0%,#d6dadd 50%,#f3cdd7 100%);border-color:rgba(255,255,255,.7)}
+  .qg>*:not(.bfx){position:relative;z-index:2}
+  .qg .lbl{color:#4f7f7e}
+  .qg .lar{font-family:'Amiri',serif;font-size:22px;text-align:right;line-height:1.75;margin:8px 0 2px;color:#2f3436}
+  .qg .lrm{font-style:italic;font-size:12.5px;color:#4f5357}
+  .qg .lmn{font-size:13px;line-height:1.5;margin-top:4px;color:#3f4347;transition:filter .3s}
+  .qg .lmn.blur{filter:blur(6px)}
+  .qg .lq{font-size:18px;font-weight:600;line-height:1.35;color:#2f3436;margin-top:6px}
+  .qg .lsrc{font-size:11.5px;color:#5b6064;margin-top:4px}
+  .qg .lbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .qg .lbtns button{padding:7px 14px;border-radius:99px;font-size:12px;font-weight:600;background:rgba(255,255,255,.55);color:#4f5357;border:1px solid rgba(255,255,255,.8)}
+  .qg .lbtns button.g{background:#fff;color:#c86a84;border-color:#fff}
+  .hpb .pbh{display:flex;justify-content:space-between;align-items:center}
+  .hpb .pbs{font-size:12px;color:#8c8389;margin-top:3px}
+  .lnk{font-size:12px;font-weight:600;color:var(--pk)}
+  .hpb .frame{margin-top:14px;padding:5px;border:1px solid #d9bf8c;border-radius:14px;background:#fffdf8}
+  .hpb .fin{border:1px solid #ecdcbc;border-radius:10px;padding:16px 14px 14px;text-align:center}
+  .hpb .ty{font-size:9.5px;letter-spacing:2px;color:#b08a5a;font-weight:700}
+  .hpb .far{font-family:'Amiri',serif;font-size:24px;line-height:1.7;margin:6px 0 4px;color:#2b2b2d}
+  .hpb .far:empty{display:none}
+  .hpb .fm{font-size:12.5px;color:#6f6369;line-height:1.5;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .hpb .fs{font-size:9.5px;letter-spacing:1.6px;color:#b08a5a;margin-top:8px;font-weight:600;text-transform:uppercase}
+  .hpb .fs:empty{display:none}
+  .hpb .cnt{display:flex;justify-content:space-between;margin-top:12px;font-size:11px;color:#8c8389}
+  .hpb .cnt:empty{display:none}
+  .hpb .cnt b{color:#2b2b2d;font-size:13px;margin-right:3px}
+  .hsec{font-size:17px;font-weight:700;margin:18px 4px 12px;color:#2b2b2d}
+  .hband{margin:0 -16px 18px;padding:16px;background:linear-gradient(135deg,#f6d3dc 0%,#e8e2e5 50%,#cfe1df 100%)}
+  .hgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ptile{position:relative;display:block;height:196px;border-radius:18px;overflow:hidden;text-align:left;background:#fff center -6px/100% auto no-repeat;
+    box-shadow:0 8px 20px rgba(80,60,70,.12);border:1px solid rgba(255,255,255,.7)}
+  .ptile.photo{background-size:cover;background-position:center}
+  .ptile .pt{position:absolute;left:0;right:0;bottom:0;padding:9px 12px 10px;background:rgba(255,255,255,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#2b2b2d}
+  .ptile .pt b{display:block;font-size:15px}
+  .ptile .pt span{display:block;font-size:11px;color:#6f6369;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hsec2{display:flex;justify-content:space-between;align-items:flex-end;margin:4px 4px 10px}
+  .hsec2 h2{margin:0;font-size:17px;font-style:italic;font-weight:600;color:#2b2b2d}
+  .hsec2 small{display:block;font-size:11.5px;color:#8c8389;margin-top:2px}
+  .vstrip{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px;margin:0 -2px}
+  .vstrip::-webkit-scrollbar{display:none}
+  .vstrip button{flex:0 0 31%;height:110px;border-radius:16px;background:#e9e3e5 center/cover no-repeat;position:relative;overflow:hidden;text-align:left}
+  .vstrip button::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.55))}
+  .vstrip button span{position:absolute;left:8px;right:8px;bottom:7px;font-size:10.5px;font-weight:700;color:#fff;z-index:1;line-height:1.25}
+  .vstrip button.txt{background:linear-gradient(135deg,#f6d3dc,#d9dfe2)}
+  .vstrip button.txt::after{display:none}
+  .vstrip button.txt span{color:#2b2b2d;top:10px;bottom:auto;font-size:11.5px}
+  #home .footer{color:#c9a3aa;margin-top:18px}
+  /* bottom navigation */
+  .bnav{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;justify-content:space-around;align-items:center;max-width:560px;margin:0 auto;
+    padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid #f1e6ea}
+  .bnav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:600;color:#9a9197;min-width:56px;padding:4px 0}
+  .bnav svg{width:23px;height:23px}
+  .bnav button.on{color:var(--pk)}
+  #app.hidden~.bnav,body:has(#app.hidden) .bnav{display:none}
+  .toast{bottom:calc(86px + env(safe-area-inset-bottom))}
+  .todo{border-top-color:#f3e9ec}
+  .tick{border-color:#e3c3cd}
+  .todo.done .tick{background:var(--pk);border-color:var(--pk);color:#fff}
+  .todo-add button{background:var(--pk);color:#fff}
+  .todo .del{color:#b3a6aa}
+  /* More sheet */
+  .mlist{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+  .mitem{display:flex;align-items:center;gap:14px;padding:12px 6px;border-radius:14px;text-align:left}
+  .mitem:active{background:#fbeef1}
+  .mic{width:40px;height:40px;border-radius:12px;background:#fbe7ec;color:#d9708b;display:grid;place-items:center;flex:none}
+  .mic svg{width:21px;height:21px}
+  .mitem b{display:block;font-size:14.5px}.mitem small{color:#8c8389;font-size:12px}
+  /* inner pages on white */
+  #page .pagehead{background:rgba(255,255,255,.94);backdrop-filter:blur(10px)}
+  .pagesky{display:none}
 </style>
 </head>
 <body>
@@ -541,99 +657,79 @@
 
 <!-- =================== HOME / DASHBOARD =================== -->
 <section id="home">
-  <div class="home-bg" aria-hidden="true"></div>
-  <div class="sky" aria-hidden="true"></div>
-
-  <div class="topbar">
-    <button class="tright" data-go="calendar" aria-label="Open calendar">
-      <div class="clock" id="hClock"></div>
-      <div class="cdate" id="hDate"></div>
-    </button>
-    <div class="kun">
-      <div class="ar" lang="ar" dir="rtl">كُن فَيَكُونُ</div>
+  <div class="htop">
+    <div class="hkun">
+      <div class="ar" lang="ar" dir="rtl"><span class="art">كُن فَيَكُونُ</span><span class="ks k1"><svg viewBox="0 0 20 20"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></span><span class="ks k2"><svg viewBox="0 0 20 20"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></span><span class="ks k3"><svg viewBox="0 0 20 20"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></span><span class="ks k4"><svg viewBox="0 0 20 20"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></span></div>
       <div class="tr">Be. And so it becomes.</div>
     </div>
+    <button class="hdt" data-go="calendar" aria-label="Open calendar">
+      <div class="d1" id="hDate"></div><div class="d2" id="hHijri"></div><div class="d3" id="hClock"></div>
+    </button>
   </div>
 
-  <!-- 1: Greeting over the universe -->
-  <div class="hello">
+  <div class="hgreet">
     <div class="salam">Assalamualaikum,</div>
     <h1 id="helloName">Rozlinda</h1>
-    <div class="line" id="helloLine"></div>
   </div>
 
-  <!-- Prayer — sits on the background, which changes with each waktu solat -->
-  <section class="pnow" id="pnow">
-    <div class="pimg" id="pImg" aria-hidden="true"></div>
-    <button class="pinfo" data-go="prayer">
-      <div class="k" id="pWaktu">Next prayer</div>
-      <div class="pl"><span class="n" id="pNext">Prayer</span><span class="tm" id="pTime"></span><span class="go">›</span></div>
-    </button>
-    <div class="pbottom">
-      <div class="light" id="tLight">
-        <div class="lk" id="tlLabel">Today's Light</div>
-        <div class="lar" id="tlAr" dir="rtl" lang="ar"></div>
-        <div class="lrm" id="tlRumi"></div>
-        <div class="lmn" id="tlMean"></div>
-        <div class="lsrc" id="tlSrc"></div>
-        <div class="lbtns" id="tlBtns"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2: Swipe cards -->
-  <div class="carousel" id="carousel">
-    <button class="scard journal" data-go="journal">
-      <svg class="deco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/></svg>
-      <div class="sc-t">Journal</div>
-      <div class="sc-s">Mood · Gratitude · Notes</div>
-      <div class="sc-chip" id="tJournal">Demi pena</div>
-    </button>
-    <button class="scard fitness" data-go="fitness">
-      <svg class="deco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M3 16c2 0 2-1.5 4-1.5S9 16 11 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 2-1.5"/><path d="M3 20c2 0 2-1.5 4-1.5S9 20 11 20s2-1.5 4-1.5 2 1.5 4 1.5"/><circle cx="15" cy="6" r="2"/><path d="M6 12l4-3 3 2 2-2"/></svg>
-      <div class="sc-t">Fitness</div>
-      <div class="sc-s">Swim · Walk · Gym · Yoga</div>
-      <div class="sc-chip" id="tFitness">Slim fit</div>
-    </button>
-    <button class="scard menu" data-go="menu">
-      <svg class="deco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/></svg>
-      <div class="sc-t">Menu</div>
-      <div class="sc-s">Today's meals</div>
-      <div class="sc-chip" id="tMenu">Good food</div>
-    </button>
-    <button class="scard finance" data-go="finance">
-      <svg class="deco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.3"/></svg>
-      <div class="sc-t">Finance</div>
-      <div class="sc-s">Debt-free, one step at a time</div>
-      <div class="sc-chip">Coming soon</div>
-    </button>
+  <div class="hbanner" id="hBanner">
+    <div class="bt">What are you becoming today?</div>
+    <div class="bs">One small step at a time, InsyaAllah.</div>
   </div>
-  <div class="cdots" id="cdots"><span class="on"></span><span></span><span></span><span></span></div>
 
-  <!-- Vision Board — magical galaxy in the hand -->
-  <section class="vnow" data-go="vision" role="button" aria-label="Open Vision Board">
-    <div class="vimg" id="vImg" aria-hidden="true"></div>
-    <div class="vtxt">
-      <div class="k">My Vision Board</div>
-      <div class="n">Written in the stars</div>
-      <div class="tm" id="vSum">Tap to open your dreams</div>
+  <div class="hbody">
+    <button class="hcard hnp" data-go="prayer" aria-label="Open Prayer">
+      <div class="np"><div class="lbl">Next prayer</div><b id="pNext">Prayer</b><em id="pTime">loading prayer times…</em></div>
+      <div class="pdots" id="pDots"></div>
+    </button>
+
+    <div class="hcard qg" id="tLight">
+      <div class="lbl" id="tlLabel">Beautiful Quotes</div>
+      <div class="lar" id="tlAr" dir="rtl" lang="ar"></div>
+      <div class="lrm" id="tlRumi"></div>
+      <div class="lmn" id="tlMean"></div>
+      <div class="lsrc" id="tlSrc"></div>
+      <div class="lbtns" id="tlBtns"></div>
     </div>
-  </section>
 
-  <!-- 5: To do list -->
-  <section class="gcard">
-    <h2>To Do <small id="todoCount"></small></h2>
-    <div class="sub">One at a time. Bismillah.</div>
-    <div class="todo-add">
-      <input id="todoInput" class="field dark" placeholder="+ Add a task…" maxlength="300" enterkeyhint="done">
-      <button id="todoAdd" aria-label="Add">+</button>
+    <button class="hcard hpb" data-go="prayer" aria-label="Open My Prayer Board">
+      <div class="pbh"><div><div class="lbl">My Prayer Board</div><div class="pbs" id="pbSum">Your doa, ayat and zikir</div></div><span class="lnk">Open ›</span></div>
+      <div class="frame"><div class="fin">
+        <div class="ty" id="pbType">MY PRAYER BOARD</div>
+        <div class="far" id="pbAr" dir="rtl" lang="ar"></div>
+        <div class="fm" id="pbMean">Add a doa, ayat or zikir with Write, and it will appear here.</div>
+        <div class="fs" id="pbSrc"></div>
+      </div></div>
+      <div class="cnt" id="pbCnt"></div>
+    </button>
+
+    <h2 class="hsec">My Day</h2>
+  </div>
+
+  <div class="hband">
+    <div class="hgrid">
+      <button class="ptile" id="cJournal" data-go="journal"><div class="pt"><b>Journal</b><span id="tJournal">Write today's entry</span></div></button>
+      <button class="ptile" id="cMenu" data-go="menu"><div class="pt"><b>Meals</b><span id="tMenu">Nothing yet today</span></div></button>
+      <button class="ptile" id="cFitness" data-go="fitness"><div class="pt"><b>Wellness</b><span id="tFitness">How did you move?</span></div></button>
+      <button class="ptile" id="cFinance" data-go="finance"><div class="pt"><b>Finance</b><span id="tFinance">Coming soon</span></div></button>
     </div>
-    <div id="todoList"></div>
-  </section>
+  </div>
 
-  <button class="setbtn" id="openSettings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
-  <div class="footer">Kun fa yakun — and so it becomes.</div>
+  <div class="hbody">
+    <div class="hsec2"><div><h2>Written in the Stars</h2><small id="vSum">My vision board</small></div><button data-go="vision" class="lnk">See all</button></div>
+    <div class="vstrip" id="vStrip"></div>
+    <div class="footer">Kun fa yakun · and so it becomes.</div>
+  </div>
 </section>
+
+<!-- Bottom navigation -->
+<nav class="bnav" id="bnav">
+  <button data-nav="" aria-label="Today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/></svg>Today</button>
+  <button data-nav="prayer" aria-label="Prayer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4a8 8 0 1 0 5 13A7 7 0 0 1 15 4z"/></svg>Prayer</button>
+  <button data-nav="journal" aria-label="Journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 8h6"/></svg>Journal</button>
+  <button data-nav="vision" aria-label="Vision"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Vision</button>
+  <button id="navMore" aria-label="More"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg>More</button>
+</nav>
 
 <!-- =================== SECTION PAGE =================== -->
 <section id="page" class="hidden">
@@ -647,6 +743,17 @@
     </div>
   </div>
   <div class="status" id="status"></div>
+
+  <!-- TO DO -->
+  <section class="card" data-sec="todo">
+    <h2>To Do <small id="todoCount"></small></h2>
+    <div class="sub">One at a time. Bismillah.</div>
+    <div class="todo-add">
+      <input id="todoInput" class="field" placeholder="+ Add a task…" maxlength="300" enterkeyhint="done">
+      <button id="todoAdd" aria-label="Add">+</button>
+    </div>
+    <div id="todoList"></div>
+  </section>
 
   <!-- PRAYER -->
   <section class="card kahfi hidden" data-sec="prayer" id="kahfiCard">
@@ -903,6 +1010,17 @@
   </div>
 </div>
 
+<!-- =============== MORE SHEET =============== -->
+<div class="veil hidden" id="moreVeil">
+  <div class="sheet">
+    <div class="grab"></div>
+    <h3>More</h3>
+    <div class="mlist">
+<button class="mitem" data-more="menu"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="3.5"/></svg></span><span><b>Meals</b><small>Photos, notes and calories</small></span></button><button class="mitem" data-more="fitness"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10z"/></svg></span><span><b>Wellness</b><small>Movement, mood and stress</small></span></button><button class="mitem" data-more="finance"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg></span><span><b>Finance</b><small>Coming soon</small></span></button><button class="mitem" data-more="calendar"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>Calendar</b><small>Reminders and special days</small></span></button><button class="mitem" data-more="todo"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7h11M9 12h11M9 17h11"/><path d="M3.5 7l1 1 2-2M3.5 12l1 1 2-2"/></svg></span><span><b>To Do</b><small>One at a time</small></span></button><button class="mitem" data-more="settings"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span><span><b>Settings</b><small>Name, prayer zone, motion</small></span></button>
+    </div>
+  </div>
+</div>
+
 <!-- =============== SETTINGS SHEET =============== -->
 <div class="veil hidden" id="setVeil">
   <div class="sheet">
@@ -915,6 +1033,7 @@
     <div class="status" id="zoneMsg" style="text-align:left;margin-top:6px"></div>
     <label class="lbl">Moving background</label>
     <div class="chips" id="motionChips"><button class="chip" data-motion="on" type="button">On</button><button class="chip" data-motion="off" type="button">Off</button></div>
+    <div class="hidden">
     <label class="lbl">Sparkle on the swipe cards</label>
     <div class="chips" id="cardFxChips"><button class="chip" data-cardfx="on" type="button">On</button><button class="chip" data-cardfx="off" type="button">Off</button></div>
     <label class="lbl">Vision Board picture</label>
@@ -924,10 +1043,12 @@
     <input type="file" id="bgInput" accept="image/*" class="hidden">
     <label class="lbl">Picture position — slide right to move the picture up</label>
     <input type="range" id="bgPos" min="0" max="100" step="1">
+    </div>
+    <button class="hidden" id="openSettings"></button>
     <button class="btn line mt hidden" id="installBtn">⬇ Install BE. on this phone</button>
     <button class="btn dark mt" id="setSave">Save</button>
     <button class="btn ghost mt" id="disconnect">Disconnect this phone</button>
-    <div class="status">BE. version 2.0 · Vision Board & Calendar</div>
+    <div class="status">BE. version 3.0 · New Home</div>
   </div>
 </div>
 
@@ -948,7 +1069,7 @@ const DAY_FIELDS = ['Subuh','Zohor','Asar','Maghrib','Isyak','Tahajud','Dhuha','
   'QuranPages','AlKahfi','Movement','MoveMinutes','Mood','Stress','Gratitude1','Gratitude2','Gratitude3','Note'];
 const FARDHU = ['Subuh','Zohor','Asar','Maghrib','Isyak'];
 const SUNAT = ['Tahajud','Dhuha','Hajat','Istikharah'];
-const SECTIONS = { prayer:'Prayer', journal:'Journal', menu:'Menu', fitness:'Fitness', finance:'Finance', vision:'Vision Board', calendar:'Calendar' };
+const SECTIONS = { todo:'To Do', prayer:'Prayer', journal:'Journal', menu:'Menu', fitness:'Fitness', finance:'Finance', vision:'Vision Board', calendar:'Calendar' };
 const ICON_PLATE = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/></svg>';
 const MOODS = {1:'Sad',2:'Low',3:'Okay',4:'Good',5:'Happy'};
 
@@ -999,18 +1120,16 @@ function setPref(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
 function renderClock(){
   const d = new Date();
   let h = d.getHours(); const m = String(d.getMinutes()).padStart(2,'0'); const ap = h<12 ? 'am' : 'pm'; h = h%12 || 12;
-  if ($('#hClock')) $('#hClock').innerHTML = h+':'+m+' <small style="font-size:14px;font-weight:500">'+ap+'</small>';
+  if ($('#hClock')) $('#hClock').textContent = h+':'+m+' '+ap;
   if ($('#hDate')) $('#hDate').textContent = d.toLocaleDateString('en-GB',{weekday:'long'}) + ', ' + d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  if ($('#hHijri')) $('#hHijri').textContent = hijri(todayStr()).replace(/ H$/,'');
 }
 setInterval(renderClock, 15000);
 
 function renderHello(){
   renderClock();
   const h = new Date().getHours();
-  const g = h<12 ? 'Good morning' : h<19 ? 'Good afternoon' : 'Good evening';
-  const wish = h<12 ? 'may today be full of barakah.' : h<19 ? 'take a breath, you are doing well.' : 'time to rest, Cimci is waiting.';
   $('#helloName').textContent = pref('be_name','Rozlinda');
-  $('#helloLine').textContent = g + ' · ' + wish;
 }
 
 function renderDateCard(){
@@ -1036,17 +1155,16 @@ function renderDateCard(){
 }
 
 function renderTiles(){
-  const f = FARDHU.filter(k=>day[k]).length;
-  const sun = SUNAT.filter(k=>day[k]).length;
-  const q = Number(day.QuranPages)||0;
   renderPrayerSky();
   const kcal = (day.meals||[]).reduce((a,m)=>a+(Number(m.Calories)||0),0);
   const n = (day.meals||[]).length;
-  $('#tMenu').textContent = n ? kcal.toLocaleString('en-MY')+' kcal · '+n+' item'+(n>1?'s':'') : 'Good food';
+  $('#tMenu').textContent = n ? kcal.toLocaleString('en-MY')+' kcal · '+n+' item'+(n>1?'s':'') : 'Nothing yet today';
   const mins = Number(day.MoveMinutes)||0;
-  $('#tFitness').textContent = (day.Movement||mins) ? [day.Movement, mins ? mins+' min' : ''].filter(Boolean).join(' · ') : 'Slim fit';
+  const mv = [day.Movement, mins ? mins+' min' : ''].filter(Boolean).join(' ');
+  const st = day.Stress ? 'Stress '+day.Stress+'/5' : '';
+  $('#tFitness').textContent = [mv, st].filter(Boolean).join(' · ') || 'How did you move?';
   const gr = ['Gratitude1','Gratitude2','Gratitude3'].filter(k=>String(day[k]||'').trim()).length;
-  $('#tJournal').textContent = (day.Mood ? MOODS[day.Mood]+' ' : '') + (gr ? gr+'/3 grateful' : 'By the pen');
+  $('#tJournal').textContent = [day.Mood ? MOODS[day.Mood] : '', gr ? gr+' of 3 grateful' : ''].filter(Boolean).join(' · ') || "Write today's entry";
 }
 
 /* =================================================================
@@ -1065,12 +1183,12 @@ let currentWaktu = '';
 function guessWaktu(){ const h = new Date().getHours(); return h<6?'Isyak':h<13?'Subuh':h<16?'Zohor':h<19?'Asar':h<20?'Maghrib':'Isyak'; }
 
 function renderPrayerSky(){
-  if (!$('#pnow')) return;
+  if (!$('#pDots')) return;
   const T = todayTimes(), now = new Date(), nm = now.getHours()*60 + now.getMinutes();
-  // Which waktu are we in, and what's next?
-  let waktu = guessWaktu(), next = 'Subuh', nextT = '', mins = null;
+  let waktu = guessWaktu(), next = 'Subuh', nextT = '', mins = null, passed = 0;
   if (T){
     const m = PRAYERS.map(p => toMin(T[p]));
+    passed = m.filter(x => x!==null && nm >= x).length;
     if (nm < m[0])      { waktu='Isyak';   next='Subuh';   nextT=T.Subuh;   mins=m[0]-nm; }
     else if (nm < m[1]) { waktu='Subuh';   next='Zohor';   nextT=T.Zohor;   mins=m[1]-nm; }
     else if (nm < m[2]) { waktu='Zohor';   next='Asar';    nextT=T.Asar;    mins=m[2]-nm; }
@@ -1078,15 +1196,12 @@ function renderPrayerSky(){
     else if (nm < m[4]) { waktu='Maghrib'; next='Isyak';   nextT=T.Isyak;   mins=m[4]-nm; }
     else { waktu='Isyak'; next='Subuh'; const tm=tomorrowTimes()||T; nextT=tm.Subuh; mins=24*60-nm+toMin(tm.Subuh); }
   }
-  if (waktu !== currentWaktu){ currentWaktu = waktu; $('#pImg').style.backgroundImage = 'url("'+WAKTU_BG[waktu].src+'")'; $('#pImg').style.backgroundPosition = 'center top';
-    const im = new Image(); im.onload = () => {
-      const r = Math.min(Math.max(im.naturalHeight / im.naturalWidth, 1.2), 2.0);
-      $('#pnow').style.height = 'auto'; $('#pnow').style.aspectRatio = '1 / ' + r.toFixed(4);
-    }; im.src = WAKTU_BG[waktu].src;
-    buildMagic($('#pImg'), WAKTU_MAGIC[waktu]); }
-  $('#pWaktu').textContent = waktu + ' · Next prayer';
+  currentWaktu = waktu;
   $('#pNext').textContent = next;
-  $('#pTime').innerHTML = T ? '<b>'+fmt12(nextT)+'</b> · '+untilTxt(mins) : 'loading prayer times…';
+  $('#pTime').textContent = T ? fmt12(nextT)+' · '+untilTxt(mins) : 'loading prayer times…';
+  // the five circles fill in by themselves once each waktu has begun
+  const dots = $('#pDots'); dots.innerHTML = '';
+  PRAYERS.forEach((p,i) => { const d = el('i', i < passed ? 'd' : (T && i===passed && passed<5 ? 'n' : ''), p[0]); d.title = p; dots.appendChild(d); });
   renderLight(waktu);
 }
 
@@ -1100,8 +1215,8 @@ const LIGHT_DEFAULT = {
              Meaning:'We have entered the evening, and all dominion belongs to Allah.', Source:'Evening remembrance' }
 };
 const LIGHT_SLOT = { Subuh:'morning', Zohor:'memorise', Asar:'memorise', Maghrib:'evening', Isyak:'gratitude' };
-const LIGHT_TITLE = { morning:"Today's Light · Morning remembrance", memorise:"Today's Light · Memorising this week",
-                      evening:"Today's Light · Evening remembrance", gratitude:"Today's Light · Before you rest" };
+const LIGHT_TITLE = { morning:"Beautiful Quotes · Morning", memorise:"Beautiful Quotes · Memorising this week",
+                      evening:"Beautiful Quotes · Evening", gratitude:"Beautiful Quotes · Before you rest" };
 function boardForLight(){ return (typeof board!=='undefined' && board.length) ? board : BEDB.cachedBoard(); }
 function pickLight(slot){
   const B = boardForLight().filter(b => String(b.Arabic||b.Meaning||'').trim());
@@ -1134,7 +1249,6 @@ function renderLight(waktu){
   const hide = slot==='memorise' && !!it.Meaning;
   $('#tlMean').classList.toggle('blur', hide);
   if (hide){ const b = mk('Reveal meaning', () => { $('#tlMean').classList.toggle('blur'); b.textContent = $('#tlMean').classList.contains('blur') ? 'Reveal meaning' : 'Hide meaning'; }, true); }
-  mk('My Prayer Board', () => { location.hash = 'prayer'; });
 }
 
 async function loadPrayerTimes(force){
@@ -1156,13 +1270,28 @@ const CARD_MAGIC = {
   journal: { seed: 54, fall: { n: 16, x0: 36, x1: 64, y0: 62, y1: 76, dx: 0, dy: -170 },
              glitter: [{ n: 10, cls:'tw g', x0: 15, x1: 85, y0: 5, y1: 55, fast: true }] }
 };
+const BANNER_LAMPS = [[90.7,78.3],[75.5,84.6],[13.6,88.4],[59.8,88.6],[44.3,96.4],[29.2,97.3]];
+const BANNER_STARS = [[39.7,86.1],[65.8,67.8],[26.6,79.3],[21.7,70.5],[90.5,85.8],[84.1,67.4],[95.7,50.0],[46.9,69.7],[78.7,46.1],[70.5,42.0],[95.2,10.3],[12.0,73.4]];
+const SPARK_SVG = '<svg viewBox="0 0 20 20"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg>';
+function glitterFx(host, opt){
+  if (!host) return; const old = host.querySelector('.bfx'); if (old) old.remove();
+  const fx = el('div','bfx'), r = seeded(opt.seed||3);
+  const put = (cls, x, y, css) => { const e = el(cls==='gl'||cls==='gl g' ? 'b' : 'i', cls); e.style.left = x+'%'; e.style.top = y+'%'; Object.assign(e.style, css||{}); fx.appendChild(e); return e; };
+  (opt.lamps||[]).forEach((p,i) => put('lg', p[0], p[1], { animationDelay:(-i*.37)+'s' }));
+  (opt.stars||[]).forEach((p,i) => { const sz = 10 + Math.round(r()*6); const g = put(i%3===0 ? 'gl g' : 'gl', p[0]+(r()-.5)*3, p[1]-2-r()*3, { width:sz+'px', height:sz+'px', animationDelay:(-r()*2.4)+'s' }); g.innerHTML = SPARK_SVG; });
+  for (let i=0;i<(opt.sparks||0);i++){ const sz = 8 + Math.round(r()*4); const x = r()<.5 ? 3+r()*27 : 60+r()*37;
+    const g = put(i%2 ? 'gl g' : 'gl', x, 8+r()*84, { width:sz+'px', height:sz+'px', animationDelay:(-r()*2.4)+'s' }); g.innerHTML = SPARK_SVG; }
+  for (let i=0;i<(opt.dust||0);i++){ const x = opt.dustRight && r()<.7 ? 40+r()*59 : r()*100; put('du', x, (opt.dustTop||4)+r()*(96-(opt.dustTop||4)), { animationDelay:(-r()*3)+'s' }); }
+  host.prepend(fx);
+}
 function applyCards(){
   const P = window.BE_CARDS || {};
-  Object.keys(CARD_MAGIC).forEach(k => {
-    const c = document.querySelector('.scard.'+k); if (!c) return;
-    if (P[k]){ c.style.backgroundImage = 'url("'+P[k]+'")'; c.classList.add('pics'); }
-    buildMagic(c, CARD_MAGIC[k]);
-  });
+  const map = { cJournal:'journal', cMenu:'menu', cFitness:'fitness', cFinance:'finance' };
+  Object.keys(map).forEach(id => { const c = $('#'+id), src = P[map[id]]; if (c && src){ c.style.backgroundImage = 'url("'+src+'")'; c.classList.toggle('photo', !!(P.photo && P.photo[map[id]])); } });
+  const b = $('#hBanner');
+  if (b && P.banner) b.style.backgroundImage = 'url("'+P.banner+'")';
+  glitterFx(b, { seed: 7, lamps: BANNER_LAMPS, stars: BANNER_STARS, dust: 26, dustTop: 30, dustRight: true });
+  glitterFx($('#tLight'), { seed: 11, sparks: 7, dust: 16 });
 }
 function applyCardFx(){
   const on = pref('be_cardfx','on')==='on';
@@ -1171,27 +1300,8 @@ function applyCardFx(){
 }
 $$('#cardFxChips [data-cardfx]').forEach(c => c.onclick = () => { setPref('be_cardfx', c.dataset.cardfx); applyCardFx(); });
 
-/* The carousel moves by itself every 4.5 seconds; it pauses when you touch it */
-let carTimer = null, carIdle = null;
-function carStep(){
-  const c = $('#carousel'); if (!c || section || document.hidden || document.body.classList.contains('still')) return;
-  const step = c.children[0].offsetWidth + 14;
-  const atEnd = c.scrollLeft + c.clientWidth >= c.scrollWidth - 4;
-  c.scrollTo({ left: atEnd ? 0 : (Math.round(c.scrollLeft/step) + 1) * step, behavior: 'smooth' });
-}
-function carStart(){ clearInterval(carTimer); carTimer = setInterval(carStep, 4500); }
-function carPause(){ clearInterval(carTimer); clearTimeout(carIdle); carIdle = setTimeout(carStart, 15000); }
-['pointerdown','touchstart','wheel'].forEach(ev => $('#carousel').addEventListener(ev, carPause, { passive:true }));
-$$('#carousel .scard').forEach(c => c.addEventListener('click', () => { clearInterval(carTimer); clearTimeout(carIdle); }));
-
-/* Carousel dots follow the swipe */
-$('#carousel').addEventListener('scroll', () => {
-  const c = $('#carousel'), cards = c.children;
-  let idx = 0, best = 1e9;
-  for (let i=0;i<cards.length;i++){ const d = Math.abs(cards[i].offsetLeft - c.offsetLeft - c.scrollLeft - 16); if (d<best){best=d;idx=i;} }
-  if (c.scrollLeft + c.clientWidth >= c.scrollWidth - 4) idx = cards.length-1;
-  $$('#cdots span').forEach((d,i)=>d.classList.toggle('on', i===idx));
-}, { passive:true });
+function carStart(){}
+function carPause(){}
 
 function renderTodos(){
   const list = $('#todoList'); list.innerHTML = '';
@@ -1312,16 +1422,26 @@ function route(){
   section = SECTIONS[h] ? h : '';
   $('#home').classList.toggle('hidden', !!section);
   $('#page').classList.toggle('hidden', !section);
-  document.body.classList.toggle('night', !section);
-  document.body.classList.toggle('inner', !!section);
-  if (section) skyForPage();
-  const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = section ? '#fbf1f3' : bgCurrent().end;
+  document.body.classList.remove('night'); document.body.classList.remove('inner');
+  const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = '#ffffff';
+  const main = ['','prayer','journal','vision'];
+  $$('#bnav [data-nav]').forEach(b => b.classList.toggle('on', b.dataset.nav===section));
+  $('#navMore').classList.toggle('on', !main.includes(section));
   if (section){ renderSection(); window.scrollTo(0,0); if (section==='prayer') loadBoard(); if (section==='vision') loadVision(); if (section==='calendar') loadCalendar(); }
-  else { saveNow(); renderTiles(); requestAnimationFrame(() => { applyBg(); if (visionPic().swirl) placeSwirl(); }); carStart(); }
+  else { saveNow(); renderTiles(); renderBoardCard(); }
 }
 window.addEventListener('hashchange', route);
 $$('[data-go]').forEach(b => b.onclick = () => { location.hash = b.dataset.go; });
 $('#backBtn').onclick = () => { if (history.length>1) history.back(); else location.hash=''; };
+$$('#bnav [data-nav]').forEach(b => b.onclick = () => { const go = b.dataset.nav; if ((location.hash.replace('#',''))===go) { window.scrollTo({top:0,behavior:'smooth'}); return; } location.hash = go; });
+$('#navMore').onclick = () => $('#moreVeil').classList.remove('hidden');
+$('#moreVeil').onclick = e => { if (e.target.id==='moreVeil') $('#moreVeil').classList.add('hidden'); };
+function afterClose(fn){ let done = false; const go = () => { if (done) return; done = true; window.removeEventListener('popstate', go); setTimeout(fn, 30); };
+  window.addEventListener('popstate', go); setTimeout(go, 350); }
+$$('[data-more]').forEach(b => b.onclick = () => {
+  const go = b.dataset.more; $('#moreVeil').classList.add('hidden');
+  afterClose(() => { if (go==='settings') openSettingsSheet(); else location.hash = go; });
+});
 
 function renderSection(){
   if (!section) return;
@@ -1331,7 +1451,7 @@ function renderSection(){
   $('#nextDay').disabled = isToday(current);
   $$('[data-sec]').forEach(c => c.classList.toggle('hidden', c.dataset.sec!==section));
   $('#kahfiCard').classList.toggle('hidden', !(section==='prayer' && isFriday(current)));
-  const noDates = section==='finance' || section==='vision' || section==='calendar';
+  const noDates = section==='finance' || section==='vision' || section==='calendar' || section==='todo';
   $('.daynav').style.visibility = noDates ? 'hidden' : 'visible';
 
   $$('[data-bool]').forEach(b => b.classList.toggle('on', !!day[b.dataset.bool]));
@@ -1392,9 +1512,28 @@ function el(tag, cls, txt){ const e = document.createElement(tag); if (cls) e.cl
 function fmtDay(s){ const d = new Date(String(s).replace(' ','T')); return isNaN(d) ? '' : d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}); }
 
 async function loadBoard(){
-  if (!boardLoaded){ board = BEDB.cachedBoard().map(b => Object.assign(b,{Status:normStatus(b.Status)})); renderBoard(); }
+  if (!boardLoaded && !board.length){ board = BEDB.cachedBoard().map(b => Object.assign(b,{Status:normStatus(b.Status)})); renderBoard(); }
   try{ board = (await BEDB.getBoard()).map(b => Object.assign(b,{Status:normStatus(b.Status)})); boardLoaded = true; renderBoard(); }
-  catch(e){ if (!board.length) toast(friendlyError(e)); }
+  catch(e){ if (!board.length && section==='prayer') toast(friendlyError(e)); }
+}
+
+function renderBoardCard(){
+  if (!$('#pbAr')) return;
+  const B = (board.length ? board : BEDB.cachedBoard()).filter(Boolean);
+  const T = B.filter(b => String(b.Arabic||b.Meaning||'').trim());
+  const favs = T.filter(b => b.Fav), pool = favs.length ? favs : T;
+  const mem = B.filter(b => normStatus(b.Status)==='Memorising').length;
+  $('#pbSum').textContent = B.length ? B.length + (B.length===1 ? ' clipping' : ' clippings') + (mem ? ' · ' + mem + ' memorising' : '') : 'Your doa, ayat and zikir';
+  const it = pool.length ? pool[Math.floor(Date.now()/86400000) % pool.length] : null;
+  if (it){
+    $('#pbType').textContent = typeName(it.Type).toUpperCase() + (it.Fav ? ' · FAVOURITE' : '');
+    $('#pbAr').textContent = it.Arabic || '';
+    $('#pbMean').textContent = it.Meaning || it.Rumi || '';
+    $('#pbSrc').textContent = it.Source || '';
+  }
+  const cnt = $('#pbCnt'); cnt.innerHTML = '';
+  if (B.length) [['Doa','Doa'],['Al-Quran','Quran'],['Hadith','Hadith'],['Zikir','Zikir']].forEach(([k,l]) => {
+    const sp = el('span'); sp.innerHTML = '<b>'+B.filter(b => b.Type===k).length+'</b>'+l; cnt.appendChild(sp); });
 }
 
 function boardFiltered(){
@@ -1409,6 +1548,7 @@ function boardFiltered(){
 }
 
 function renderBoard(){
+  renderBoardCard();
   // tabs
   const tabs = $('#bTabs'); tabs.innerHTML = '';
   BTABS.forEach(([key,label]) => {
@@ -1615,7 +1755,19 @@ function placeSwirl(){
 function vStCls(st){ return st==='Achieved' ? 'vs2' : st==='Working on it' ? 'vs1' : 'vs0'; }
 function vSummary(){
   const n = vItems.length, a = vItems.filter(v => v.Status==='Achieved').length;
-  if ($('#vSum')) $('#vSum').textContent = n ? n + (n===1 ? ' dream' : ' dreams') + (a ? ' · ' + a + ' achieved, Alhamdulillah' : '') : 'Tap to write your first dream';
+  if ($('#vSum')) $('#vSum').textContent = n ? 'My vision board · ' + n + (n===1 ? ' dream' : ' dreams') + (a ? ' · ' + a + ' achieved' : '') : 'My vision board';
+  renderVStrip();
+}
+function renderVStrip(){
+  const box = $('#vStrip'); if (!box) return; box.innerHTML = '';
+  const list = vItems.filter(v => v.Status!=='Achieved').concat(vItems.filter(v => v.Status==='Achieved'));
+  list.slice(0, 8).forEach(v => {
+    const b = el('button', v.Thumb ? '' : 'txt'); if (v.Thumb) b.style.backgroundImage = 'url("'+v.Thumb+'")';
+    b.appendChild(el('span', '', v.Title || v.Category || 'My dream'));
+    b.onclick = () => { vSel = v.ID; location.hash = 'vision'; };
+    box.appendChild(b);
+  });
+  if (!list.length){ const b = el('button','txt'); b.appendChild(el('span','','+ Write your first dream')); b.onclick = () => { location.hash = 'vision'; }; box.appendChild(b); }
 }
 async function loadVision(){
   if (!vLoaded){ vItems = BEDB.cached('vision'); renderVision(); }
@@ -2026,6 +2178,7 @@ function bgCurrent(){ const id = pref('be_bg_sel','default'); return bgList().fi
 function applyBg(){
   const b = bgCurrent();
   const sky = $('.sky'), home = $('#home');
+  if (!sky){ const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = '#ffffff'; return; }
   sky.style.backgroundImage = 'url("'+b.src+'")';
   sky.style.backgroundPosition = 'center top';
   // Show the whole photo, then slide it up so the part you like sits above your greeting
@@ -2208,7 +2361,8 @@ let installEvent = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; $('#installBtn').classList.remove('hidden'); });
 $('#installBtn').onclick = async () => { if (!installEvent) return; installEvent.prompt(); await installEvent.userChoice; installEvent=null; $('#installBtn').classList.add('hidden'); };
 
-$('#openSettings').onclick = () => { $('#sName').value = pref('be_name','Rozlinda'); $('#sZone').value = zone(); $('#zoneMsg').textContent=''; renderBgGrid(); $('#setVeil').classList.remove('hidden'); };
+function openSettingsSheet(){ $('#sName').value = pref('be_name','Rozlinda'); $('#sZone').value = zone(); $('#zoneMsg').textContent=''; renderBgGrid(); $('#setVeil').classList.remove('hidden'); }
+$('#openSettings').onclick = openSettingsSheet;
 $('#setVeil').onclick = e => { if (e.target.id==='setVeil') $('#setVeil').classList.add('hidden'); };
 $('#setSave').onclick = () => { setPref('be_name', $('#sName').value.trim()||'Rozlinda'); const nz=($('#sZone').value||'NGS03').trim().toUpperCase(); if (nz!==zone()){ setPref('be_zone', nz); currentWaktu=''; loadPrayerTimes(true).catch(()=>{}); } renderHello(); $('#setVeil').classList.add('hidden'); };
 $('#disconnect').onclick = () => { BEDB.disconnect(); $('#setVeil').classList.add('hidden'); showConnect(); };
@@ -2219,8 +2373,8 @@ async function showApp(){
   renderHello(); applyBg();
   todos = BEDB.cachedTodos(); renderTodos();
   loadPrayerTimes();
-  applyCards(); applyCardFx(); carStart();
-  applyVisionPic(); window.addEventListener('resize', () => { if (visionPic().swirl) placeSwirl(); });
+  applyCards();
+  renderBoardCard(); loadBoard();
   vItems = BEDB.cached('vision'); vSummary(); loadVision();
   route();
   loadDay(todayStr(), true);
