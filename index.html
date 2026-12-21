@@ -627,6 +627,39 @@
   .todo.done .tick{background:var(--pk);border-color:var(--pk);color:#fff}
   .todo-add button{background:var(--pk);color:#fff}
   .todo .del{color:#b3a6aa}
+  /* Days to Come */
+  .dtc{margin:4px 0 14px}
+  .dhead{display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 10px}
+  .dhead .hsec{margin:0}
+  .dcar{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:2px 16px 10px;scroll-padding:0 16px}
+  .dcar::-webkit-scrollbar{display:none}
+  .dc{flex:0 0 86%;scroll-snap-align:start;position:relative;display:block;text-align:left;border-radius:22px;padding:14px 16px;min-height:126px;overflow:hidden;
+    border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 22px rgba(120,110,120,.12);color:#2b2b2d}
+  .dc .lbl{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;font-weight:700;padding-right:50px}
+  .dc .big{font-size:30px;font-weight:700;letter-spacing:-.5px;line-height:1.1;margin-top:6px}
+  .dc .big small{font-size:14px;font-weight:600;margin-left:5px;letter-spacing:0}
+  .dc .big.msg{font-size:24px}
+  .dc .t{font-size:12.5px;color:#5e5a60;margin-top:3px}
+  .dc .t2{font-size:11.5px;color:#6f6a70;margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.6)}
+  .dc .ic{position:absolute;right:14px;top:14px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.6);display:grid;place-items:center;color:#4f7f7e}
+  .dc .ic svg{width:22px;height:22px}
+  .dc.g2 .ic,.dc.g4 .ic{color:#b05f77}
+  .est{display:inline-block;font-size:9.5px;font-weight:600;padding:2px 7px;border-radius:99px;background:rgba(255,255,255,.65);color:#6d6a70;margin-left:6px;vertical-align:1px}
+  .dnp{background:#fff;border-color:#f1e6ea}.dnp .lbl{color:var(--pk)}
+  .dnp b{display:block;font-size:22px;margin-top:4px}.dnp em{display:block;font-style:normal;font-size:12.5px;color:#8c8389}
+  .dnp .pdots{margin:12px 0 0}
+  .dnp .pdots i{width:30px;height:30px;font-size:10.5px}
+  .dc.g1{background:linear-gradient(135deg,#a9c9c8,#d6dadd 55%,#f3cdd7)}.dc.g1 .lbl{color:#3f706f}
+  .dc.g2{background:linear-gradient(135deg,#f3cdd7,#e3dfe2 55%,#bcd5d4)}.dc.g2 .lbl{color:#b05f77}
+  .dc.g3{background:linear-gradient(135deg,#d6dadd,#bcd5d4 50%,#a3c3c2)}.dc.g3 .lbl{color:#3f706f}
+  .dc.g4{background:linear-gradient(135deg,#f6d3dc,#f0e4e8 60%,#d6dadd)}.dc.g4 .lbl{color:#b05f77}
+  .ddots{display:flex;justify-content:center;gap:6px;margin-top:2px}
+  .ddots i{width:6px;height:6px;border-radius:9px;background:#e3d5da;transition:.25s}.ddots i.on{width:18px;background:var(--pk)}
+  .dtcopts{display:flex;flex-direction:column;gap:2px}
+  .dtcopts button{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid #f3e9ec;font-size:14.5px;text-align:left}
+  .dtcopts button i{width:42px;height:24px;border-radius:99px;background:#e6dde1;position:relative;transition:.2s;flex:none}
+  .dtcopts button i::after{content:'';position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+  .dtcopts button.on i{background:var(--pk)}.dtcopts button.on i::after{left:21px}
   /* More sheet */
   .mlist{display:flex;flex-direction:column;gap:4px;margin-top:6px}
   .mitem{display:flex;align-items:center;gap:14px;padding:12px 6px;border-radius:14px;text-align:left}
@@ -678,10 +711,16 @@
   </div>
 
   <div class="hbody">
-    <button class="hcard hnp" data-go="prayer" aria-label="Open Prayer">
-      <div class="np"><div class="lbl">Next prayer</div><b id="pNext">Prayer</b><em id="pTime">loading prayer times…</em></div>
-      <div class="pdots" id="pDots"></div>
-    </button>
+    <div class="dtc">
+      <div class="dhead"><h2 class="hsec">Days to Come</h2><button class="lnk" id="dtcEdit">Edit</button></div>
+      <div class="dcar" id="dCar">
+        <button class="dc dnp" data-go="prayer" aria-label="Open Prayer">
+          <div class="lbl">Next prayer</div><b id="pNext">Prayer</b><em id="pTime">loading prayer times…</em>
+          <div class="pdots" id="pDots"></div>
+        </button>
+      </div>
+      <div class="ddots" id="dDots"></div>
+    </div>
 
     <div class="hcard qg" id="tLight">
       <div class="lbl" id="tlLabel">Beautiful Quotes</div>
@@ -1010,6 +1049,19 @@
   </div>
 </div>
 
+<!-- =============== DAYS TO COME SETTINGS =============== -->
+<div class="veil hidden" id="dtcVeil">
+  <div class="sheet">
+    <div class="grab"></div>
+    <h3>Days to Come</h3>
+    <div class="sub" style="margin-bottom:12px">Choose what to count. Next Prayer always comes first.</div>
+    <div class="dtcopts" id="dtcOpts"></div>
+    <div class="sub" style="margin-top:12px">Islamic dates are estimated from the Hijri calendar. In Malaysia they are confirmed by moon sighting, so they may move by a day.</div>
+    <div class="sub" style="margin-top:8px">Birthdays and anniversaries come from your Calendar: add them as <b>Birthday</b> or <b>Anniversary</b> with Repeat yearly.</div>
+    <button class="btn dark" id="dtcDone" style="margin-top:16px">Done</button>
+  </div>
+</div>
+
 <!-- =============== MORE SHEET =============== -->
 <div class="veil hidden" id="moreVeil">
   <div class="sheet">
@@ -1203,7 +1255,105 @@ function renderPrayerSky(){
   const dots = $('#pDots'); dots.innerHTML = '';
   PRAYERS.forEach((p,i) => { const d = el('i', i < passed ? 'd' : (T && i===passed && passed<5 ? 'n' : ''), p[0]); d.title = p; dots.appendChild(d); });
   renderLight(waktu);
+  renderDays();
 }
+
+/* ---------- Days to Come: countdowns in a carousel ---------- */
+const DTC_OPTS = [
+  ['ramadan','Ramadan',true], ['fitr','Eid al-Fitr · Hari Raya',true], ['hajj','Hajj season (Arafah and Eid al-Adha)',true],
+  ['personal','Birthdays and anniversaries',true], ['newyear','Islamic New Year',false], ['maulid','Maulidur Rasul',false]
+];
+function dtcPrefs(){ let p = {}; try{ p = JSON.parse(localStorage.getItem('be_dtc')||'{}'); }catch(e){}
+  const o = {}; DTC_OPTS.forEach(([k,,d]) => o[k] = (k in p) ? !!p[k] : d); return o; }
+const DTC_ICON = {
+  moon:'<path d="M15 4a8 8 0 1 0 5 13A7 7 0 0 1 15 4z"/><path d="M18 3l.6 1.4L20 5l-1.4.6L18 7l-.6-1.4L16 5l1.4-.6z" fill="currentColor"/>',
+  mosque:'<path d="M5 21V11a7 7 0 0 1 14 0v10"/><path d="M3 21h18M12 4V2M9 21v-5a3 3 0 0 1 6 0v5"/>',
+  kaaba:'<path d="M5 9l7-4 7 4v10H5z"/><path d="M5 12h14"/>',
+  cake:'<path d="M4 21h16M5 21v-7h14v7M12 14V9"/><path d="M12 9c-1.2 0-2-1-1.2-2.4L12 5l1.2 1.6C14 8 13.2 9 12 9z"/><path d="M5 17c2.3 1.4 4.7 1.4 7 0s4.7-1.4 7 0"/>',
+  heart:'<path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10z"/>',
+  star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>'
+};
+let HFMT = null;
+try{ HFMT = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'}); }catch(e){}
+function hParts(d){ if (!HFMT) return null; const p = HFMT.formatToParts(d), g = t => Number((p.find(x => x.type===t)||{}).value);
+  return { y:g('year'), m:g('month'), d:g('day') }; }
+function midnight(d){ const x = new Date(d); x.setHours(0,0,0,0); return x; }
+function nextHijri(m, d){
+  const t0 = midnight(new Date());
+  for (let i=0;i<400;i++){ const x = new Date(t0); x.setDate(x.getDate()+i); const h = hParts(x); if (h && h.m===m && h.d===d) return { date:x, days:i, year:h.y }; }
+  return null;
+}
+function longDate(d){ return d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short',year:'numeric'}); }
+function daysBig(n, word){ return n===1 ? '1<small>'+(word||'day').replace(/days/,'day')+'</small>' : n+'<small>'+(word||'days')+'</small>'; }
+function dtcCards(){
+  const P = dtcPrefs(), out = [], est = ' <span class="est">estimated</span>';
+  const h = hParts(new Date());
+  if (h){
+    if (P.ramadan){
+      if (h.m===9){ const e = nextHijri(10,1);
+        out.push({ days:0, g:'g1', ic:'moon', lbl:'Ramadan '+h.y, big:'Day '+h.d, msg:true, t: e ? daysBig(e.days).replace(/<small>(.*)<\/small>/,' $1')+' to Eid al-Fitr' : 'Ramadan Mubarak' }); }
+      else { const r = nextHijri(9,1); if (r) out.push({ days:r.days, g:'g1', ic:'moon', lbl:'Ramadan '+r.year, big: r.days ? daysBig(r.days) : 'Ramadan Mubarak', msg:!r.days, t: longDate(r.date)+est }); }
+    }
+    if (P.fitr){ const r = nextHijri(10,1); if (r) out.push({ days:r.days, g:'g2', ic:'mosque', lbl:'Eid al-Fitr · Hari Raya', big: r.days ? daysBig(r.days) : 'Eid Mubarak', msg:!r.days, t: longDate(r.date)+est }); }
+    if (P.hajj){ const a = nextHijri(12,9), e = nextHijri(12,10);
+      if (a && e && a.days <= e.days) out.push({ days:a.days, g:'g3', ic:'kaaba', lbl:'Hajj season', big: a.days ? daysBig(a.days,'days to Arafah') : 'Day of Arafah', msg:!a.days, t:'Day of Arafah · '+longDate(a.date), t2:'Eid al-Adha · '+longDate(e.date)+est });
+      else if (e) out.push({ days:e.days, g:'g3', ic:'kaaba', lbl:'Eid al-Adha', big: e.days ? daysBig(e.days) : 'Eid Mubarak', msg:!e.days, t: longDate(e.date)+est }); }
+    if (P.newyear){ const r = nextHijri(1,1); if (r) out.push({ days:r.days, g:'g1', ic:'star', lbl:'Islamic New Year '+r.year, big: r.days ? daysBig(r.days) : 'Happy New Year', msg:!r.days, t: longDate(r.date)+est }); }
+    if (P.maulid){ const r = nextHijri(3,12); if (r) out.push({ days:r.days, g:'g4', ic:'star', lbl:'Maulidur Rasul', big: r.days ? daysBig(r.days) : 'Maulidur Rasul', msg:!r.days, t: longDate(r.date)+est }); }
+  }
+  if (P.personal){
+    let R = []; try{ R = rems && rems.length ? rems : []; }catch(e){} if (!R.length) R = BEDB.cached('reminders') || [];
+    const t0 = midnight(new Date());
+    R.filter(r => ['Birthday','Anniversary'].includes(r.Type) && r.Yearly && r.Date).forEach(r => {
+      const [, mm, dd] = String(r.Date).slice(0,10).split('-').map(Number); if (!mm || !dd) return;
+      let d = new Date(t0.getFullYear(), mm-1, dd); if (d < t0) d = new Date(t0.getFullYear()+1, mm-1, dd);
+      const n = Math.round((d - t0)/86400000), bd = r.Type==='Birthday';
+      out.push({ days:n, g: bd ? 'g4' : 'g2', ic: bd ? 'cake' : 'heart', lbl: r.Type, big: n ? daysBig(n) : (bd ? 'Happy birthday' : 'Happy anniversary'), msg:!n,
+        t: (r.Title || r.Type) + ' · ' + (n ? longDate(d) : 'Today') + yearsTxt(r, ymd(d)) });
+    });
+  }
+  return out.sort((a,b) => a.days - b.days).slice(0, 8);
+}
+let dtcKey = '';
+function renderDays(force){
+  const car = $('#dCar'); if (!car) return;
+  const cards = dtcCards(), key = todayStr() + JSON.stringify(cards.map(c => c.lbl + c.days + c.t));
+  if (!force && key===dtcKey) return; dtcKey = key;
+  $$('#dCar .dc:not(.dnp)').forEach(x => x.remove());
+  cards.forEach(c => {
+    const b = el('div', 'dc '+c.g);
+    b.innerHTML = '<div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+DTC_ICON[c.ic]+'</svg></div>'
+      + '<div class="lbl"></div><div class="big'+(c.msg?' msg':'')+'">'+c.big+'</div><div class="t">'+c.t+'</div>' + (c.t2 ? '<div class="t2">'+c.t2+'</div>' : '');
+    b.querySelector('.lbl').textContent = c.lbl;
+    car.appendChild(b);
+  });
+  const dots = $('#dDots'); dots.innerHTML = '';
+  $$('#dCar .dc').forEach((_,i) => dots.appendChild(el('i', i===0 ? 'on' : '')));
+  car.scrollLeft = 0;
+}
+function dtcIndex(){ const car = $('#dCar'), cs = $$('#dCar .dc'); if (!cs.length) return 0; const w = cs[0].offsetWidth + 10; return Math.round(car.scrollLeft / w); }
+(function(){
+  const car = $('#dCar'); if (!car) return;
+  let pauseUntil = 0;
+  car.addEventListener('scroll', () => { const i = dtcIndex(); $$('#dDots i').forEach((d,k) => d.classList.toggle('on', k===i)); }, { passive:true });
+  ['touchstart','pointerdown','wheel'].forEach(ev => car.addEventListener(ev, () => { pauseUntil = Date.now() + 15000; }, { passive:true }));
+  setInterval(() => {
+    if (section || document.hidden || Date.now() < pauseUntil || document.body.classList.contains('still')) return;
+    const cs = $$('#dCar .dc'); if (cs.length < 2) return;
+    const i = (dtcIndex() + 1) % cs.length;
+    car.scrollTo({ left: i * (cs[0].offsetWidth + 10), behavior: 'smooth' });
+  }, 5000);
+})();
+function renderDtcOpts(){
+  const P = dtcPrefs(), box = $('#dtcOpts'); box.innerHTML = '';
+  DTC_OPTS.forEach(([k,label]) => { const b = el('button', P[k] ? 'on' : ''); b.appendChild(el('span','',label)); b.appendChild(el('i'));
+    b.onclick = () => { const p = dtcPrefs(); p[k] = !p[k]; localStorage.setItem('be_dtc', JSON.stringify(p)); renderDtcOpts(); renderDays(true); };
+    box.appendChild(b); });
+}
+$('#dtcEdit').onclick = () => { renderDtcOpts(); $('#dtcVeil').classList.remove('hidden'); };
+$('#dtcDone').onclick = () => $('#dtcVeil').classList.add('hidden');
+$('#dtcVeil').onclick = e => { if (e.target.id==='dtcVeil') $('#dtcVeil').classList.add('hidden'); };
+async function loadRemsQuiet(){ try{ const r = await BEDB.getReminders(); try{ if (!calLoaded) rems = r; }catch(e){} BEDB.cacheList('reminders', r); renderDays(); }catch(e){} }
 
 /* ---------- Today's Light: something meaningful for each waktu ---------- */
 const LIGHT_DEFAULT = {
@@ -2374,7 +2524,7 @@ async function showApp(){
   todos = BEDB.cachedTodos(); renderTodos();
   loadPrayerTimes();
   applyCards();
-  renderBoardCard(); loadBoard();
+  renderBoardCard(); loadBoard(); loadRemsQuiet();
   vItems = BEDB.cached('vision'); vSummary(); loadVision();
   route();
   loadDay(todayStr(), true);
