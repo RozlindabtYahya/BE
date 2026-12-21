@@ -810,6 +810,21 @@
   .famt input{width:62%;border:none;outline:none;font:inherit;font-size:38px;font-weight:800;text-align:center;color:#2b2b2d;background:transparent;padding:0}
   .fxquick{justify-content:center;margin-bottom:4px}.fxquick:empty{display:none}
   #fxCats .chip.on,#fxFunds .chip.on,.fxquick .chip.on{background:#2b2b2d;border-color:#2b2b2d;color:#fff}
+  .fbgrp{border:1px solid #f1e6ea;border-radius:16px;padding:10px 8px 6px 10px;margin-bottom:10px}
+  .fbrow.it{padding-left:16px;position:relative}
+  .fbrow.it::before{content:'';position:absolute;left:4px;top:-6px;width:8px;height:26px;border-left:1.5px solid #e3d5da;border-bottom:1.5px solid #e3d5da;border-radius:0 0 0 6px}
+  .fbrow .p:disabled{background:#f7f3f5;color:#8c8389}
+  .fbadditem{font-size:12px;font-weight:600;color:var(--pk);padding:4px 16px 6px}
+  .fcat.hasitems{cursor:pointer}
+  .fchev{color:#b3a6aa;font-size:18px;transition:transform .2s;flex:none}
+  .fcat.open .fchev{transform:rotate(90deg)}
+  .fsub{display:block;font-style:normal;font-size:10.5px;color:#9a9197;margin-top:1px}
+  .fitems{margin:-2px 0 6px 48px}
+  .fitem{display:flex;align-items:center;gap:8px;padding:7px 0;font-size:12.5px;border-top:1px dashed #f1e6ea;cursor:pointer}
+  .fitem .n{flex:1}.fitem .v{color:#8c8389;font-weight:600;font-size:12px}
+  .fitem.paid .v{color:#3f8a7a}
+  .fdot{width:7px;height:7px;border-radius:50%;flex:none}
+  .fxsub{width:100%;margin-top:6px}
   .fbrow{display:flex;gap:8px;align-items:center;margin-bottom:8px}
   .fbrow .field{margin:0}.fbrow .n{flex:1.4}.fbrow .p{flex:1}
   .fbrow button{width:34px;height:34px;border-radius:50%;color:#b3a6aa;font-size:18px;flex:none}
@@ -1374,7 +1389,7 @@
     <div class="mlist">
 <button class="mitem" data-more="menu"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="3.5"/></svg></span><span><b>Meals</b><small>Photos, notes and calories</small></span></button><button class="mitem" data-more="fitness"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10z"/></svg></span><span><b>Wellness</b><small>Movement, mood and stress</small></span></button><button class="mitem" data-more="finance"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg></span><span><b>Finance</b><small>Budget, sadaqah and funds</small></span></button><button class="mitem" data-more="planner"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Plan My Day</b><small>Your day, around your prayers</small></span></button><button class="mitem" data-more="calendar"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>Calendar</b><small>Reminders and special days</small></span></button><button class="mitem" data-more="todo"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7h11M9 12h11M9 17h11"/><path d="M3.5 7l1 1 2-2M3.5 12l1 1 2-2"/></svg></span><span><b>To Do</b><small>One at a time</small></span></button><button class="mitem" data-more="settings"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span><span><b>Settings</b><small>Name, prayer zone, motion</small></span></button>
     </div>
-    <div class="bever">BE. version 3.5 · be-v45</div>
+    <div class="bever">BE. version 3.6 · be-v46</div>
   </div>
 </div>
 
@@ -1414,7 +1429,7 @@
 
 <script src="vision-pics.js" onerror="window.BE_PICS={}"></script>
 <script src="card-pics.js?v=41" onerror="window.BE_CARDS={}"></script>
-<script src="db.js?v=45"></script>
+<script src="db.js?v=46"></script>
 <script>
 /* =================================================================
  *  BE. v1.1 — Dashboard + sections
@@ -1566,7 +1581,7 @@ function renderPrayerSky(){
 }
 
 /* ---------- Finance: payday-to-payday budget, sadaqah, funds ---------- */
-let fin = null, fStart = '', fxKind = 'spent', fxCat = '', fxFund = '', fxEditing = null, ffEditing = null, fbRows = [], fbRemoved = [];
+let fxParent = '', fin = null, fStart = '', fxKind = 'spent', fxCat = '', fxFund = '', fxEditing = null, ffEditing = null, fbRows = [], fbRemoved = [];
 const FCOL = [['#e3efee','#4f8584','#8bb7b6'],['#fdeedd','#c98a3e','#e3a95c'],['#e7e8f6','#6a6fb0','#9196d1'],['#fde4ea','#d9708b','#e8879f'],
               ['#f1eef0','#7d7479','#b9b0b5'],['#e3f1ea','#4f9a78','#7cbf9e'],['#fbf3e6','#b08a5a','#c9a35d']];
 const FUNDBG = ['linear-gradient(135deg,#e3efee,#f4f7f7)','linear-gradient(135deg,#fde9ee,#f8f2f4)','linear-gradient(135deg,#eeeaf3,#f7f5f9)','linear-gradient(135deg,#fbf3e6,#fdfaf4)'];
@@ -1577,6 +1592,13 @@ function payDay(y, m){ const pd = Math.min(31, Math.max(1, parseInt(finSet().pay
 function periodStart(ds){ const d = parseYmd(ds); const p = payDay(d.getFullYear(), d.getMonth()); return d >= p ? ymd(p) : ymd(payDay(d.getFullYear(), d.getMonth()-1)); }
 function periodEnd(start){ const d = parseYmd(start); return addDays(ymd(payDay(d.getFullYear(), d.getMonth()+1)), -1); }
 function nextPayday(){ const t = midnight(new Date()); let p = payDay(t.getFullYear(), t.getMonth()); if (p < t) p = payDay(t.getFullYear(), t.getMonth()+1); return p; }
+function catTree(f){
+  const all = (f && f.cats || []).slice().sort((a,b) => num(a.Order) - num(b.Order));
+  const ids = new Set(all.map(c => c.ID));
+  const parents = all.filter(c => !c.Parent || !ids.has(c.Parent));
+  return parents.map(p => Object.assign({}, p, { items: all.filter(c => c.Parent===p.ID) }));
+}
+let fOpen = new Set();
 function finTotals(f){
   const T = { in:0, spent:0, sad:0, saved:0, used:0, byCat:{} };
   (f && f.tx || []).forEach(t => { const a = num(t.Amount);
@@ -1628,15 +1650,35 @@ function renderFinance(){
     + (tgt ? '<div class="fbar"><i style="width:' + Math.min(100, Math.round(T.sad/tgt*100)) + '%;background:#c9a35d"></i></div>' : '') + '</div>';
   // categories
   const cb = $('#fCats'); cb.innerHTML = '';
-  const cats = (f && f.cats ? f.cats.slice() : []).sort((a,b) => num(a.Order) - num(b.Order));
-  const names = cats.map(c => c.Name); Object.keys(T.byCat).forEach(n => { if (!names.includes(n)) cats.push({ Name:n, Planned:0, extra:true }); });
-  if (!cats.length) cb.innerHTML = '<div class="empty">' + (f ? 'No categories yet. Tap Edit to add them.' : 'Loading…') + '</div>';
-  cats.forEach((c,i) => {
-    const col = FCOL[i % FCOL.length], sp = T.byCat[c.Name] || 0, pl = num(c.Planned);
-    const r = el('div','fcat');
-    r.innerHTML = '<div class="fic" style="background:'+col[0]+';color:'+col[1]+'"></div><div class="x"><b></b><small class="'+(pl && sp > pl ? 'over' : '')+'">'+rm(sp,'plain')+(pl ? ' / '+rm(pl,'plain') : '')+'</small><div class="fbar"><i style="width:'+(pl ? Math.min(100,Math.round(sp/pl*100)) : (sp ? 100 : 0))+'%;background:'+(pl && sp > pl ? '#e8879f' : col[2])+'"></i></div></div>';
+  const tree = catTree(f);
+  const known = new Set(); tree.forEach(p => { known.add(p.Name); p.items.forEach(x => known.add(x.Name)); });
+  Object.keys(T.byCat).forEach(n => { if (!known.has(n)) tree.push({ Name:n, Planned:0, items:[] }); });
+  if (!tree.length) cb.innerHTML = '<div class="empty">' + (f ? 'No categories yet. Tap Edit to add them.' : 'Loading…') + '</div>';
+  tree.forEach((c,i) => {
+    const col = FCOL[i % FCOL.length], has = c.items.length;
+    const sp = (T.byCat[c.Name] || 0) + c.items.reduce((a,x) => a + (T.byCat[x.Name]||0), 0);
+    const pl = has ? c.items.reduce((a,x) => a + num(x.Planned), 0) : num(c.Planned);
+    const paid = c.items.filter(x => num(x.Planned) > 0 && (T.byCat[x.Name]||0) >= num(x.Planned)).length;
+    const r = el('div','fcat' + (has ? ' hasitems' : '') + (fOpen.has(c.Name) ? ' open' : ''));
+    r.innerHTML = '<div class="fic" style="background:'+col[0]+';color:'+col[1]+'"></div><div class="x"><b></b><small class="'+(pl && sp > pl ? 'over' : '')+'">'+rm(sp,'plain')+(pl ? ' / '+rm(pl,'plain') : '')+'</small>'
+      + (has ? '<em class="fsub">' + c.items.length + ' items' + (paid ? ' · ' + paid + ' paid' : '') + '</em>' : '')
+      + '<div class="fbar"><i style="width:'+(pl ? Math.min(100,Math.round(sp/pl*100)) : (sp ? 100 : 0))+'%;background:'+(pl && sp > pl ? '#e8879f' : col[2])+'"></i></div></div>'
+      + (has ? '<span class="fchev">›</span>' : '');
     r.querySelector('.fic').textContent = (c.Name||'?').charAt(0).toUpperCase(); r.querySelector('b').textContent = c.Name;
     cb.appendChild(r);
+    if (has){
+      const box = el('div','fitems' + (fOpen.has(c.Name) ? '' : ' hidden'));
+      c.items.forEach(x => {
+        const s2 = T.byCat[x.Name] || 0, p2 = num(x.Planned), done = p2 > 0 && s2 >= p2;
+        const it = el('div','fitem' + (done ? ' paid' : ''));
+        it.innerHTML = '<span class="fdot"></span><span class="n"></span><span class="v">' + (done ? '✓ ' : '') + rm(s2,'plain') + (p2 ? ' / ' + rm(p2,'plain') : '') + '</span>';
+        it.querySelector('.n').textContent = x.Name; it.querySelector('.fdot').style.background = col[2];
+        it.onclick = () => { openTx(null, 'spent'); fxParent = c.Name; fxCat = x.Name; if (p2 && !s2) $('#fxAmt').value = String(p2); $('#fxNote').value = ''; fxRender(); };
+        box.appendChild(it);
+      });
+      cb.appendChild(box);
+      r.onclick = () => { if (fOpen.has(c.Name)) fOpen.delete(c.Name); else fOpen.add(c.Name); box.classList.toggle('hidden'); r.classList.toggle('open'); };
+    }
   });
   // funds
   const fb = $('#fFunds'); fb.innerHTML = '';
@@ -1676,9 +1718,17 @@ function fxRender(){
   $$('#fxKind [data-k]').forEach(b => b.classList.toggle('on', b.dataset.k===fxKind));
   $('#fxCatBox').classList.toggle('hidden', fxKind!=='spent');
   $('#fxFundBox').classList.toggle('hidden', !(fxKind==='fund' || fxKind==='fundout'));
-  const cats = (fin && fin.cats || []).slice().sort((a,b) => num(a.Order) - num(b.Order));
+  const tree = catTree(fin).concat([{ Name:'Other', items:[] }]);
   const cc = $('#fxCats'); cc.innerHTML = '';
-  cats.concat([{ Name:'Other' }]).forEach(c => { const b = el('button','chip' + (c.Name===fxCat ? ' on' : ''), c.Name); b.onclick = () => { fxCat = c.Name; fxRender(); }; cc.appendChild(b); });
+  tree.forEach(c => { const b = el('button','chip' + (c.Name===fxParent ? ' on' : ''), c.Name + (c.items.length ? ' ›' : '')); b.onclick = () => { fxParent = c.Name; fxCat = c.Name; fxRender(); }; cc.appendChild(b); });
+  const P = tree.find(c => c.Name===fxParent);
+  if (P && P.items.length){
+    const w = el('div','fxsub'); w.appendChild(el('div','lbl','Which one?'));
+    const ch = el('div','chips');
+    P.items.forEach(x => { const b = el('button','chip' + (x.Name===fxCat ? ' on' : ''), x.Name); b.onclick = () => { fxCat = x.Name; if (!$('#fxAmt').value && num(x.Planned)) $('#fxAmt').value = String(num(x.Planned)); fxRender(); }; ch.appendChild(b); });
+    const g = el('button','chip' + (fxCat===P.Name ? ' on' : ''), 'General'); g.onclick = () => { fxCat = P.Name; fxRender(); }; ch.appendChild(g);
+    w.appendChild(ch); cc.appendChild(w);
+  }
   const fc = $('#fxFunds'); fc.innerHTML = '';
   (fin && fin.funds || []).forEach(x => { const b = el('button','chip' + (x.ID===fxFund ? ' on' : ''), x.Name); b.onclick = () => { fxFund = x.ID; fxRender(); }; fc.appendChild(b); });
   if (!(fin && fin.funds || []).length) fc.innerHTML = '<div class="sub">Create a fund first (My Funds → + New fund).</div>';
@@ -1689,6 +1739,7 @@ function fxRender(){
 $$('#fxKind [data-k]').forEach(b => b.onclick = () => { fxKind = b.dataset.k; fxRender(); });
 function openTx(t, kind){
   fxEditing = t || null; fxKind = t ? t.Kind : (kind || 'spent'); fxCat = t ? (t.Category||'') : ''; fxFund = t ? (t.FundId||'') : '';
+  fxParent = fxCat; if (fxCat){ const all = (fin && fin.cats) || []; const me = all.find(c => c.Name===fxCat); if (me && me.Parent){ const p = all.find(c => c.ID===me.Parent); if (p) fxParent = p.Name; } }
   $('#fxTitle').textContent = t ? 'Edit record' : 'Add';
   $('#fxAmt').value = t ? String(num(t.Amount)) : ''; $('#fxNote').value = t ? (t.Note||'') : '';
   const today = todayStr(), end = periodEnd(fStart || periodStart(today));
@@ -1720,23 +1771,40 @@ $('#fxDel').onclick = async () => {
 /* budget categories */
 function fbRender(){
   const L = $('#fbList'); L.innerHTML = '';
+  const mkRow = (r, cls, list, i, parent) => {
+    const row = el('div','fbrow ' + cls);
+    const n = el('input','field n'); n.value = r.Name; n.placeholder = cls==='it' ? 'Item, e.g. TNB' : 'Category, e.g. Utility'; n.maxLength = 40; n.oninput = () => { r.Name = n.value; r.dirty = true; };
+    const p = el('input','field p'); p.inputMode = 'decimal'; p.placeholder = 'RM / month';
+    if (cls==='pa' && r.items.length){ p.value = rm(r.items.reduce((a,x) => a + num(x.Planned), 0),'plain'); p.disabled = true; p.title = 'Total of the items below'; }
+    else { p.value = num(r.Planned) ? String(num(r.Planned)) : '';
+      p.oninput = () => { r.Planned = p.value; r.dirty = true;
+        if (parent){ parent.dirty = true; const grp = row.closest('.fbgrp'), tot = grp && grp.querySelector('.pa .p');
+          if (tot){ tot.disabled = true; tot.value = rm(parent.items.reduce((a,x) => a + num(x.Planned), 0),'plain'); } } }; }
+    const x = el('button','', '×'); x.setAttribute('aria-label','Remove');
+    x.onclick = () => { if (r.ID) fbRemoved.push(r.ID); (r.items||[]).forEach(z => { if (z.ID) fbRemoved.push(z.ID); }); list.splice(i,1); fbRender(); };
+    row.appendChild(n); row.appendChild(p); row.appendChild(x); return row;
+  };
   fbRows.forEach((r,i) => {
-    const row = el('div','fbrow');
-    const n = el('input','field n'); n.value = r.Name; n.placeholder = 'Category'; n.maxLength = 40; n.oninput = () => { r.Name = n.value; r.dirty = true; };
-    const p = el('input','field p'); p.value = num(r.Planned) ? String(num(r.Planned)) : ''; p.placeholder = 'RM / month'; p.inputMode = 'decimal'; p.oninput = () => { r.Planned = p.value; r.dirty = true; };
-    const x = el('button','', '×'); x.setAttribute('aria-label','Remove'); x.onclick = () => { if (r.ID) fbRemoved.push(r.ID); fbRows.splice(i,1); fbRender(); };
-    row.appendChild(n); row.appendChild(p); row.appendChild(x); L.appendChild(row);
+    const g = el('div','fbgrp');
+    g.appendChild(mkRow(r,'pa',fbRows,i,null));
+    r.items.forEach((x,j) => g.appendChild(mkRow(x,'it',r.items,j,r)));
+    const add = el('button','fbadditem','+ Add an item'); add.onclick = () => { r.items.push({ Name:'', Planned:'', dirty:true }); fbRender(); setTimeout(() => { const all = $$('#fbList .fbgrp')[i].querySelectorAll('.it .n'); if (all.length) all[all.length-1].focus(); }, 30); };
+    g.appendChild(add); L.appendChild(g);
   });
 }
-$('#fEditBudget').onclick = () => { fbRows = (fin && fin.cats || []).slice().sort((a,b) => num(a.Order) - num(b.Order)).map(c => Object.assign({}, c)); fbRemoved = []; fbRender(); $('#fbVeil').classList.remove('hidden'); };
-$('#fbAddCat').onclick = () => { fbRows.push({ Name:'', Planned:'', dirty:true }); fbRender(); const ins = $$('#fbList .n'); if (ins.length) ins[ins.length-1].focus(); };
+$('#fEditBudget').onclick = () => { fbRows = catTree(fin).map(c => Object.assign({}, c, { items: c.items.map(x => Object.assign({}, x)) })); fbRemoved = []; fbRender(); $('#fbVeil').classList.remove('hidden'); };
+$('#fbAddCat').onclick = () => { fbRows.push({ Name:'', Planned:'', items:[], dirty:true }); fbRender(); const ins = $$('#fbList .pa .n'); if (ins.length) ins[ins.length-1].focus(); };
 $('#fbVeil').onclick = e => { if (e.target.id==='fbVeil') $('#fbVeil').classList.add('hidden'); };
 $('#fbSave').onclick = async () => {
   const btn = $('#fbSave'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Saving';
   try{
     for (const id of fbRemoved) await BEDB.deleteFinCat(id);
     for (let i=0;i<fbRows.length;i++){ const r = fbRows[i]; if (!String(r.Name).trim()) continue;
-      if (r.dirty || !r.ID || num(r.Order)!==i) await BEDB.saveFinCat({ ID: r.ID, Name: String(r.Name).trim(), Planned: String(num(r.Planned)), Order: String(i) }); }
+      const total = r.items.length ? r.items.reduce((a,x) => a + num(x.Planned), 0) : num(r.Planned);
+      if (r.dirty || !r.ID || num(r.Order)!==i || r.items.length){ const sv = await BEDB.saveFinCat({ ID: r.ID, Name: String(r.Name).trim(), Planned: String(total), Order: String(i), Parent: '' }); r.ID = sv.ID; }
+      for (let j=0;j<r.items.length;j++){ const x = r.items[j]; if (!String(x.Name).trim()) continue;
+        if (x.dirty || !x.ID || num(x.Order)!==j || x.Parent!==r.ID) await BEDB.saveFinCat({ ID: x.ID, Name: String(x.Name).trim(), Planned: String(num(x.Planned)), Order: String(j), Parent: r.ID }); }
+    }
     $('#fbVeil').classList.add('hidden'); toast('Budget saved'); await loadFinance(fStart);
   }catch(e){ toast(friendlyError(e), 4000); }
   finally{ btn.disabled = false; btn.textContent = 'Save'; }
