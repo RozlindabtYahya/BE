@@ -761,6 +761,58 @@
   .plhint{font-size:11.5px;color:#b08a5a;margin-top:6px;min-height:14px}
   #plRep .chip.on,#plAlarm .chip.on{background:#4f8584;border-color:#4f8584;color:#fff}
   .bever{text-align:center;font-size:11px;color:#b3a6aa;margin-top:14px}
+  /* ================= Finance ================= */
+  .finpage{position:relative;padding-bottom:80px}
+  .fmon{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}
+  .fmon>div{text-align:center}.fmon b{display:block;font-size:14px}.fmon small{font-size:11.5px;color:#8c8389}
+  .fmon button{width:40px;height:40px;font-size:22px;color:#9a9197}
+  .fhero{position:relative;overflow:hidden;border-radius:24px;padding:18px;background:linear-gradient(135deg,#a9c9c8,#d6dadd 55%,#f3cdd7);color:#2b2b2d;box-shadow:0 10px 26px rgba(120,110,120,.14)}
+  .fhero .k{font-size:10px;letter-spacing:1.4px;font-weight:700;color:#3f706f}
+  .fhero .big{font-size:36px;font-weight:800;letter-spacing:-1px;margin:4px 0 2px}
+  .fhero .big small{font-size:16px;font-weight:700;margin-right:5px;letter-spacing:0}
+  .fhero .big.neg{color:#b04d66}
+  .fhero .t{font-size:12px;color:#4f5357;min-height:15px}
+  .fhero .three{display:flex;gap:8px;margin-top:14px}
+  .fhero .three div{flex:1;background:rgba(255,255,255,.6);border-radius:14px;padding:9px 10px}
+  .fhero .three b{display:block;font-size:13.5px}.fhero .three span{font-size:9.5px;color:#5e5a60;font-weight:700;letter-spacing:.5px}
+  .fsp{position:absolute;fill:#fff;opacity:.85;animation:kst 2.8s ease-in-out infinite}.fsp svg{width:100%;height:100%;display:block}
+  .fsp.s1{right:22px;top:16px;width:14px;height:14px}.fsp.s2{right:46px;top:40px;width:8px;height:8px;animation-delay:-1.3s}
+  .fpay{display:block;width:100%;margin-top:12px;padding:13px;border-radius:16px;background:#fff;border:1.5px dashed #9fc2c1;color:#3f706f;font-weight:700;font-size:13.5px}
+  .fcard{display:block;width:100%;text-align:left;border:1px solid #f1e6ea;border-radius:20px;padding:12px 14px;margin-top:12px;box-shadow:0 6px 18px rgba(165,124,130,.08);background:#fff;color:#2b2b2d}
+  .fsad{background:linear-gradient(135deg,#fffdf8,#fbf3e6);border-color:#ecdcbc;display:flex;gap:12px;align-items:center}
+  .fsad .lbl2{font-size:10px;letter-spacing:1.3px;font-weight:700;color:#b08a5a}
+  .fsad b{display:block;font-size:15px;margin-top:2px}.fsad small{font-size:11.5px;color:#7d6a50}
+  .fic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none;font-weight:800;font-size:14px}
+  .fic svg{width:19px;height:19px}
+  .fbar{height:6px;border-radius:9px;background:#f2ecee;overflow:hidden;margin-top:6px}.fbar i{display:block;height:100%;border-radius:9px}
+  .fsech{display:flex;justify-content:space-between;align-items:baseline;margin:20px 4px 0}
+  .fsech b{font-size:16px}.fsech button{font-size:12px;color:var(--pk);font-weight:600}.fsech small{font-size:11.5px;color:#8c8389}
+  .fcat{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #f5eff1}
+  .fcat:first-child{border-top:none}
+  .fcat .x{flex:1;min-width:0}.fcat .x b{font-size:13.5px;font-weight:600}
+  .fcat .x small{float:right;font-size:12px;color:#8c8389;font-weight:600}.fcat .x small.over{color:#c9586f}
+  .ffunds{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .ffund{border-radius:18px;padding:13px;border:1px solid #f1e6ea;text-align:left;color:#2b2b2d}
+  .ffund b{display:block;font-size:13.5px;margin-top:8px}.ffund .amt{font-size:16px;font-weight:800;margin-top:2px}.ffund small{font-size:10.5px;color:#7d7479}
+  .ffund .dl{display:inline-block;margin-top:6px;font-size:9.5px;font-weight:700;color:#b05f77;background:rgba(255,255,255,.75);padding:3px 7px;border-radius:99px}
+  .ffund.add{display:grid;place-items:center;border:1.5px dashed #e3d5da;color:#b3a6aa;font-weight:600;font-size:13px;min-height:120px;background:#fff}
+  .ftx{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #f5eff1;width:100%;text-align:left}
+  .ftx:first-child{border-top:none}
+  .ftx .x{flex:1;min-width:0}.ftx .x b{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ftx .x small{font-size:11px;color:#8c8389}
+  .ftx .a{font-size:14px;font-weight:700}.ftx .a.in{color:#3f8a7a}.ftx .a.sv{color:#6a6fb0}.ftx .a.sd{color:#b08a5a}
+  .fset{display:block;margin:18px auto 0;font-size:12.5px;color:#8c8389;font-weight:600}
+  .ffab{position:fixed;right:20px;bottom:calc(92px + env(safe-area-inset-bottom));height:52px;padding:0 22px;border-radius:99px;background:#2b2b2d;color:#fff;font-weight:700;font-size:14px;box-shadow:0 10px 24px rgba(0,0,0,.25);z-index:14}
+  .fseg{display:flex;background:#f5f1f2;border-radius:14px;padding:4px;margin-bottom:4px;gap:2px}
+  .fseg button{flex:1;padding:9px 0;border-radius:11px;font-size:11.5px;font-weight:600;color:#8c8389}
+  .fseg button.on{background:#fff;color:#2b2b2d;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+  .famt{display:flex;align-items:baseline;justify-content:center;gap:6px;padding:10px 0 4px}
+  .famt span{font-size:18px;color:#8c8389;font-weight:700}
+  .famt input{width:62%;border:none;outline:none;font:inherit;font-size:38px;font-weight:800;text-align:center;color:#2b2b2d;background:transparent;padding:0}
+  .fxquick{justify-content:center;margin-bottom:4px}.fxquick:empty{display:none}
+  #fxCats .chip.on,#fxFunds .chip.on,.fxquick .chip.on{background:#2b2b2d;border-color:#2b2b2d;color:#fff}
+  .fbrow{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+  .fbrow .field{margin:0}.fbrow .n{flex:1.4}.fbrow .p{flex:1}
+  .fbrow button{width:34px;height:34px;border-radius:50%;color:#b3a6aa;font-size:18px;flex:none}
   /* More sheet */
   .mlist{display:flex;flex-direction:column;gap:4px;margin-top:6px}
   .mitem{display:flex;align-items:center;gap:14px;padding:12px 6px;border-radius:14px;text-align:left}
@@ -1015,9 +1067,25 @@
   </section>
 
   <!-- FINANCE & VISION (coming next) -->
-  <section class="card soon-card" data-sec="finance">
-    <div class="big">Finance</div>
-    <p>Loans, SPay Later & savings — watching them shrink, one payment at a time. Coming in the next update, insya-Allah.</p>
+  <section data-sec="finance" class="finpage">
+    <div class="fmon"><button id="fPrev" aria-label="Previous month">‹</button><div><b id="fPeriod"></b><small id="fPayday"></small></div><button id="fNext" aria-label="Next month">›</button></div>
+    <div class="fhero">
+      <span class="fsp s1"><svg viewBox="0 0 20 20"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></span><span class="fsp s2"><svg viewBox="0 0 20 20"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></span>
+      <div class="k">LEFT THIS MONTH</div>
+      <div class="big" id="fLeft">RM 0</div>
+      <div class="t" id="fPerDay"></div>
+      <div class="three"><div><span>MONEY IN</span><b id="fIn">0</b></div><div><span>SPENT</span><b id="fOut">0</b></div><div><span>SAVED</span><b id="fSaved">0</b></div></div>
+    </div>
+    <button class="fpay hidden" id="fPayBtn"></button>
+    <button class="fcard fsad" id="fSad"></button>
+    <div class="fsech"><b>Budget</b><button id="fEditBudget">Edit</button></div>
+    <div class="fcard" id="fCats"></div>
+    <div class="fsech"><b>My Funds · Tabung</b><button id="fNewFund">+ New fund</button></div>
+    <div class="ffunds" id="fFunds"></div>
+    <div class="fsech"><b>Records this month</b><small id="fTxCount"></small></div>
+    <div class="fcard" id="fTx"></div>
+    <button class="fset" id="fSettings">Payday, salary and sadaqah target ›</button>
+    <button class="ffab" id="fAdd">+ Add</button>
   </section>
   <!-- VISION BOARD PAGE -->
   <section class="board" data-sec="vision">
@@ -1182,6 +1250,64 @@
   </div>
 </div>
 
+<!-- =============== FINANCE SHEETS =============== -->
+<div class="veil hidden" id="fxVeil">
+  <div class="sheet">
+    <div class="grab"></div>
+    <h3 id="fxTitle">Add</h3>
+    <div class="fseg" id="fxKind"><button data-k="spent">Spent</button><button data-k="income">Income</button><button data-k="fund">To a fund</button><button data-k="fundout">Use fund</button><button data-k="sadaqah">Sadaqah</button></div>
+    <div class="famt"><span>RM</span><input id="fxAmt" inputmode="decimal" placeholder="0.00" autocomplete="off"></div>
+    <div class="chips fxquick" id="fxQuick"></div>
+    <div id="fxCatBox"><label class="lbl">Category</label><div class="chips" id="fxCats"></div></div>
+    <div id="fxFundBox" class="hidden"><label class="lbl">Fund</label><div class="chips" id="fxFunds"></div></div>
+    <label class="lbl">Date</label>
+    <input class="field" type="date" id="fxDate">
+    <label class="lbl">Note (optional)</label>
+    <input class="field" id="fxNote" maxlength="200" placeholder="e.g. Nasi lemak & teh tarik">
+    <button class="btn dark" id="fxSave" style="margin-top:16px">Save</button>
+    <button class="btn line hidden" id="fxDel" style="margin-top:8px">Delete</button>
+  </div>
+</div>
+<div class="veil hidden" id="fbVeil">
+  <div class="sheet">
+    <div class="grab"></div>
+    <h3>My monthly budget</h3>
+    <div class="sub" style="margin-bottom:10px">How much you plan to spend on each, every month.</div>
+    <div id="fbList"></div>
+    <button class="btn line" id="fbAddCat" style="margin-top:10px">+ Add a category</button>
+    <button class="btn dark" id="fbSave" style="margin-top:12px">Save</button>
+  </div>
+</div>
+<div class="veil hidden" id="ffVeil">
+  <div class="sheet">
+    <div class="grab"></div>
+    <h3 id="ffTitle">New fund</h3>
+    <label class="lbl">Name</label>
+    <input class="field" id="ffName" maxlength="60" placeholder="e.g. Emergency, Travel, Hajj">
+    <div class="pltwo">
+      <div><label class="lbl">Goal (RM)</label><input class="field" id="ffGoal" inputmode="decimal" placeholder="10000"></div>
+      <div><label class="lbl">Already saved (RM)</label><input class="field" id="ffOpen" inputmode="decimal" placeholder="0"></div>
+    </div>
+    <label class="lbl">Link to a dream (optional)</label>
+    <select class="field" id="ffDream"></select>
+    <button class="btn dark" id="ffSave" style="margin-top:16px">Save</button>
+    <button class="btn line hidden" id="ffDel" style="margin-top:8px">Delete fund</button>
+  </div>
+</div>
+<div class="veil hidden" id="fsVeil">
+  <div class="sheet">
+    <div class="grab"></div>
+    <h3>Finance settings</h3>
+    <label class="lbl">Payday (day of the month)</label>
+    <input class="field" id="fsPayday" inputmode="numeric" maxlength="2" placeholder="25">
+    <label class="lbl">My net salary (RM)</label>
+    <input class="field" id="fsSalary" inputmode="decimal" placeholder="Used for a quick “Add my salary” button">
+    <label class="lbl">Sadaqah target each month (RM)</label>
+    <input class="field" id="fsSadaqah" inputmode="decimal" placeholder="e.g. 200">
+    <button class="btn dark" id="fsSave" style="margin-top:16px">Save</button>
+  </div>
+</div>
+
 <!-- =============== PLAN SHEET =============== -->
 <div class="veil hidden" id="planVeil">
   <div class="sheet">
@@ -1246,9 +1372,9 @@
     <div class="grab"></div>
     <h3>More</h3>
     <div class="mlist">
-<button class="mitem" data-more="menu"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="3.5"/></svg></span><span><b>Meals</b><small>Photos, notes and calories</small></span></button><button class="mitem" data-more="fitness"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10z"/></svg></span><span><b>Wellness</b><small>Movement, mood and stress</small></span></button><button class="mitem" data-more="finance"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg></span><span><b>Finance</b><small>Coming soon</small></span></button><button class="mitem" data-more="planner"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Plan My Day</b><small>Your day, around your prayers</small></span></button><button class="mitem" data-more="calendar"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>Calendar</b><small>Reminders and special days</small></span></button><button class="mitem" data-more="todo"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7h11M9 12h11M9 17h11"/><path d="M3.5 7l1 1 2-2M3.5 12l1 1 2-2"/></svg></span><span><b>To Do</b><small>One at a time</small></span></button><button class="mitem" data-more="settings"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span><span><b>Settings</b><small>Name, prayer zone, motion</small></span></button>
+<button class="mitem" data-more="menu"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="3.5"/></svg></span><span><b>Meals</b><small>Photos, notes and calories</small></span></button><button class="mitem" data-more="fitness"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10z"/></svg></span><span><b>Wellness</b><small>Movement, mood and stress</small></span></button><button class="mitem" data-more="finance"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg></span><span><b>Finance</b><small>Budget, sadaqah and funds</small></span></button><button class="mitem" data-more="planner"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Plan My Day</b><small>Your day, around your prayers</small></span></button><button class="mitem" data-more="calendar"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>Calendar</b><small>Reminders and special days</small></span></button><button class="mitem" data-more="todo"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7h11M9 12h11M9 17h11"/><path d="M3.5 7l1 1 2-2M3.5 12l1 1 2-2"/></svg></span><span><b>To Do</b><small>One at a time</small></span></button><button class="mitem" data-more="settings"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span><span><b>Settings</b><small>Name, prayer zone, motion</small></span></button>
     </div>
-    <div class="bever">BE. version 3.4 · be-v44</div>
+    <div class="bever">BE. version 3.5 · be-v45</div>
   </div>
 </div>
 
@@ -1288,7 +1414,7 @@
 
 <script src="vision-pics.js" onerror="window.BE_PICS={}"></script>
 <script src="card-pics.js?v=41" onerror="window.BE_CARDS={}"></script>
-<script src="db.js?v=41"></script>
+<script src="db.js?v=45"></script>
 <script>
 /* =================================================================
  *  BE. v1.1 — Dashboard + sections
@@ -1394,6 +1520,7 @@ function renderTiles(){
   const mv = [day.Movement, mins ? mins+' min' : ''].filter(Boolean).join(' ');
   const st = day.Stress ? 'Stress '+day.Stress+'/5' : '';
   $('#tFitness').textContent = [mv, st].filter(Boolean).join(' · ') || 'How did you move?';
+  renderFinTile();
   const gr = ['Gratitude1','Gratitude2','Gratitude3'].filter(k=>String(day[k]||'').trim()).length;
   $('#tJournal').textContent = [day.Mood ? MOODS[day.Mood] : '', gr ? gr+' of 3 grateful' : ''].filter(Boolean).join(' · ') || "Write today's entry";
 }
@@ -1437,6 +1564,222 @@ function renderPrayerSky(){
   renderDays();
   renderToday();
 }
+
+/* ---------- Finance: payday-to-payday budget, sadaqah, funds ---------- */
+let fin = null, fStart = '', fxKind = 'spent', fxCat = '', fxFund = '', fxEditing = null, ffEditing = null, fbRows = [], fbRemoved = [];
+const FCOL = [['#e3efee','#4f8584','#8bb7b6'],['#fdeedd','#c98a3e','#e3a95c'],['#e7e8f6','#6a6fb0','#9196d1'],['#fde4ea','#d9708b','#e8879f'],
+              ['#f1eef0','#7d7479','#b9b0b5'],['#e3f1ea','#4f9a78','#7cbf9e'],['#fbf3e6','#b08a5a','#c9a35d']];
+const FUNDBG = ['linear-gradient(135deg,#e3efee,#f4f7f7)','linear-gradient(135deg,#fde9ee,#f8f2f4)','linear-gradient(135deg,#eeeaf3,#f7f5f9)','linear-gradient(135deg,#fbf3e6,#fdfaf4)'];
+function finSet(){ let o = {}; try{ o = JSON.parse(localStorage.getItem('be_fin_settings')||'{}'); }catch(e){} return Object.assign({ payday:'25', salary:'', sadaqah:'' }, o, (fin && fin.settings) || {}); }
+function num(v){ const n = Number(String(v==null?'':v).replace(/[^0-9.\-]/g,'')); return isFinite(n) ? n : 0; }
+function rm(n, opt){ const v = Math.round(num(n)*100)/100; return (opt==='plain' ? '' : 'RM ') + v.toLocaleString('en-MY',{ minimumFractionDigits: v%1 ? 2 : 0, maximumFractionDigits:2 }); }
+function payDay(y, m){ const pd = Math.min(31, Math.max(1, parseInt(finSet().payday)||25)); const last = new Date(y, m+1, 0).getDate(); return new Date(y, m, Math.min(pd, last)); }
+function periodStart(ds){ const d = parseYmd(ds); const p = payDay(d.getFullYear(), d.getMonth()); return d >= p ? ymd(p) : ymd(payDay(d.getFullYear(), d.getMonth()-1)); }
+function periodEnd(start){ const d = parseYmd(start); return addDays(ymd(payDay(d.getFullYear(), d.getMonth()+1)), -1); }
+function nextPayday(){ const t = midnight(new Date()); let p = payDay(t.getFullYear(), t.getMonth()); if (p < t) p = payDay(t.getFullYear(), t.getMonth()+1); return p; }
+function finTotals(f){
+  const T = { in:0, spent:0, sad:0, saved:0, used:0, byCat:{} };
+  (f && f.tx || []).forEach(t => { const a = num(t.Amount);
+    if (t.Kind==='income') T.in += a; else if (t.Kind==='spent'){ T.spent += a; const c = t.Category || 'Other'; T.byCat[c] = (T.byCat[c]||0) + a; }
+    else if (t.Kind==='sadaqah') T.sad += a; else if (t.Kind==='fund') T.saved += a; else if (t.Kind==='fundout') T.used += a; });
+  T.left = T.in - T.spent - T.sad - T.saved;
+  return T;
+}
+function finHomeText(){
+  let f = fin; if (!f || fStart!==periodStart(todayStr())){ try{ f = JSON.parse(localStorage.getItem('be_fin_now')||'null'); }catch(e){ f = null; } if (f && f.start!==periodStart(todayStr())) f = null; }
+  if (!f) return 'Set up your budget';
+  const T = finTotals(f); return (T.in ? rm(T.left) + ' left' : 'Payday · add your salary');
+}
+function renderFinTile(){ if ($('#tFinance')) $('#tFinance').textContent = finHomeText(); }
+async function loadFinance(start){
+  fStart = start || fStart || periodStart(todayStr());
+  if (!fin){ try{ const c = JSON.parse(localStorage.getItem('be_fin_now')||'null'); if (c && c.start===fStart) fin = c; }catch(e){} }
+  renderFinance();
+  try{
+    const want = fStart, f = await BEDB.getFinance(want, periodEnd(want));
+    if (want!==fStart) return;
+    fin = Object.assign(f, { start: want });
+    try{ localStorage.setItem('be_fin_settings', JSON.stringify(f.settings||{})); }catch(e){}
+    if (want===periodStart(todayStr())) { try{ localStorage.setItem('be_fin_now', JSON.stringify(fin)); }catch(e){} }
+    renderFinance(); renderFinTile(); renderDays(true);
+  }catch(e){ if (section==='finance') toast(friendlyError(e)); }
+}
+function renderFinance(){
+  if (!$('#fLeft')) return;
+  const start = fStart || periodStart(todayStr()), end = periodEnd(start), cur = start===periodStart(todayStr());
+  const sd = parseYmd(start), ed = parseYmd(end);
+  $('#fPeriod').textContent = sd.toLocaleDateString('en-GB',{day:'numeric',month:'short'}) + ' – ' + ed.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  const np = nextPayday(), dleft = Math.round((np - midnight(new Date()))/86400000);
+  $('#fPayday').textContent = 'Payday ' + (parseInt(finSet().payday)||25) + (cur ? (dleft ? ' · ' + dleft + (dleft===1 ? ' day' : ' days') + ' to payday' : ' · today, Alhamdulillah') : '');
+  $('#fNext').style.visibility = cur ? 'hidden' : 'visible';
+  const f = fin && fin.start===start ? fin : null, T = finTotals(f);
+  $('#fLeft').innerHTML = '<small>RM</small>' + rm(Math.abs(T.left),'plain'); $('#fLeft').classList.toggle('neg', T.left < 0);
+  if (T.left < 0) $('#fLeft').innerHTML = '<small>RM</small>−' + rm(Math.abs(T.left),'plain');
+  const daysLeft = Math.max(1, Math.round((ed - midnight(new Date()))/86400000) + 1);
+  $('#fPerDay').textContent = !f ? 'Loading…' : !T.in ? 'Add your income to start the month' : cur && T.left > 0 ? '≈ ' + rm(T.left/daysLeft) + ' a day until payday' : cur ? 'Over budget this month · gently, next month' : '';
+  $('#fIn').textContent = rm(T.in,'plain'); $('#fOut').textContent = rm(T.spent + T.sad,'plain'); $('#fSaved').textContent = rm(T.saved,'plain');
+  const S = finSet();
+  $('#fPayBtn').classList.toggle('hidden', !(f && cur && !T.in && num(S.salary)));
+  $('#fPayBtn').textContent = '+ Add my salary · ' + rm(S.salary);
+  // sadaqah
+  const tgt = num(S.sadaqah);
+  $('#fSad').innerHTML = '<div class="fic" style="background:#fff;color:#b08a5a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10z"/></svg></div>'
+    + '<div style="flex:1"><div class="lbl2">SADAQAH</div><b>' + rm(T.sad) + (tgt ? ' of ' + rm(tgt) : '') + '</b><small>' + (T.sad ? 'Given this month · Alhamdulillah' : 'Tap to record your sadaqah') + '</small>'
+    + (tgt ? '<div class="fbar"><i style="width:' + Math.min(100, Math.round(T.sad/tgt*100)) + '%;background:#c9a35d"></i></div>' : '') + '</div>';
+  // categories
+  const cb = $('#fCats'); cb.innerHTML = '';
+  const cats = (f && f.cats ? f.cats.slice() : []).sort((a,b) => num(a.Order) - num(b.Order));
+  const names = cats.map(c => c.Name); Object.keys(T.byCat).forEach(n => { if (!names.includes(n)) cats.push({ Name:n, Planned:0, extra:true }); });
+  if (!cats.length) cb.innerHTML = '<div class="empty">' + (f ? 'No categories yet. Tap Edit to add them.' : 'Loading…') + '</div>';
+  cats.forEach((c,i) => {
+    const col = FCOL[i % FCOL.length], sp = T.byCat[c.Name] || 0, pl = num(c.Planned);
+    const r = el('div','fcat');
+    r.innerHTML = '<div class="fic" style="background:'+col[0]+';color:'+col[1]+'"></div><div class="x"><b></b><small class="'+(pl && sp > pl ? 'over' : '')+'">'+rm(sp,'plain')+(pl ? ' / '+rm(pl,'plain') : '')+'</small><div class="fbar"><i style="width:'+(pl ? Math.min(100,Math.round(sp/pl*100)) : (sp ? 100 : 0))+'%;background:'+(pl && sp > pl ? '#e8879f' : col[2])+'"></i></div></div>';
+    r.querySelector('.fic').textContent = (c.Name||'?').charAt(0).toUpperCase(); r.querySelector('b').textContent = c.Name;
+    cb.appendChild(r);
+  });
+  // funds
+  const fb = $('#fFunds'); fb.innerHTML = '';
+  (f && f.funds || []).slice().sort((a,b) => num(a.Order) - num(b.Order) || String(a.CreatedAt).localeCompare(String(b.CreatedAt))).forEach((x,i) => {
+    const g = num(x.Goal), sv = num(x.Saved), col = FCOL[i % FCOL.length];
+    const b = el('button','ffund'); b.style.background = FUNDBG[i % FUNDBG.length];
+    b.innerHTML = '<div class="fic" style="background:#fff;color:'+col[1]+'"></div><b></b><div class="amt">'+rm(sv)+'</div><small>'+(g ? 'of '+rm(g) : 'saved')+'</small>'
+      + (g ? '<div class="fbar"><i style="width:'+Math.min(100,Math.round(sv/g*100))+'%;background:'+col[2]+'"></i></div>' : '');
+    b.querySelector('.fic').textContent = (x.Name||'?').charAt(0).toUpperCase(); b.querySelector('b').textContent = x.Name;
+    const dream = x.DreamId && vItems.find(v => v.ID===x.DreamId); if (dream){ const d = el('span','dl','✦ ' + dream.Title); b.appendChild(d); }
+    b.onclick = () => openFund(x); fb.appendChild(b);
+  });
+  const add = el('button','ffund add','+ New fund'); add.onclick = () => openFund(null); fb.appendChild(add);
+  // records
+  const tb = $('#fTx'); tb.innerHTML = '';
+  const tx = (f && f.tx || []).slice().sort((a,b) => String(b.Date).localeCompare(String(a.Date)) || String(b.CreatedAt).localeCompare(String(a.CreatedAt)));
+  $('#fTxCount').textContent = tx.length ? tx.length + (tx.length===1 ? ' record' : ' records') : '';
+  if (!tx.length) tb.innerHTML = '<div class="empty">' + (f ? 'Nothing recorded yet this month.' : 'Loading…') + '</div>';
+  const fundName = id => { const x = (f && f.funds || []).find(z => z.ID===id); return x ? x.Name : 'a fund'; };
+  tx.slice(0, 60).forEach(t => {
+    const r = el('button','ftx'), a = num(t.Amount);
+    const title = t.Note || (t.Kind==='income' ? 'Income' : t.Kind==='sadaqah' ? 'Sadaqah' : t.Kind==='fund' ? 'To ' + fundName(t.FundId) : t.Kind==='fundout' ? 'From ' + fundName(t.FundId) : (t.Category || 'Spent'));
+    const sub = parseYmd(String(t.Date).slice(0,10)).toLocaleDateString('en-GB',{day:'numeric',month:'short'}) + ' · ' + (t.Kind==='spent' ? (t.Category||'Other') : t.Kind==='income' ? 'Income' : t.Kind==='sadaqah' ? 'Sadaqah' : t.Kind==='fund' ? 'Saved · ' + fundName(t.FundId) : 'Used · ' + fundName(t.FundId));
+    const cls = t.Kind==='income' ? 'in' : (t.Kind==='fund' || t.Kind==='fundout') ? 'sv' : t.Kind==='sadaqah' ? 'sd' : '';
+    r.innerHTML = '<div class="x"><b></b><small></small></div><div class="a '+cls+'">'+(t.Kind==='income' ? '+' : t.Kind==='fund' ? '→ ' : t.Kind==='fundout' ? '← ' : '−')+rm(a,'plain')+'</div>';
+    r.querySelector('b').textContent = title; r.querySelector('small').textContent = sub;
+    r.onclick = () => openTx(t); tb.appendChild(r);
+  });
+}
+$('#fPrev').onclick = () => { fin = null; loadFinance(periodStart(addDays(fStart,-1))); };
+$('#fNext').onclick = () => { const n = addDays(periodEnd(fStart),1); if (n <= todayStr()){ fin = null; loadFinance(n); } };
+$('#fAdd').onclick = () => openTx(null);
+$('#fSad').onclick = () => openTx(null, 'sadaqah');
+$('#fPayBtn').onclick = () => { openTx(null, 'income'); $('#fxAmt').value = String(num(finSet().salary)); $('#fxNote').value = 'Salary'; };
+/* add / edit a record */
+function fxRender(){
+  $$('#fxKind [data-k]').forEach(b => b.classList.toggle('on', b.dataset.k===fxKind));
+  $('#fxCatBox').classList.toggle('hidden', fxKind!=='spent');
+  $('#fxFundBox').classList.toggle('hidden', !(fxKind==='fund' || fxKind==='fundout'));
+  const cats = (fin && fin.cats || []).slice().sort((a,b) => num(a.Order) - num(b.Order));
+  const cc = $('#fxCats'); cc.innerHTML = '';
+  cats.concat([{ Name:'Other' }]).forEach(c => { const b = el('button','chip' + (c.Name===fxCat ? ' on' : ''), c.Name); b.onclick = () => { fxCat = c.Name; fxRender(); }; cc.appendChild(b); });
+  const fc = $('#fxFunds'); fc.innerHTML = '';
+  (fin && fin.funds || []).forEach(x => { const b = el('button','chip' + (x.ID===fxFund ? ' on' : ''), x.Name); b.onclick = () => { fxFund = x.ID; fxRender(); }; fc.appendChild(b); });
+  if (!(fin && fin.funds || []).length) fc.innerHTML = '<div class="sub">Create a fund first (My Funds → + New fund).</div>';
+  const q = $('#fxQuick'); q.innerHTML = '';
+  if (fxKind==='income' && num(finSet().salary) && !fxEditing){ const b = el('button','chip','My salary · ' + rm(finSet().salary)); b.onclick = () => { $('#fxAmt').value = String(num(finSet().salary)); $('#fxNote').value = 'Salary'; }; q.appendChild(b); }
+  $('#fxNote').placeholder = fxKind==='income' ? 'e.g. Salary, side income, claim' : fxKind==='sadaqah' ? 'e.g. Masjid, family, a friend in need' : fxKind==='fund' ? 'e.g. Monthly saving' : fxKind==='fundout' ? 'e.g. Flight tickets' : 'e.g. Nasi lemak & teh tarik';
+}
+$$('#fxKind [data-k]').forEach(b => b.onclick = () => { fxKind = b.dataset.k; fxRender(); });
+function openTx(t, kind){
+  fxEditing = t || null; fxKind = t ? t.Kind : (kind || 'spent'); fxCat = t ? (t.Category||'') : ''; fxFund = t ? (t.FundId||'') : '';
+  $('#fxTitle').textContent = t ? 'Edit record' : 'Add';
+  $('#fxAmt').value = t ? String(num(t.Amount)) : ''; $('#fxNote').value = t ? (t.Note||'') : '';
+  const today = todayStr(), end = periodEnd(fStart || periodStart(today));
+  $('#fxDate').value = t ? String(t.Date).slice(0,10) : (today <= end && today >= (fStart||today) ? today : end);
+  $('#fxDel').classList.toggle('hidden', !t); $('#fxDel').dataset.c = ''; $('#fxDel').textContent = 'Delete';
+  fxRender(); $('#fxVeil').classList.remove('hidden');
+  if (!t) setTimeout(() => $('#fxAmt').focus(), 250);
+}
+$('#fxVeil').onclick = e => { if (e.target.id==='fxVeil') $('#fxVeil').classList.add('hidden'); };
+$('#fxSave').onclick = async () => {
+  const amt = num($('#fxAmt').value);
+  if (!(amt > 0)){ toast('Enter the amount'); return; }
+  if (fxKind==='spent' && !fxCat){ toast('Choose a category'); return; }
+  if ((fxKind==='fund' || fxKind==='fundout') && !fxFund){ toast('Choose a fund'); return; }
+  const item = { Date: $('#fxDate').value || todayStr(), Kind: fxKind, Amount: String(Math.round(amt*100)/100), Category: fxKind==='spent' ? fxCat : '', FundId: (fxKind==='fund' || fxKind==='fundout') ? fxFund : '', Note: $('#fxNote').value.trim() };
+  if (fxEditing) item.ID = fxEditing.ID;
+  const btn = $('#fxSave'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Saving';
+  try{ await BEDB.saveFinTx(item); $('#fxVeil').classList.add('hidden'); toast(fxKind==='sadaqah' ? 'Recorded. May Allah accept it' : 'Saved'); await loadFinance(fStart); }
+  catch(e){ toast(friendlyError(e), 4000); }
+  finally{ btn.disabled = false; btn.textContent = 'Save'; }
+};
+$('#fxDel').onclick = async () => {
+  if (!fxEditing) return; const btn = $('#fxDel');
+  if (btn.dataset.c!=='1'){ btn.dataset.c='1'; btn.textContent='Tap again to delete'; setTimeout(()=>{ btn.dataset.c=''; btn.textContent='Delete'; },3000); return; }
+  btn.disabled = true;
+  try{ await BEDB.deleteFinTx(fxEditing.ID); $('#fxVeil').classList.add('hidden'); toast('Deleted'); await loadFinance(fStart); }
+  catch(e){ toast(friendlyError(e)); } finally{ btn.disabled = false; }
+};
+/* budget categories */
+function fbRender(){
+  const L = $('#fbList'); L.innerHTML = '';
+  fbRows.forEach((r,i) => {
+    const row = el('div','fbrow');
+    const n = el('input','field n'); n.value = r.Name; n.placeholder = 'Category'; n.maxLength = 40; n.oninput = () => { r.Name = n.value; r.dirty = true; };
+    const p = el('input','field p'); p.value = num(r.Planned) ? String(num(r.Planned)) : ''; p.placeholder = 'RM / month'; p.inputMode = 'decimal'; p.oninput = () => { r.Planned = p.value; r.dirty = true; };
+    const x = el('button','', '×'); x.setAttribute('aria-label','Remove'); x.onclick = () => { if (r.ID) fbRemoved.push(r.ID); fbRows.splice(i,1); fbRender(); };
+    row.appendChild(n); row.appendChild(p); row.appendChild(x); L.appendChild(row);
+  });
+}
+$('#fEditBudget').onclick = () => { fbRows = (fin && fin.cats || []).slice().sort((a,b) => num(a.Order) - num(b.Order)).map(c => Object.assign({}, c)); fbRemoved = []; fbRender(); $('#fbVeil').classList.remove('hidden'); };
+$('#fbAddCat').onclick = () => { fbRows.push({ Name:'', Planned:'', dirty:true }); fbRender(); const ins = $$('#fbList .n'); if (ins.length) ins[ins.length-1].focus(); };
+$('#fbVeil').onclick = e => { if (e.target.id==='fbVeil') $('#fbVeil').classList.add('hidden'); };
+$('#fbSave').onclick = async () => {
+  const btn = $('#fbSave'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Saving';
+  try{
+    for (const id of fbRemoved) await BEDB.deleteFinCat(id);
+    for (let i=0;i<fbRows.length;i++){ const r = fbRows[i]; if (!String(r.Name).trim()) continue;
+      if (r.dirty || !r.ID || num(r.Order)!==i) await BEDB.saveFinCat({ ID: r.ID, Name: String(r.Name).trim(), Planned: String(num(r.Planned)), Order: String(i) }); }
+    $('#fbVeil').classList.add('hidden'); toast('Budget saved'); await loadFinance(fStart);
+  }catch(e){ toast(friendlyError(e), 4000); }
+  finally{ btn.disabled = false; btn.textContent = 'Save'; }
+};
+/* funds */
+function openFund(x){
+  ffEditing = x || null;
+  $('#ffTitle').textContent = x ? 'Edit fund' : 'New fund';
+  $('#ffName').value = x ? x.Name : ''; $('#ffGoal').value = x && num(x.Goal) ? String(num(x.Goal)) : ''; $('#ffOpen').value = x && num(x.Opening) ? String(num(x.Opening)) : '';
+  const sel = $('#ffDream'); sel.innerHTML = '<option value="">No dream linked</option>';
+  (vItems.length ? vItems : BEDB.cached('vision')).forEach(v => { const o = document.createElement('option'); o.value = v.ID; o.textContent = v.Title || v.Category; sel.appendChild(o); });
+  sel.value = x ? (x.DreamId||'') : '';
+  $('#ffDel').classList.toggle('hidden', !x); $('#ffDel').dataset.c = ''; $('#ffDel').textContent = 'Delete fund';
+  $('#ffVeil').classList.remove('hidden');
+}
+$('#fNewFund').onclick = () => openFund(null);
+$('#ffVeil').onclick = e => { if (e.target.id==='ffVeil') $('#ffVeil').classList.add('hidden'); };
+$('#ffSave').onclick = async () => {
+  const name = $('#ffName').value.trim(); if (!name){ toast('Give your fund a name'); return; }
+  const item = { Name:name, Goal: String(num($('#ffGoal').value)), Opening: String(num($('#ffOpen').value)), DreamId: $('#ffDream').value, Order: ffEditing ? ffEditing.Order : String((fin && fin.funds || []).length) };
+  if (ffEditing) item.ID = ffEditing.ID;
+  const btn = $('#ffSave'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Saving';
+  try{ await BEDB.saveFund(item); $('#ffVeil').classList.add('hidden'); toast('Fund saved'); await loadFinance(fStart); }
+  catch(e){ toast(friendlyError(e), 4000); } finally{ btn.disabled = false; btn.textContent = 'Save'; }
+};
+$('#ffDel').onclick = async () => {
+  if (!ffEditing) return; const btn = $('#ffDel');
+  if (btn.dataset.c!=='1'){ btn.dataset.c='1'; btn.textContent='Tap again to delete this fund'; setTimeout(()=>{ btn.dataset.c=''; btn.textContent='Delete fund'; },3000); return; }
+  btn.disabled = true;
+  try{ await BEDB.deleteFund(ffEditing.ID); $('#ffVeil').classList.add('hidden'); toast('Fund deleted'); await loadFinance(fStart); }
+  catch(e){ toast(friendlyError(e)); } finally{ btn.disabled = false; }
+};
+/* settings */
+$('#fSettings').onclick = () => { const S = finSet(); $('#fsPayday').value = S.payday||'25'; $('#fsSalary').value = num(S.salary) ? String(num(S.salary)) : ''; $('#fsSadaqah').value = num(S.sadaqah) ? String(num(S.sadaqah)) : ''; $('#fsVeil').classList.remove('hidden'); };
+$('#fsVeil').onclick = e => { if (e.target.id==='fsVeil') $('#fsVeil').classList.add('hidden'); };
+$('#fsSave').onclick = async () => {
+  const pd = parseInt($('#fsPayday').value); if (!(pd >= 1 && pd <= 31)){ toast('Payday should be a day from 1 to 31'); return; }
+  const S = { payday: String(pd), salary: String(num($('#fsSalary').value)), sadaqah: String(num($('#fsSadaqah').value)) };
+  const btn = $('#fsSave'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Saving';
+  try{ const out = await BEDB.saveFinSettings(S); if (fin) fin.settings = out; localStorage.setItem('be_fin_settings', JSON.stringify(out));
+       $('#fsVeil').classList.add('hidden'); toast('Saved'); fin = null; await loadFinance(periodStart(todayStr())); }
+  catch(e){ toast(friendlyError(e), 4000); } finally{ btn.disabled = false; btn.textContent = 'Save'; }
+};
 
 /* ---------- Plan My Day + Today, InsyaAllah ---------- */
 let plans = [], plSel = todayStr(), plEditing = null, plRepSel = [], plAlarmSel = -1, plansLoaded = false;
@@ -1759,7 +2102,7 @@ $('#qDel').onclick = async () => {
 /* ---------- Days to Come: countdowns in a carousel ---------- */
 const DTC_OPTS = [
   ['ramadan','Ramadan',true], ['fitr','Eid al-Fitr · Hari Raya',true], ['hajj','Hajj season (Arafah and Eid al-Adha)',true],
-  ['personal','Birthdays and anniversaries',true], ['newyear','Islamic New Year',false], ['maulid','Maulidur Rasul',false]
+  ['personal','Birthdays and anniversaries',true], ['payday','Payday',true], ['newyear','Islamic New Year',false], ['maulid','Maulidur Rasul',false]
 ];
 function dtcPrefs(){ let p = {}; try{ p = JSON.parse(localStorage.getItem('be_dtc')||'{}'); }catch(e){}
   const o = {}; DTC_OPTS.forEach(([k,,d]) => o[k] = (k in p) ? !!p[k] : d); return o; }
@@ -1769,6 +2112,7 @@ const DTC_ICON = {
   kaaba:'<path d="M5 9l7-4 7 4v10H5z"/><path d="M5 12h14"/>',
   cake:'<path d="M4 21h16M5 21v-7h14v7M12 14V9"/><path d="M12 9c-1.2 0-2-1-1.2-2.4L12 5l1.2 1.6C14 8 13.2 9 12 9z"/><path d="M5 17c2.3 1.4 4.7 1.4 7 0s4.7-1.4 7 0"/>',
   heart:'<path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10z"/>',
+  wallet:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/>',
   star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>'
 };
 let HFMT = null;
@@ -1799,6 +2143,8 @@ function dtcCards(){
     if (P.newyear){ const r = nextHijri(1,1); if (r) out.push({ days:r.days, g:'g1', ic:'star', lbl:'Islamic New Year '+r.year, big: r.days ? daysBig(r.days) : 'Happy New Year', msg:!r.days, t: longDate(r.date)+est }); }
     if (P.maulid){ const r = nextHijri(3,12); if (r) out.push({ days:r.days, g:'g4', ic:'star', lbl:'Maulidur Rasul', big: r.days ? daysBig(r.days) : 'Maulidur Rasul', msg:!r.days, t: longDate(r.date)+est }); }
   }
+  if (P.payday){ const p = nextPayday(), n = Math.round((p - midnight(new Date()))/86400000);
+    out.push({ days:n, g:'g3', ic:'wallet', lbl:'Payday', big: n ? daysBig(n) : 'Payday · Alhamdulillah', msg:!n, t: n ? longDate(p) : 'Remember: sadaqah first' }); }
   if (P.personal){
     let R = []; try{ R = rems && rems.length ? rems : []; }catch(e){} if (!R.length) R = BEDB.cached('reminders') || [];
     const t0 = midnight(new Date());
@@ -2079,7 +2425,7 @@ function route(){
   const main = ['','prayer','journal','vision'];
   $$('#bnav [data-nav]').forEach(b => b.classList.toggle('on', b.dataset.nav===section));
   $('#navMore').classList.toggle('on', !main.includes(section));
-  if (section){ renderSection(); window.scrollTo(0,0); if (section==='prayer') loadBoard(); if (section==='vision') loadVision(); if (section==='calendar') loadCalendar(); if (section==='quotes'){ if (!quotesLoaded && !quotes.length) quotes = cachedQuotes(); renderQuotesPage(); loadBoard(); } if (section==='planner'){ renderPlanner(); requestAnimationFrame(scrollPlanner); loadPlans(); } }
+  if (section){ renderSection(); window.scrollTo(0,0); if (section==='prayer') loadBoard(); if (section==='vision') loadVision(); if (section==='calendar') loadCalendar(); if (section==='quotes'){ if (!quotesLoaded && !quotes.length) quotes = cachedQuotes(); renderQuotesPage(); loadBoard(); } if (section==='finance'){ loadFinance(fStart || periodStart(todayStr())); } if (section==='planner'){ renderPlanner(); requestAnimationFrame(scrollPlanner); loadPlans(); } }
   else { saveNow(); renderTiles(); renderBoardCard(); }
 }
 window.addEventListener('hashchange', route);
@@ -3027,6 +3373,7 @@ async function showApp(){
   loadPrayerTimes();
   applyCards();
   renderBoardCard(); loadBoard(); loadRemsQuiet(); renderToday(); loadPlans();
+  renderFinTile(); BEDB.getFinance(periodStart(todayStr()), periodEnd(periodStart(todayStr()))).then(f => { f.start = periodStart(todayStr()); try{ localStorage.setItem('be_fin_now', JSON.stringify(f)); localStorage.setItem('be_fin_settings', JSON.stringify(f.settings||{})); }catch(e){} renderFinTile(); renderDays(true); }).catch(()=>{});
   vItems = BEDB.cached('vision'); vSummary(); loadVision();
   route();
   loadDay(todayStr(), true);
