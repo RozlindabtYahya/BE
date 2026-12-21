@@ -106,6 +106,12 @@
         try { localStorage.setItem('be_board', JSON.stringify(list.map(b => Object.assign({}, b, { Thumb: '' })))); } catch (e2) {}
       }
     },
+    /** Plan My Day */
+    async getPlans() { const l = await call('getPlans'); this.cacheList('plans', l); return l; },
+    savePlan(item) { return call('savePlan', { item: item }); },
+    deletePlan(id) { return call('deletePlan', { id: id }); },
+    donePlan(id, date, done) { return call('donePlan', { id: id, date: date, done: !!done }); },
+
     async getBoard() { const b = await call('getBoard'); this.cacheBoard(b); return b; },
     saveBoard(item) { return call('saveBoard', { item: item }); },
     deleteBoard(id) { return call('deleteBoard', { id: id }); },
