@@ -106,6 +106,16 @@
         try { localStorage.setItem('be_board', JSON.stringify(list.map(b => Object.assign({}, b, { Thumb: '' })))); } catch (e2) {}
       }
     },
+    /** Finance */
+    async getFinance(from, to) { const f = await call('getFinance', { from: from, to: to }); return f; },
+    saveFinTx(item) { return call('saveFinTx', { item: item }); },
+    deleteFinTx(id) { return call('deleteFinTx', { id: id }); },
+    saveFinCat(item) { return call('saveFinCat', { item: item }); },
+    deleteFinCat(id) { return call('deleteFinCat', { id: id }); },
+    saveFund(item) { return call('saveFund', { item: item }); },
+    deleteFund(id) { return call('deleteFund', { id: id }); },
+    saveFinSettings(settings) { return call('saveFinSettings', { settings: settings }); },
+
     /** Plan My Day */
     async getPlans() { const l = await call('getPlans'); this.cacheList('plans', l); return l; },
     savePlan(item) { return call('savePlan', { item: item }); },
