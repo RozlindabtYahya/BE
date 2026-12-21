@@ -640,7 +640,7 @@
   .dc .big small{font-size:14px;font-weight:600;margin-left:5px;letter-spacing:0}
   .dc .big.msg{font-size:24px}
   .dc .t{font-size:12.5px;color:#5e5a60;margin-top:3px}
-  .dc .t2{font-size:11.5px;color:#6f6a70;margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.6)}
+  .dc .dsub{font-size:11.5px;color:#6f6a70;margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.6)}
   .dc .ic{position:absolute;right:14px;top:14px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.6);display:grid;place-items:center;color:#4f7f7e}
   .dc .ic svg{width:22px;height:22px}
   .dc.g2 .ic,.dc.g4 .ic{color:#b05f77}
@@ -660,6 +660,38 @@
   .dtcopts button i{width:42px;height:24px;border-radius:99px;background:#e6dde1;position:relative;transition:.2s;flex:none}
   .dtcopts button i::after{content:'';position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.15)}
   .dtcopts button.on i{background:var(--pk)}.dtcopts button.on i::after{left:21px}
+  /* Days to Come sparkle */
+  .dc>.lbl,.dc>.big,.dc>.t,.dc>.dsub,.dc>b,.dc>em,.dc>.pdots{position:relative;z-index:2}
+  .dc .ic{z-index:2}
+  .est{background:none;padding:0;margin-left:4px;font-style:italic;font-weight:500;font-size:11px;color:inherit;opacity:.75;border-radius:0}
+  /* Beautiful Quotes on Home */
+  .qg{cursor:pointer}
+  .qhead{display:flex;justify-content:space-between;align-items:center}
+  .qopen{font-size:12px;font-weight:600;color:#4f7f7e}
+  .qcar{display:flex;align-items:center;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:8px -4px 0;gap:8px}
+  .qcar::-webkit-scrollbar{display:none}
+  .qs{flex:0 0 100%;scroll-snap-align:start;padding:4px}
+  .qs .qq{font-family:var(--serif),Georgia,serif;font-size:19px;line-height:1.45;color:#2f3436;font-style:italic;position:relative;padding-top:18px;white-space:pre-line;
+    display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden}
+  .qs .qq::before{content:'\201C';position:absolute;left:-2px;top:-16px;font-family:Georgia,serif;font-size:56px;color:#fff;font-style:normal;line-height:1;text-shadow:0 2px 8px rgba(80,120,120,.25)}
+  .qs .qb{font-size:12px;color:#4f5357;margin-top:10px;font-weight:600}
+  .qs img{display:block;width:100%;max-height:260px;object-fit:contain;border-radius:14px;background:rgba(255,255,255,.4)}
+  .qs .qempty{font-size:14px;color:#3f4347;line-height:1.5}
+  .qdots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+  .qdots:empty{display:none}
+  .qdots i{width:6px;height:6px;border-radius:9px;background:rgba(255,255,255,.7);transition:.25s}.qdots i.on{width:18px;background:#fff}
+  /* Quotes page */
+  .qadd{display:flex;gap:8px;margin:14px 0 6px}.qadd .btn{flex:1}
+  .qfilt{margin-top:16px}
+  .qgrid{columns:2;column-gap:10px;margin-top:12px}
+  .qi{break-inside:avoid;display:block;width:100%;margin:0 0 10px;border-radius:16px;overflow:hidden;text-align:left;position:relative;
+    background:linear-gradient(135deg,#e3eeee,#f1eef0 55%,#fbe6ec);border:1px solid #f1e6ea}
+  .qi img{display:block;width:100%}
+  .qi .qt{padding:14px 12px 12px;font-family:var(--serif),Georgia,serif;font-style:italic;font-size:14px;line-height:1.45;color:#2f3436;white-space:pre-line;
+    display:-webkit-box;-webkit-line-clamp:9;-webkit-box-orient:vertical;overflow:hidden}
+  .qi .qa{padding:0 12px 12px;font-size:11px;color:#6f6a70;font-weight:600}
+  .qi .qfav{position:absolute;right:8px;top:8px;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;color:var(--pk);font-size:12px}
+  .qimgbox{margin-bottom:10px}.qimgbox img{display:block;width:100%;max-height:300px;object-fit:contain;border-radius:14px;background:#f6f1f3;margin-bottom:8px}
   /* More sheet */
   .mlist{display:flex;flex-direction:column;gap:4px;margin-top:6px}
   .mitem{display:flex;align-items:center;gap:14px;padding:12px 6px;border-radius:14px;text-align:left}
@@ -722,13 +754,10 @@
       <div class="ddots" id="dDots"></div>
     </div>
 
-    <div class="hcard qg" id="tLight">
-      <div class="lbl" id="tlLabel">Beautiful Quotes</div>
-      <div class="lar" id="tlAr" dir="rtl" lang="ar"></div>
-      <div class="lrm" id="tlRumi"></div>
-      <div class="lmn" id="tlMean"></div>
-      <div class="lsrc" id="tlSrc"></div>
-      <div class="lbtns" id="tlBtns"></div>
+    <div class="hcard qg" id="tLight" role="button" tabindex="0" aria-label="Open Beautiful Quotes">
+      <div class="qhead"><div class="lbl">Beautiful Quotes</div><span class="qopen">Open ›</span></div>
+      <div class="qcar" id="qCar"></div>
+      <div class="qdots" id="qDots"></div>
     </div>
 
     <button class="hcard hpb" data-go="prayer" aria-label="Open My Prayer Board">
@@ -782,6 +811,23 @@
     </div>
   </div>
   <div class="status" id="status"></div>
+
+  <!-- BEAUTIFUL QUOTES -->
+  <section class="card" data-sec="quotes">
+    <h2>My quote scrapbook <small id="qCount"></small></h2>
+    <div class="sub">Quotes you love, from Instagram, books and anywhere. They take turns on Home.</div>
+    <div class="qadd">
+      <button class="btn pink" id="qAddText">Write a quote</button>
+      <button class="btn line" id="qAddImg">Add a screenshot</button>
+      <input type="file" id="qImgFile" accept="image/*" hidden>
+    </div>
+    <label class="lbl">Quotes on Home each day</label>
+    <div class="chips" id="qPer"><button class="chip" data-qn="1">1</button><button class="chip" data-qn="2">2</button><button class="chip" data-qn="3">3</button></div>
+    <label class="lbl">Change them after Maghrib</label>
+    <div class="chips" id="qTwice"><button class="chip" data-qt="1">Yes, morning and evening</button><button class="chip" data-qt="0">No, once a day</button></div>
+    <div class="chips qfilt" id="qFilt"><button class="chip" data-qf="All">All</button><button class="chip" data-qf="Fav">Favourites</button><button class="chip" data-qf="Img">Pictures</button><button class="chip" data-qf="Txt">Words</button></div>
+    <div class="qgrid" id="qGrid"></div>
+  </section>
 
   <!-- TO DO -->
   <section class="card" data-sec="todo">
@@ -1049,6 +1095,25 @@
   </div>
 </div>
 
+<!-- =============== QUOTE SHEET =============== -->
+<div class="veil hidden" id="qVeil">
+  <div class="sheet">
+    <div class="grab"></div>
+    <h3 id="qTitle">Add a quote</h3>
+    <div class="qimgbox hidden" id="qImgBox"><img id="qImgPrev" alt=""><button class="btn line" id="qImgRemove">Remove picture</button></div>
+    <button class="btn line hidden" id="qImgPick" style="margin-bottom:10px">Add a screenshot</button>
+    <label class="lbl">Quote</label>
+    <textarea class="field" id="qText" rows="4" maxlength="2000" placeholder="Type or paste the quote…"></textarea>
+    <label class="lbl">By (optional)</label>
+    <input class="field" id="qBy" maxlength="200" placeholder="e.g. Imam Al-Ghazali, or @account">
+    <label class="lbl">Link (optional)</label>
+    <input class="field" id="qLink" maxlength="500" placeholder="Paste the Instagram post link" inputmode="url">
+    <div class="chips" style="margin-top:12px"><button class="chip" id="qFav">Favourite</button></div>
+    <button class="btn dark" id="qSave" style="margin-top:16px">Save</button>
+    <button class="btn line hidden" id="qDel" style="margin-top:8px">Delete</button>
+  </div>
+</div>
+
 <!-- =============== DAYS TO COME SETTINGS =============== -->
 <div class="veil hidden" id="dtcVeil">
   <div class="sheet">
@@ -1121,7 +1186,7 @@ const DAY_FIELDS = ['Subuh','Zohor','Asar','Maghrib','Isyak','Tahajud','Dhuha','
   'QuranPages','AlKahfi','Movement','MoveMinutes','Mood','Stress','Gratitude1','Gratitude2','Gratitude3','Note'];
 const FARDHU = ['Subuh','Zohor','Asar','Maghrib','Isyak'];
 const SUNAT = ['Tahajud','Dhuha','Hajat','Istikharah'];
-const SECTIONS = { todo:'To Do', prayer:'Prayer', journal:'Journal', menu:'Menu', fitness:'Fitness', finance:'Finance', vision:'Vision Board', calendar:'Calendar' };
+const SECTIONS = { quotes:'Beautiful Quotes', todo:'To Do', prayer:'Prayer', journal:'Journal', menu:'Menu', fitness:'Fitness', finance:'Finance', vision:'Vision Board', calendar:'Calendar' };
 const ICON_PLATE = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/></svg>';
 const MOODS = {1:'Sad',2:'Low',3:'Okay',4:'Good',5:'Happy'};
 
@@ -1254,9 +1319,130 @@ function renderPrayerSky(){
   // the five circles fill in by themselves once each waktu has begun
   const dots = $('#pDots'); dots.innerHTML = '';
   PRAYERS.forEach((p,i) => { const d = el('i', i < passed ? 'd' : (T && i===passed && passed<5 ? 'n' : ''), p[0]); d.title = p; dots.appendChild(d); });
-  renderLight(waktu);
+  renderQuotesHome();
   renderDays();
 }
+
+/* ---------- Beautiful Quotes: a scrapbook that takes turns on Home ---------- */
+let quotes = [], qFilter = 'All', qEditing = null, qPhoto = '', qThumb = '', qRemove = false, qFavSel = false;
+function qPrefs(){ let p = {}; try{ p = JSON.parse(localStorage.getItem('be_quotes')||'{}'); }catch(e){} return { per: Number(p.per)||1, twice: p.twice!==false }; }
+function setQPrefs(o){ localStorage.setItem('be_quotes', JSON.stringify(Object.assign(qPrefs(), o))); }
+function cachedQuotes(){ const q = BEDB.cached('quotes'); return Array.isArray(q) ? q : []; }
+function isEvening(){ const T = todayTimes(), now = new Date(), nm = now.getHours()*60+now.getMinutes(); const mg = T ? toMin(T.Maghrib) : null; return nm >= (mg ?? 19*60); }
+function qOrder(list){ const r = seeded(4242); return list.slice().sort((a,b) => String(a.ID).localeCompare(String(b.ID))).map(q => [r(), q]).sort((a,b) => a[0]-b[0]).map(x => x[1]); }
+function todaysQuotes(){
+  const L = (quotes.length ? quotes : cachedQuotes()).filter(q => String(q.Meaning||'').trim() || q.Thumb);
+  if (!L.length) return [];
+  const P = qPrefs(), per = Math.min(P.per, L.length);
+  const dayN = Math.floor((midnight(new Date()) - new Date(2026,0,1)) / 86400000);
+  const slot = P.twice ? dayN*2 + (isEvening() ? 1 : 0) : dayN;
+  const O = qOrder(L), out = [];
+  for (let k=0;k<per;k++) out.push(O[(slot*per + k) % O.length]);
+  return out;
+}
+let qHomeKey = '';
+function renderQuotesHome(force){
+  const car = $('#qCar'); if (!car) return;
+  const list = todaysQuotes(), key = JSON.stringify(list.map(q => q.ID + (q.UpdatedAt||''))) + qPrefs().per;
+  if (!force && key===qHomeKey && car.children.length) return; qHomeKey = key;
+  car.innerHTML = '';
+  if (!list.length){
+    const s = el('div','qs'); s.innerHTML = '<div class="qq">Kun fa yakun · Be, and it is.</div><div class="qb">Ya-Sin 36:82</div><div class="qempty" style="margin-top:12px">Tap here to start your quote scrapbook.</div>';
+    car.appendChild(s);
+  }
+  list.forEach(q => {
+    const s = el('div','qs');
+    if (q.Thumb){ const img = el('img'); img.alt = q.Meaning || 'Quote'; img.src = (q.PhotoId && PHOTO_CACHE[q.PhotoId]) || q.Thumb; s.appendChild(img);
+      if (q.PhotoId && !PHOTO_CACHE[q.PhotoId]) BEDB.getPhoto(q.PhotoId).then(src => { PHOTO_CACHE[q.PhotoId] = src; img.src = src; }).catch(()=>{}); }
+    else s.appendChild(el('div','qq', q.Meaning));
+    if (q.Source) s.appendChild(el('div','qb', '— ' + q.Source));
+    car.appendChild(s);
+  });
+  const dots = $('#qDots'); dots.innerHTML = '';
+  if (car.children.length > 1) [...car.children].forEach((_,i) => dots.appendChild(el('i', i===0 ? 'on' : '')));
+  car.scrollLeft = 0;
+}
+$('#qCar').addEventListener('scroll', () => { const c = $('#qCar'); const i = Math.round(c.scrollLeft / (c.clientWidth + 8)); $$('#qDots i').forEach((d,k) => d.classList.toggle('on', k===i)); }, { passive:true });
+$('#tLight').onclick = e => { if (e.target.closest('#qCar') && $('#qCar').children.length > 1 && Math.abs($('#qCar').scrollLeft % ($('#qCar').clientWidth+8)) > 4) return; location.hash = 'quotes'; };
+function splitBoard(all){
+  all = all || [];
+  quotes = all.filter(b => b.Type==='Quote');
+  BEDB.cacheList('quotes', quotes);
+  return all.filter(b => b.Type!=='Quote');
+}
+function renderQuotesPage(){
+  const P = qPrefs();
+  setChips('#qPer','data-qn',String(P.per)); setChips('#qTwice','data-qt',P.twice ? '1' : '0'); setChips('#qFilt','data-qf',qFilter);
+  const L = (quotes.length ? quotes : cachedQuotes());
+  $('#qCount').textContent = L.length ? L.length + (L.length===1 ? ' quote' : ' quotes') : '';
+  const show = L.filter(q => qFilter==='All' || (qFilter==='Fav' && q.Fav) || (qFilter==='Img' && q.Thumb) || (qFilter==='Txt' && !q.Thumb));
+  const g = $('#qGrid'); g.innerHTML = '';
+  if (!show.length){ g.innerHTML = '<div class="empty">' + (L.length ? 'Nothing here yet.' : 'Your scrapbook is empty. Save the first quote that touches your heart.') + '</div>'; return; }
+  show.forEach(q => {
+    const b = el('button','qi');
+    if (q.Thumb){ const img = el('img'); img.src = q.Thumb; img.alt = q.Meaning || 'Quote'; b.appendChild(img); if (q.Meaning) b.appendChild(el('div','qt', q.Meaning)); }
+    else b.appendChild(el('div','qt', q.Meaning));
+    if (q.Source) b.appendChild(el('div','qa', '— ' + q.Source));
+    if (q.Fav) b.appendChild(el('span','qfav','♥'));
+    b.onclick = () => openQuote(q);
+    g.appendChild(b);
+  });
+}
+$$('#qPer [data-qn]').forEach(c => c.onclick = () => { setQPrefs({ per: Number(c.dataset.qn) }); renderQuotesPage(); renderQuotesHome(true); });
+$$('#qTwice [data-qt]').forEach(c => c.onclick = () => { setQPrefs({ twice: c.dataset.qt==='1' }); renderQuotesPage(); renderQuotesHome(true); });
+$$('#qFilt [data-qf]').forEach(c => c.onclick = () => { qFilter = c.dataset.qf; renderQuotesPage(); });
+function qShowImg(src){ $('#qImgBox').classList.toggle('hidden', !src); $('#qImgPick').classList.toggle('hidden', !!src); if (src) $('#qImgPrev').src = src; }
+function openQuote(q, pick){
+  qEditing = q || null; qPhoto = ''; qThumb = ''; qRemove = false; qFavSel = !!(q && q.Fav);
+  $('#qTitle').textContent = q ? 'Edit quote' : 'Add a quote';
+  $('#qText').value = q ? (q.Meaning||'') : ''; $('#qBy').value = q ? (q.Source||'') : ''; $('#qLink').value = q ? (q.Link||'') : '';
+  $('#qFav').classList.toggle('on', qFavSel);
+  $('#qDel').classList.toggle('hidden', !q); $('#qDel').dataset.c = ''; $('#qDel').textContent = 'Delete';
+  qShowImg(q && q.Thumb ? ((q.PhotoId && PHOTO_CACHE[q.PhotoId]) || q.Thumb) : '');
+  if (q && q.PhotoId && !PHOTO_CACHE[q.PhotoId]) BEDB.getPhoto(q.PhotoId).then(src => { PHOTO_CACHE[q.PhotoId] = src; if (qEditing===q && !qRemove) $('#qImgPrev').src = src; }).catch(()=>{});
+  $('#qVeil').classList.remove('hidden');
+  if (pick) $('#qImgFile').click();
+}
+$('#qAddText').onclick = () => openQuote(null);
+$('#qAddImg').onclick = () => openQuote(null, true);
+$('#qImgPick').onclick = () => $('#qImgFile').click();
+$('#qImgFile').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try{ qPhoto = await resizeImage(f, 1400, 0.85); qThumb = await resizeImage(f, 340, 0.62); if (qThumb.length > 44000) qThumb = await resizeImage(f, 260, 0.55); qRemove = false; qShowImg(qPhoto); }
+  catch(err){ toast('Could not read that picture'); }
+};
+$('#qImgRemove').onclick = () => { qPhoto = ''; qThumb = ''; qRemove = true; qShowImg(''); };
+$('#qFav').onclick = () => { qFavSel = !qFavSel; $('#qFav').classList.toggle('on', qFavSel); };
+$('#qVeil').onclick = e => { if (e.target.id==='qVeil') $('#qVeil').classList.add('hidden'); };
+$('#qSave').onclick = async () => {
+  const text = $('#qText').value.trim(), by = $('#qBy').value.trim(); let link = $('#qLink').value.trim();
+  if (link && !/^https?:\/\//i.test(link)) link = 'https://' + link;
+  const hasImg = qPhoto || (qEditing && qEditing.Thumb && !qRemove);
+  if (!text && !hasImg){ toast('Write the quote or add a screenshot first'); return; }
+  const item = { Type:'Quote', Meaning:text, Source:by, Link:link, Fav:qFavSel, Status:'' };
+  if (qEditing) item.ID = qEditing.ID;
+  if (qPhoto){ item.photo = qPhoto; item.thumb = qThumb; }
+  if (qRemove && !qPhoto) item.removePhoto = true;
+  const btn = $('#qSave'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Saving';
+  try{
+    const saved = await BEDB.saveBoard(item);
+    if (saved.PhotoId && qPhoto) PHOTO_CACHE[saved.PhotoId] = qPhoto;
+    const i = quotes.findIndex(q => q.ID===saved.ID);
+    if (i>=0) quotes[i] = saved; else { if (!quotes.length) quotes = cachedQuotes(); quotes.unshift(saved); }
+    BEDB.cacheList('quotes', quotes); renderQuotesPage(); renderQuotesHome(true);
+    $('#qVeil').classList.add('hidden'); toast('Saved to your scrapbook');
+  }catch(e){ toast(friendlyError(e), 4000); }
+  finally{ btn.disabled = false; btn.textContent = 'Save'; }
+};
+$('#qDel').onclick = async () => {
+  if (!qEditing) return; const btn = $('#qDel');
+  if (btn.dataset.c!=='1'){ btn.dataset.c='1'; btn.textContent='Tap again to delete'; setTimeout(()=>{ btn.dataset.c=''; btn.textContent='Delete'; },3000); return; }
+  btn.disabled = true;
+  try{ await BEDB.deleteBoard(qEditing.ID); quotes = quotes.filter(q => q.ID!==qEditing.ID); BEDB.cacheList('quotes', quotes);
+       renderQuotesPage(); renderQuotesHome(true); $('#qVeil').classList.add('hidden'); toast('Deleted'); }
+  catch(e){ toast(friendlyError(e)); }
+  finally{ btn.disabled = false; }
+};
 
 /* ---------- Days to Come: countdowns in a carousel ---------- */
 const DTC_OPTS = [
@@ -1323,12 +1509,14 @@ function renderDays(force){
   cards.forEach(c => {
     const b = el('div', 'dc '+c.g);
     b.innerHTML = '<div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+DTC_ICON[c.ic]+'</svg></div>'
-      + '<div class="lbl"></div><div class="big'+(c.msg?' msg':'')+'">'+c.big+'</div><div class="t">'+c.t+'</div>' + (c.t2 ? '<div class="t2">'+c.t2+'</div>' : '');
+      + '<div class="lbl"></div><div class="big'+(c.msg?' msg':'')+'">'+c.big+'</div><div class="t">'+c.t+'</div>' + (c.t2 ? '<div class="dsub">'+c.t2+'</div>' : '');
     b.querySelector('.lbl').textContent = c.lbl;
     car.appendChild(b);
+    glitterFx(b, { seed: 31 + car.children.length, sparks: 6, dust: 12, y0: 52, y1: 94, anyX: true });
   });
   const dots = $('#dDots'); dots.innerHTML = '';
   $$('#dCar .dc').forEach((_,i) => dots.appendChild(el('i', i===0 ? 'on' : '')));
+  const np = car.querySelector('.dnp'); if (np && !np.querySelector('.bfx')) glitterFx(np, { seed: 5, sparks: 5, dust: 0, y0: 30, y1: 92, gold: true, anyX: true });
   car.scrollLeft = 0;
 }
 function dtcIndex(){ const car = $('#dCar'), cs = $$('#dCar .dc'); if (!cs.length) return 0; const w = cs[0].offsetWidth + 10; return Math.round(car.scrollLeft / w); }
@@ -1367,7 +1555,7 @@ const LIGHT_DEFAULT = {
 const LIGHT_SLOT = { Subuh:'morning', Zohor:'memorise', Asar:'memorise', Maghrib:'evening', Isyak:'gratitude' };
 const LIGHT_TITLE = { morning:"Beautiful Quotes · Morning", memorise:"Beautiful Quotes · Memorising this week",
                       evening:"Beautiful Quotes · Evening", gratitude:"Beautiful Quotes · Before you rest" };
-function boardForLight(){ return (typeof board!=='undefined' && board.length) ? board : BEDB.cachedBoard(); }
+function boardForLight(){ return ((typeof board!=='undefined' && board.length) ? board : BEDB.cachedBoard()).filter(b => b.Type!=='Quote'); }
 function pickLight(slot){
   const B = boardForLight().filter(b => String(b.Arabic||b.Meaning||'').trim());
   const dayN = Math.floor(Date.now()/86400000);
@@ -1429,9 +1617,10 @@ function glitterFx(host, opt){
   const put = (cls, x, y, css) => { const e = el(cls==='gl'||cls==='gl g' ? 'b' : 'i', cls); e.style.left = x+'%'; e.style.top = y+'%'; Object.assign(e.style, css||{}); fx.appendChild(e); return e; };
   (opt.lamps||[]).forEach((p,i) => put('lg', p[0], p[1], { animationDelay:(-i*.37)+'s' }));
   (opt.stars||[]).forEach((p,i) => { const sz = 10 + Math.round(r()*6); const g = put(i%3===0 ? 'gl g' : 'gl', p[0]+(r()-.5)*3, p[1]-2-r()*3, { width:sz+'px', height:sz+'px', animationDelay:(-r()*2.4)+'s' }); g.innerHTML = SPARK_SVG; });
-  for (let i=0;i<(opt.sparks||0);i++){ const sz = 8 + Math.round(r()*4); const x = r()<.5 ? 3+r()*27 : 60+r()*37;
-    const g = put(i%2 ? 'gl g' : 'gl', x, 8+r()*84, { width:sz+'px', height:sz+'px', animationDelay:(-r()*2.4)+'s' }); g.innerHTML = SPARK_SVG; }
-  for (let i=0;i<(opt.dust||0);i++){ const x = opt.dustRight && r()<.7 ? 40+r()*59 : r()*100; put('du', x, (opt.dustTop||4)+r()*(96-(opt.dustTop||4)), { animationDelay:(-r()*3)+'s' }); }
+  const y0 = opt.y0 ?? 8, y1 = opt.y1 ?? 92;
+  for (let i=0;i<(opt.sparks||0);i++){ const sz = 8 + Math.round(r()*4); const x = opt.anyX ? 4+r()*92 : (r()<.5 ? 3+r()*27 : 60+r()*37);
+    const g = put(opt.gold || i%2 ? 'gl g' : 'gl', x, y0+r()*(y1-y0), { width:sz+'px', height:sz+'px', animationDelay:(-r()*2.4)+'s' }); g.innerHTML = SPARK_SVG; }
+  for (let i=0;i<(opt.dust||0);i++){ const x = opt.dustRight && r()<.7 ? 40+r()*59 : r()*100; const dt = opt.dustTop ?? opt.y0 ?? 4; put('du', x, dt+r()*(96-dt), { animationDelay:(-r()*3)+'s' }); }
   host.prepend(fx);
 }
 function applyCards(){
@@ -1577,7 +1766,7 @@ function route(){
   const main = ['','prayer','journal','vision'];
   $$('#bnav [data-nav]').forEach(b => b.classList.toggle('on', b.dataset.nav===section));
   $('#navMore').classList.toggle('on', !main.includes(section));
-  if (section){ renderSection(); window.scrollTo(0,0); if (section==='prayer') loadBoard(); if (section==='vision') loadVision(); if (section==='calendar') loadCalendar(); }
+  if (section){ renderSection(); window.scrollTo(0,0); if (section==='prayer') loadBoard(); if (section==='vision') loadVision(); if (section==='calendar') loadCalendar(); if (section==='quotes'){ if (!quotes.length) quotes = cachedQuotes(); renderQuotesPage(); loadBoard(); } }
   else { saveNow(); renderTiles(); renderBoardCard(); }
 }
 window.addEventListener('hashchange', route);
@@ -1601,7 +1790,7 @@ function renderSection(){
   $('#nextDay').disabled = isToday(current);
   $$('[data-sec]').forEach(c => c.classList.toggle('hidden', c.dataset.sec!==section));
   $('#kahfiCard').classList.toggle('hidden', !(section==='prayer' && isFriday(current)));
-  const noDates = section==='finance' || section==='vision' || section==='calendar' || section==='todo';
+  const noDates = section==='finance' || section==='vision' || section==='calendar' || section==='todo' || section==='quotes';
   $('.daynav').style.visibility = noDates ? 'hidden' : 'visible';
 
   $$('[data-bool]').forEach(b => b.classList.toggle('on', !!day[b.dataset.bool]));
@@ -1662,14 +1851,14 @@ function el(tag, cls, txt){ const e = document.createElement(tag); if (cls) e.cl
 function fmtDay(s){ const d = new Date(String(s).replace(' ','T')); return isNaN(d) ? '' : d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}); }
 
 async function loadBoard(){
-  if (!boardLoaded && !board.length){ board = BEDB.cachedBoard().map(b => Object.assign(b,{Status:normStatus(b.Status)})); renderBoard(); }
-  try{ board = (await BEDB.getBoard()).map(b => Object.assign(b,{Status:normStatus(b.Status)})); boardLoaded = true; renderBoard(); }
+  if (!boardLoaded && !board.length){ board = BEDB.cachedBoard().filter(b => b.Type!=='Quote').map(b => Object.assign(b,{Status:normStatus(b.Status)})); renderBoard(); }
+  try{ board = splitBoard(await BEDB.getBoard()).map(b => Object.assign(b,{Status:normStatus(b.Status)})); boardLoaded = true; renderBoard(); renderQuotesHome(true); if (section==='quotes') renderQuotesPage(); }
   catch(e){ if (!board.length && section==='prayer') toast(friendlyError(e)); }
 }
 
 function renderBoardCard(){
   if (!$('#pbAr')) return;
-  const B = (board.length ? board : BEDB.cachedBoard()).filter(Boolean);
+  const B = (board.length ? board : BEDB.cachedBoard()).filter(b => b && b.Type!=='Quote');
   const T = B.filter(b => String(b.Arabic||b.Meaning||'').trim());
   const favs = T.filter(b => b.Fav), pool = favs.length ? favs : T;
   const mem = B.filter(b => normStatus(b.Status)==='Memorising').length;
