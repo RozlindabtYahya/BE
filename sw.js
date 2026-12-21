@@ -1,6 +1,6 @@
 /* BE. service worker — makes BE open fast and work as an installed app.
    When you update index.html or db.js, change the version below (v1 → v2). */
-const CACHE = 'be-v40';
+const CACHE = 'be-v41';
 const SHELL = ['./', 'index.html', 'db.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'bg-night.jpg', 'vision-pics.js', 'card-pics.js', 'bg-subuh.jpeg', 'bg-zohor.jpeg', 'bg-asar.jpeg', 'bg-magrib.jpeg', 'bg-isyak.jpeg', 'card-journal.jpg', 'card-fitness.jpg', 'card-menu.jpg', 'card-finance.jpg'];
 
 self.addEventListener('install', e => {
@@ -22,11 +22,11 @@ self.addEventListener('fetch', e => {
   // App files: try the internet first (so updates show), fall back to the saved copy when offline
   if (url.origin === location.origin) {
     e.respondWith(
-      fetch(req).then(res => {
+      fetch(req, { cache: 'no-cache' }).then(res => {
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put(req, copy));
         return res;
-      }).catch(() => caches.match(req).then(r => r || caches.match('index.html')))
+      }).catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match('index.html')))
     );
     return;
   }
