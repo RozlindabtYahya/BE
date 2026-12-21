@@ -825,6 +825,14 @@
   .fitem.paid .v{color:#3f8a7a}
   .fdot{width:7px;height:7px;border-radius:50%;flex:none}
   .fxsub{width:100%;margin-top:6px}
+  .fxall{border-style:dashed!important;color:#3f706f}
+  .fxmulti{width:100%;margin-top:10px;border:1px solid #f1e6ea;border-radius:16px;padding:6px 12px}
+  .fxm{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #f5eff1}.fxm:first-child{border-top:none}
+  .fxm .n{flex:1;font-size:13.5px;font-weight:600}.fxm .rm{font-size:12px;color:#8c8389;font-weight:700}
+  .fxm .field{width:96px;margin:0;padding:8px 10px;text-align:right}
+  .famt.multi input{color:#3f706f}
+  .famt.multi::after{content:'total';font-size:12px;color:#8c8389;font-weight:600;align-self:center}
+  .fpaymany{display:block;margin:8px 0 2px;font-size:12px;font-weight:700;color:var(--pk)}
   .fbrow{display:flex;gap:8px;align-items:center;margin-bottom:8px}
   .fbrow .field{margin:0}.fbrow .n{flex:1.4}.fbrow .p{flex:1}
   .fbrow button{width:34px;height:34px;border-radius:50%;color:#b3a6aa;font-size:18px;flex:none}
@@ -1389,7 +1397,7 @@
     <div class="mlist">
 <button class="mitem" data-more="menu"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="3.5"/></svg></span><span><b>Meals</b><small>Photos, notes and calories</small></span></button><button class="mitem" data-more="fitness"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10z"/></svg></span><span><b>Wellness</b><small>Movement, mood and stress</small></span></button><button class="mitem" data-more="finance"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg></span><span><b>Finance</b><small>Budget, sadaqah and funds</small></span></button><button class="mitem" data-more="planner"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Plan My Day</b><small>Your day, around your prayers</small></span></button><button class="mitem" data-more="calendar"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>Calendar</b><small>Reminders and special days</small></span></button><button class="mitem" data-more="todo"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7h11M9 12h11M9 17h11"/><path d="M3.5 7l1 1 2-2M3.5 12l1 1 2-2"/></svg></span><span><b>To Do</b><small>One at a time</small></span></button><button class="mitem" data-more="settings"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span><span><b>Settings</b><small>Name, prayer zone, motion</small></span></button>
     </div>
-    <div class="bever">BE. version 3.6 · be-v46</div>
+    <div class="bever">BE. version 3.7 · be-v47</div>
   </div>
 </div>
 
@@ -1581,7 +1589,7 @@ function renderPrayerSky(){
 }
 
 /* ---------- Finance: payday-to-payday budget, sadaqah, funds ---------- */
-let fxParent = '', fin = null, fStart = '', fxKind = 'spent', fxCat = '', fxFund = '', fxEditing = null, ffEditing = null, fbRows = [], fbRemoved = [];
+let fxSel = [], fxAmts = {}, fxParent = '', fin = null, fStart = '', fxKind = 'spent', fxCat = '', fxFund = '', fxEditing = null, ffEditing = null, fbRows = [], fbRemoved = [];
 const FCOL = [['#e3efee','#4f8584','#8bb7b6'],['#fdeedd','#c98a3e','#e3a95c'],['#e7e8f6','#6a6fb0','#9196d1'],['#fde4ea','#d9708b','#e8879f'],
               ['#f1eef0','#7d7479','#b9b0b5'],['#e3f1ea','#4f9a78','#7cbf9e'],['#fbf3e6','#b08a5a','#c9a35d']];
 const FUNDBG = ['linear-gradient(135deg,#e3efee,#f4f7f7)','linear-gradient(135deg,#fde9ee,#f8f2f4)','linear-gradient(135deg,#eeeaf3,#f7f5f9)','linear-gradient(135deg,#fbf3e6,#fdfaf4)'];
@@ -1676,6 +1684,10 @@ function renderFinance(){
         it.onclick = () => { openTx(null, 'spent'); fxParent = c.Name; fxCat = x.Name; if (p2 && !s2) $('#fxAmt').value = String(p2); $('#fxNote').value = ''; fxRender(); };
         box.appendChild(it);
       });
+      const unpaidN = c.items.filter(x => !(num(x.Planned) > 0 && (T.byCat[x.Name]||0) >= num(x.Planned)));
+      if (unpaidN.length >= 2){ const pb = el('button','fpaymany','Pay several at once (' + unpaidN.length + ' unpaid) ›');
+        pb.onclick = () => { openTx(null,'spent'); fxParent = c.Name; fxSel = unpaidN.map(x => x.Name); unpaidN.forEach(x => { fxAmts[x.Name] = num(x.Planned) ? String(num(x.Planned)) : ''; }); fxCat = ''; fxRender(); };
+        box.appendChild(pb); }
       cb.appendChild(box);
       r.onclick = () => { if (fOpen.has(c.Name)) fOpen.delete(c.Name); else fOpen.add(c.Name); box.classList.toggle('hidden'); r.classList.toggle('open'); };
     }
@@ -1714,20 +1726,42 @@ $('#fAdd').onclick = () => openTx(null);
 $('#fSad').onclick = () => openTx(null, 'sadaqah');
 $('#fPayBtn').onclick = () => { openTx(null, 'income'); $('#fxAmt').value = String(num(finSet().salary)); $('#fxNote').value = 'Salary'; };
 /* add / edit a record */
+function fxMultiTotal(){ if (fxSel.length > 1){ $('#fxAmt').value = String(Math.round(fxSel.reduce((a,n) => a + num(fxAmts[n]), 0)*100)/100); } }
 function fxRender(){
   $$('#fxKind [data-k]').forEach(b => b.classList.toggle('on', b.dataset.k===fxKind));
   $('#fxCatBox').classList.toggle('hidden', fxKind!=='spent');
   $('#fxFundBox').classList.toggle('hidden', !(fxKind==='fund' || fxKind==='fundout'));
   const tree = catTree(fin).concat([{ Name:'Other', items:[] }]);
   const cc = $('#fxCats'); cc.innerHTML = '';
-  tree.forEach(c => { const b = el('button','chip' + (c.Name===fxParent ? ' on' : ''), c.Name + (c.items.length ? ' ›' : '')); b.onclick = () => { fxParent = c.Name; fxCat = c.Name; fxRender(); }; cc.appendChild(b); });
-  const P = tree.find(c => c.Name===fxParent);
+  tree.forEach(c => { const b = el('button','chip' + (c.Name===fxParent ? ' on' : ''), c.Name + (c.items.length ? ' ›' : '')); b.onclick = () => { if (fxParent!==c.Name){ fxSel = []; } fxParent = c.Name; fxCat = c.Name; fxRender(); }; cc.appendChild(b); });
+  const P = fxKind==='spent' ? tree.find(c => c.Name===fxParent) : null;
+  $('#fxAmt').readOnly = fxSel.length > 1; $('.famt').classList.toggle('multi', fxSel.length > 1); fxMultiTotal();
   if (P && P.items.length){
     const w = el('div','fxsub'); w.appendChild(el('div','lbl','Which one?'));
     const ch = el('div','chips');
-    P.items.forEach(x => { const b = el('button','chip' + (x.Name===fxCat ? ' on' : ''), x.Name); b.onclick = () => { fxCat = x.Name; if (!$('#fxAmt').value && num(x.Planned)) $('#fxAmt').value = String(num(x.Planned)); fxRender(); }; ch.appendChild(b); });
-    const g = el('button','chip' + (fxCat===P.Name ? ' on' : ''), 'General'); g.onclick = () => { fxCat = P.Name; fxRender(); }; ch.appendChild(g);
+    const T = finTotals(fin), paid = x => num(x.Planned) > 0 && (T.byCat[x.Name]||0) >= num(x.Planned);
+    w.firstChild.textContent = fxEditing ? 'Which one?' : 'Which one? Tap more than one to pay several';
+    P.items.forEach(x => { const on = fxSel.includes(x.Name);
+      const b = el('button','chip' + (on ? ' on' : ''), x.Name + (paid(x) ? ' ✓' : ''));
+      b.onclick = () => {
+        if (fxEditing){ fxSel = [x.Name]; }
+        else if (on) fxSel = fxSel.filter(n => n!==x.Name); else fxSel = fxSel.concat(x.Name);
+        if (!(x.Name in fxAmts)) fxAmts[x.Name] = num(x.Planned) ? String(num(x.Planned)) : '';
+        fxCat = fxSel.length===1 ? fxSel[0] : (fxSel.length ? '' : P.Name);
+        if (fxSel.length===1){ const one = P.items.find(z => z.Name===fxSel[0]); if (!$('#fxAmt').value || $('#fxAmt').dataset.auto==='1'){ $('#fxAmt').value = fxAmts[fxSel[0]] || ''; $('#fxAmt').dataset.auto = '1'; } }
+        fxRender(); };
+      ch.appendChild(b); });
+    const g = el('button','chip' + (!fxSel.length && fxCat===P.Name ? ' on' : ''), 'General'); g.onclick = () => { fxSel = []; fxCat = P.Name; fxRender(); }; ch.appendChild(g);
+    const unpaid = P.items.filter(x => !paid(x));
+    if (!fxEditing && unpaid.length >= 2){ const u = el('button','chip fxall', 'Select all unpaid (' + unpaid.length + ')');
+      u.onclick = () => { fxSel = unpaid.map(x => x.Name); unpaid.forEach(x => { if (!(x.Name in fxAmts)) fxAmts[x.Name] = num(x.Planned) ? String(num(x.Planned)) : ''; }); fxCat = ''; fxRender(); }; ch.appendChild(u); }
     w.appendChild(ch); cc.appendChild(w);
+    if (fxSel.length > 1){
+      const list = el('div','fxmulti');
+      fxSel.forEach(n => { const r = el('div','fxm'); r.appendChild(el('span','n', n)); const inp = el('input','field'); inp.inputMode = 'decimal'; inp.placeholder = '0'; inp.value = fxAmts[n] || '';
+        inp.oninput = () => { fxAmts[n] = inp.value; fxMultiTotal(); }; r.appendChild(el('span','rm','RM')); r.appendChild(inp); list.appendChild(r); });
+      cc.appendChild(list);
+    }
   }
   const fc = $('#fxFunds'); fc.innerHTML = '';
   (fin && fin.funds || []).forEach(x => { const b = el('button','chip' + (x.ID===fxFund ? ' on' : ''), x.Name); b.onclick = () => { fxFund = x.ID; fxRender(); }; fc.appendChild(b); });
@@ -1739,6 +1773,7 @@ function fxRender(){
 $$('#fxKind [data-k]').forEach(b => b.onclick = () => { fxKind = b.dataset.k; fxRender(); });
 function openTx(t, kind){
   fxEditing = t || null; fxKind = t ? t.Kind : (kind || 'spent'); fxCat = t ? (t.Category||'') : ''; fxFund = t ? (t.FundId||'') : '';
+  fxSel = []; fxAmts = {}; $('#fxAmt').dataset.auto = '';
   fxParent = fxCat; if (fxCat){ const all = (fin && fin.cats) || []; const me = all.find(c => c.Name===fxCat); if (me && me.Parent){ const p = all.find(c => c.ID===me.Parent); if (p) fxParent = p.Name; } }
   $('#fxTitle').textContent = t ? 'Edit record' : 'Add';
   $('#fxAmt').value = t ? String(num(t.Amount)) : ''; $('#fxNote').value = t ? (t.Note||'') : '';
@@ -1749,7 +1784,20 @@ function openTx(t, kind){
   if (!t) setTimeout(() => $('#fxAmt').focus(), 250);
 }
 $('#fxVeil').onclick = e => { if (e.target.id==='fxVeil') $('#fxVeil').classList.add('hidden'); };
+$('#fxAmt').addEventListener('input', () => { $('#fxAmt').dataset.auto = ''; });
 $('#fxSave').onclick = async () => {
+  if (fxKind==='spent' && fxSel.length > 1 && !fxEditing){
+    const items = fxSel.map(n => ({ Date: $('#fxDate').value || todayStr(), Kind:'spent', Amount: String(Math.round(num(fxAmts[n])*100)/100), Category:n, FundId:'', Note: $('#fxNote').value.trim() }));
+    if (items.some(i => !(num(i.Amount) > 0))){ toast('Enter an amount for each one'); return; }
+    const btn = $('#fxSave'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Saving ' + items.length;
+    try{
+      let i = 0; const run = async () => { while (i < items.length){ const it = items[i++]; await BEDB.saveFinTx(it); } };
+      await Promise.all([run(), run(), run()]);
+      $('#fxVeil').classList.add('hidden'); toast(items.length + ' payments saved · Alhamdulillah'); await loadFinance(fStart);
+    }catch(e){ toast(friendlyError(e) + ' · Some may have saved. Check Records.', 5000); await loadFinance(fStart); }
+    finally{ btn.disabled = false; btn.textContent = 'Save'; }
+    return;
+  }
   const amt = num($('#fxAmt').value);
   if (!(amt > 0)){ toast('Enter the amount'); return; }
   if (fxKind==='spent' && !fxCat){ toast('Choose a category'); return; }
