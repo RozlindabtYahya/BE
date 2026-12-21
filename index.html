@@ -706,7 +706,7 @@
   .tia .hsec{font-weight:800}
   .tcard{background:#fff;border:1px solid #e3eeee;border-radius:22px;padding:12px;box-shadow:0 8px 22px rgba(79,133,132,.10)}
   .tnow{border-radius:16px;padding:12px 12px 12px 14px;display:flex;gap:12px;align-items:center;color:#fff;
-    background:linear-gradient(135deg,#6ea3a2,#8bb7b6);box-shadow:0 6px 16px rgba(79,133,132,.22)}
+    background:linear-gradient(135deg,#6fa2a1 0%,#8aaead 55%,#a9b4b8 100%);box-shadow:0 6px 16px rgba(90,120,125,.20)}
   .tnow .tx{flex:1;min-width:0}
   .tnow .k{font-size:9.5px;letter-spacing:1.4px;font-weight:700;opacity:.9}
   .tnow b{display:block;font-size:16px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -723,6 +723,12 @@
   .tnx.rem .t{color:#b08a5a}
   .tpl{display:flex;align-items:center;gap:8px;font-size:11.5px;color:#b08a5a;font-weight:600;padding:8px 6px 4px}
   .tpl i{flex:1;height:1px;background:repeating-linear-gradient(90deg,#d9bf8c 0 4px,transparent 4px 8px)}
+  .tearly{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;color:#8a9696;padding:12px 6px 2px;border-top:1px solid #eef3f3;margin-top:4px}
+  .tcard>.tearly:first-child{border-top:none;margin-top:0;padding-top:4px}
+  .tearly+.tnx{border-top:none}
+  .rck{width:28px;height:28px;border-radius:50%;border:1.8px solid #9fc2c1;flex:none;display:grid;place-items:center;font-size:13px;color:#fff;transition:.2s}
+  .rck.on{background:#8aaead;border-color:#8aaead}
+  .tmiss .t{color:#8a9696}
   .tempty{padding:14px 6px;font-size:13px;color:#7d8a8a;display:flex;justify-content:space-between;align-items:center;gap:10px}
   .tempty button{color:var(--pk);font-weight:700;font-size:12.5px;white-space:nowrap}
   /* Plan My Day page */
@@ -1460,10 +1466,28 @@ function renderToday(){
     .concat(remsOn(ds).map(r => ({ kind:'rem', r, s: toMin(hm(r.Time)), e: toMin(hm(r.Time)) + 30, title: r.Title, done: false, alarm: !!r.Alarm })))
     .sort((a,b) => a.s - b.s);
   const live = items.filter(i => !i.done && i.e > nm);
+  const missed = items.filter(i => i.kind==='plan' && !i.done && i.e <= nm);   // finished in time, but not ticked yet
   box.innerHTML = '';
+  const drawMissed = () => {
+    if (!missed.length) return;
+    box.appendChild(el('div','tearly', 'Earlier today · tap when done'));
+    missed.forEach(it => {
+      const r = el('div','tnx tmiss');
+      r.appendChild(el('div','t', fmt12(hm(it.p.Start))));
+      const x = el('div','x', it.title); if (it.p.End) x.appendChild(el('small','', 'until ' + fmt12(hm(it.p.End)))); r.appendChild(x);
+      const ck = el('button','rck'); ck.setAttribute('aria-label','Mark as done');
+      ck.onclick = e => { e.stopPropagation(); ck.classList.add('on'); ck.textContent = '✓'; setTimeout(() => togglePlanDone(it.p, ds, true), 350); };
+      r.appendChild(ck);
+      x.onclick = () => { location.hash = 'planner'; setTimeout(() => openPlan(it.p), 250); };
+      box.appendChild(r);
+    });
+  };
   if (!live.length){
-    const e = el('div','tempty'); e.appendChild(el('span','', items.length ? 'All done for today. Alhamdulillah.' : 'Nothing planned yet.'));
-    const b = el('button','', 'Plan your day ›'); b.onclick = () => { location.hash = 'planner'; }; e.appendChild(b); box.appendChild(e); return;
+    if (!missed.length){
+      const e = el('div','tempty'); e.appendChild(el('span','', items.length ? 'All done for today. Alhamdulillah.' : 'Nothing planned yet.'));
+      const b = el('button','', 'Plan your day ›'); b.onclick = () => { location.hash = 'planner'; }; e.appendChild(b); box.appendChild(e); return;
+    }
+    drawMissed(); return;
   }
   const first = live[0], isNow = first.s <= nm;
   const top = el('div','tnow');
@@ -1493,6 +1517,7 @@ function renderToday(){
     box.appendChild(r);
   });
   if (prayerLine && (!rest.length || prayerLine.s <= first.e + 600)) drawPrayer();
+  drawMissed();
 }
 
 /* Planner page */
