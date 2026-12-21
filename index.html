@@ -697,6 +697,63 @@
   .qi .qa{padding:0 12px 12px;font-size:11px;color:#6f6a70;font-weight:600}
   .qi .qfav{position:absolute;right:8px;top:8px;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;color:var(--pk);font-size:12px}
   .qimgbox{margin-bottom:10px}.qimgbox img{display:block;width:100%;max-height:300px;object-fit:contain;border-radius:14px;background:#f6f1f3;margin-bottom:8px}
+  /* Plan your day button in the banner */
+  .hbanner .pbtn{position:absolute;left:18px;top:74px;z-index:3;display:flex;align-items:center;gap:7px;background:#fff;color:var(--pk);font-size:12.5px;font-weight:700;
+    padding:9px 16px;border-radius:99px;box-shadow:0 6px 16px rgba(60,90,95,.18)}
+  .hbanner .pbtn svg{width:15px;height:15px}
+  /* Today, InsyaAllah */
+  .tia{margin:4px 0 16px}
+  .tia .hsec{font-weight:800}
+  .tcard{background:#fff;border:1px solid #e3eeee;border-radius:22px;padding:12px;box-shadow:0 8px 22px rgba(79,133,132,.10)}
+  .tnow{border-radius:16px;padding:12px 12px 12px 14px;display:flex;gap:12px;align-items:center;color:#fff;
+    background:linear-gradient(135deg,#6ea3a2,#8bb7b6);box-shadow:0 6px 16px rgba(79,133,132,.22)}
+  .tnow .tx{flex:1;min-width:0}
+  .tnow .k{font-size:9.5px;letter-spacing:1.4px;font-weight:700;opacity:.9}
+  .tnow b{display:block;font-size:16px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tnow em{font-style:normal;font-size:12px;opacity:.92}
+  .tnow .prog{height:4px;border-radius:9px;background:rgba(255,255,255,.35);margin-top:7px;overflow:hidden}.tnow .prog i{display:block;height:100%;background:#fff;border-radius:9px}
+  .tck{width:30px;height:30px;border-radius:50%;border:1.8px solid rgba(255,255,255,.9);flex:none;display:grid;place-items:center;font-size:14px;color:#fff}
+  .tck.on{background:#fff;color:#4f8584}
+  .tnx{display:flex;align-items:center;gap:12px;padding:11px 6px 9px;border-top:1px solid #eef3f3;width:100%;text-align:left}
+  .tnow+.tnx,.tnow+.tpl{border-top:none}
+  .tpl+.tnow{margin-top:4px}
+  .tnx .t{width:62px;font-size:12px;font-weight:700;color:#4f8584;flex:none}
+  .tnx .x{flex:1;font-size:13.5px;min-width:0}.tnx .x small{display:block;font-size:11px;color:#8a9696}
+  .tnx svg{width:16px;height:16px;color:#7aa3a2;flex:none}
+  .tnx.rem .t{color:#b08a5a}
+  .tpl{display:flex;align-items:center;gap:8px;font-size:11.5px;color:#b08a5a;font-weight:600;padding:8px 6px 4px}
+  .tpl i{flex:1;height:1px;background:repeating-linear-gradient(90deg,#d9bf8c 0 4px,transparent 4px 8px)}
+  .tempty{padding:14px 6px;font-size:13px;color:#7d8a8a;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .tempty button{color:var(--pk);font-weight:700;font-size:12.5px;white-space:nowrap}
+  /* Plan My Day page */
+  .plpage{position:relative}
+  .plweek{display:flex;align-items:center;gap:4px;margin:2px -6px 6px}
+  .plnav{width:28px;height:44px;font-size:20px;color:#9a9197;flex:none}
+  .plstrip{flex:1;display:flex;justify-content:space-between}
+  .plstrip button{width:42px;padding:7px 0;border-radius:14px;text-align:center;font-size:10.5px;color:#8c8389}
+  .plstrip button b{display:block;font-size:15px;color:#2b2b2d;margin-top:2px}
+  .plstrip button.today b{color:#4f8584}
+  .plstrip button.sel{background:#4f8584;color:#fff}.plstrip button.sel b{color:#fff}
+  .plday{font-size:12px;color:#8c8389;margin:0 4px 10px}
+  .pltl{position:relative;margin-bottom:90px}
+  .plrow{display:flex;height:52px}
+  .plrow .h{width:50px;font-size:10.5px;color:#a59ca2;margin-top:-7px;flex:none}
+  .plrow .c{flex:1;border-top:1px solid #f1ecee}
+  .plblk{position:absolute;left:56px;right:2px;border-radius:12px;background:#e3efee;border-left:4px solid #4f8584;padding:5px 10px;font-size:12.5px;font-weight:600;color:#2f4a4a;z-index:2;
+    text-align:left;overflow:hidden;box-shadow:0 2px 6px rgba(79,133,132,.1)}
+  .plblk small{display:block;font-size:10.5px;font-weight:500;color:#5f7e7d}
+  .plblk.done{opacity:.55}.plblk.done span{text-decoration:line-through}
+  .plblk.rem{background:#fbf5ea;border-left-color:#c9a35d;color:#6b5530}
+  .plblk svg{position:absolute;right:8px;top:7px;width:13px;height:13px;color:#5f8c8b}
+  .plpr{position:absolute;left:50px;right:0;display:flex;align-items:center;gap:6px;font-size:10.5px;color:#b08a5a;font-weight:600;z-index:1;pointer-events:none}
+  .plpr i{flex:1;height:1px;background:repeating-linear-gradient(90deg,#d9bf8c 0 4px,transparent 4px 8px)}
+  .plnow{position:absolute;left:48px;right:0;height:2px;background:var(--pk);z-index:3;pointer-events:none}
+  .plnow::before{content:'';position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--pk)}
+  .plfab{position:fixed;right:20px;bottom:calc(92px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;background:#4f8584;color:#fff;font-size:30px;line-height:1;
+    display:grid;place-items:center;box-shadow:0 10px 24px rgba(79,133,132,.35);z-index:14}
+  .pltwo{display:flex;gap:10px}.pltwo>div{flex:1}
+  .plhint{font-size:11.5px;color:#b08a5a;margin-top:6px;min-height:14px}
+  #plRep .chip.on,#plAlarm .chip.on{background:#4f8584;border-color:#4f8584;color:#fff}
   /* More sheet */
   .mlist{display:flex;flex-direction:column;gap:4px;margin-top:6px}
   .mitem{display:flex;align-items:center;gap:14px;padding:12px 6px;border-radius:14px;text-align:left}
@@ -745,9 +802,15 @@
   <div class="hbanner" id="hBanner">
     <div class="bt">What are you becoming today?</div>
     <div class="bs">One small step at a time, InsyaAllah.</div>
+    <button class="pbtn" data-go="planner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Plan your day</button>
   </div>
 
   <div class="hbody">
+    <div class="tia">
+      <div class="dhead"><h2 class="hsec">Today, InsyaAllah</h2><button class="lnk" data-go="planner">See all</button></div>
+      <div class="tcard" id="tiaCard"></div>
+    </div>
+
     <div class="dtc">
       <div class="dhead"><h2 class="hsec">Days to Come</h2><button class="lnk" id="dtcEdit">Edit</button></div>
       <div class="dcar" id="dCar">
@@ -816,6 +879,18 @@
     </div>
   </div>
   <div class="status" id="status"></div>
+
+  <!-- PLAN MY DAY -->
+  <section data-sec="planner" class="plpage">
+    <div class="plweek">
+      <button class="plnav" id="plPrev" aria-label="Previous week">‹</button>
+      <div class="plstrip" id="plStrip"></div>
+      <button class="plnav" id="plNext" aria-label="Next week">›</button>
+    </div>
+    <div class="plday" id="plDayTxt"></div>
+    <div class="pltl" id="plTl"></div>
+    <button class="plfab" id="plAdd" aria-label="Add a plan">+</button>
+  </section>
 
   <!-- BEAUTIFUL QUOTES -->
   <section class="card" data-sec="quotes">
@@ -1100,6 +1175,32 @@
   </div>
 </div>
 
+<!-- =============== PLAN SHEET =============== -->
+<div class="veil hidden" id="planVeil">
+  <div class="sheet">
+    <div class="grab"></div>
+    <h3 id="planTitle">Add a plan</h3>
+    <label class="lbl">What</label>
+    <input class="field" id="plWhat" maxlength="200" placeholder="e.g. Gym session">
+    <div class="pltwo">
+      <div><label class="lbl">From</label><input class="field" type="time" id="plStart"></div>
+      <div><label class="lbl">Until</label><input class="field" type="time" id="plEnd"></div>
+    </div>
+    <div class="plhint" id="plHint"></div>
+    <label class="lbl">Date</label>
+    <input class="field" type="date" id="plDate">
+    <label class="lbl">Repeat every week on</label>
+    <div class="chips" id="plRep"><button class="chip" data-wd="1">Mon</button><button class="chip" data-wd="2">Tue</button><button class="chip" data-wd="3">Wed</button><button class="chip" data-wd="4">Thu</button><button class="chip" data-wd="5">Fri</button><button class="chip" data-wd="6">Sat</button><button class="chip" data-wd="0">Sun</button></div>
+    <label class="lbl">Alarm</label>
+    <div class="chips" id="plAlarm"><button class="chip" data-am="-1">None</button><button class="chip" data-am="0">At the time</button><button class="chip" data-am="10">10 min before</button><button class="chip" data-am="30">30 min</button><button class="chip" data-am="60">1 hour</button></div>
+    <label class="lbl">Note (optional)</label>
+    <input class="field" id="plNote" maxlength="500" placeholder="Anything to remember">
+    <button class="btn dark" id="plSave" style="margin-top:16px">Save</button>
+    <button class="btn line hidden" id="plDoneBtn" style="margin-top:8px">Mark as done</button>
+    <button class="btn line hidden" id="plDel" style="margin-top:8px">Delete</button>
+  </div>
+</div>
+
 <!-- =============== QUOTE SHEET =============== -->
 <div class="veil hidden" id="qVeil">
   <div class="sheet">
@@ -1138,7 +1239,7 @@
     <div class="grab"></div>
     <h3>More</h3>
     <div class="mlist">
-<button class="mitem" data-more="menu"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="3.5"/></svg></span><span><b>Meals</b><small>Photos, notes and calories</small></span></button><button class="mitem" data-more="fitness"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10z"/></svg></span><span><b>Wellness</b><small>Movement, mood and stress</small></span></button><button class="mitem" data-more="finance"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg></span><span><b>Finance</b><small>Coming soon</small></span></button><button class="mitem" data-more="calendar"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>Calendar</b><small>Reminders and special days</small></span></button><button class="mitem" data-more="todo"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7h11M9 12h11M9 17h11"/><path d="M3.5 7l1 1 2-2M3.5 12l1 1 2-2"/></svg></span><span><b>To Do</b><small>One at a time</small></span></button><button class="mitem" data-more="settings"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span><span><b>Settings</b><small>Name, prayer zone, motion</small></span></button>
+<button class="mitem" data-more="menu"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="3.5"/></svg></span><span><b>Meals</b><small>Photos, notes and calories</small></span></button><button class="mitem" data-more="fitness"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10z"/></svg></span><span><b>Wellness</b><small>Movement, mood and stress</small></span></button><button class="mitem" data-more="finance"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg></span><span><b>Finance</b><small>Coming soon</small></span></button><button class="mitem" data-more="planner"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Plan My Day</b><small>Your day, around your prayers</small></span></button><button class="mitem" data-more="calendar"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>Calendar</b><small>Reminders and special days</small></span></button><button class="mitem" data-more="todo"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7h11M9 12h11M9 17h11"/><path d="M3.5 7l1 1 2-2M3.5 12l1 1 2-2"/></svg></span><span><b>To Do</b><small>One at a time</small></span></button><button class="mitem" data-more="settings"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span><span><b>Settings</b><small>Name, prayer zone, motion</small></span></button>
     </div>
   </div>
 </div>
@@ -1191,7 +1292,7 @@ const DAY_FIELDS = ['Subuh','Zohor','Asar','Maghrib','Isyak','Tahajud','Dhuha','
   'QuranPages','AlKahfi','Movement','MoveMinutes','Mood','Stress','Gratitude1','Gratitude2','Gratitude3','Note'];
 const FARDHU = ['Subuh','Zohor','Asar','Maghrib','Isyak'];
 const SUNAT = ['Tahajud','Dhuha','Hajat','Istikharah'];
-const SECTIONS = { quotes:'Beautiful Quotes', todo:'To Do', prayer:'Prayer', journal:'Journal', menu:'Menu', fitness:'Fitness', finance:'Finance', vision:'Vision Board', calendar:'Calendar' };
+const SECTIONS = { planner:'Plan My Day', quotes:'Beautiful Quotes', todo:'To Do', prayer:'Prayer', journal:'Journal', menu:'Menu', fitness:'Fitness', finance:'Finance', vision:'Vision Board', calendar:'Calendar' };
 const ICON_PLATE = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/></svg>';
 const MOODS = {1:'Sad',2:'Low',3:'Okay',4:'Good',5:'Happy'};
 
@@ -1326,7 +1427,180 @@ function renderPrayerSky(){
   PRAYERS.forEach((p,i) => { const d = el('i', i < passed ? 'd' : (T && i===passed && passed<5 ? 'n' : ''), p[0]); d.title = p; dots.appendChild(d); });
   renderQuotesHome();
   renderDays();
+  renderToday();
 }
+
+/* ---------- Plan My Day + Today, InsyaAllah ---------- */
+let plans = [], plSel = todayStr(), plEditing = null, plRepSel = [], plAlarmSel = -1, plansLoaded = false;
+const BELL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>';
+function cachedPlans(){ const p = BEDB.cached('plans'); return Array.isArray(p) ? p : []; }
+function allPlans(){ return plans.length || plansLoaded ? plans : cachedPlans(); }
+function hm(t){ return String(t||'').slice(0,5); }
+function plEndMin(p){ const s = toMin(hm(p.Start)), e = toMin(hm(p.End)); return (e!=null && e > s) ? e : s + 30; }
+function repDays(p){ return String(p.Repeat||'').split(',').filter(x => x!=='').map(Number); }
+function plansOn(ds){
+  const wd = parseYmd(ds).getDay();
+  return allPlans().filter(p => { if (!p.Start) return false; const R = repDays(p); return R.length ? (R.includes(wd) && String(p.Date) <= ds) : String(p.Date).slice(0,10)===ds; })
+    .sort((a,b) => toMin(hm(a.Start)) - toMin(hm(b.Start)));
+}
+function isDone(p, ds){ return String(p.DoneDates||'').split(',').includes(ds); }
+function remsOn(ds){   // timed Calendar reminders for this day (read-only in the planner)
+  let R = []; try{ R = rems && rems.length ? rems : []; }catch(e){} if (!R.length) R = BEDB.cached('reminders') || [];
+  return R.filter(r => r.Time && (String(r.Date).slice(0,10)===ds || (r.Yearly && String(r.Date).slice(5,10)===ds.slice(5)))).sort((a,b) => toMin(hm(a.Time)) - toMin(hm(b.Time)));
+}
+function timesOn(ds){ return ptData && ptData.days ? ptData.days[ds] : null; }
+function rangeTxt(p){ return fmt12(hm(p.Start)) + (p.End ? ' – ' + fmt12(hm(p.End)) : ''); }
+function durTxt(m){ const h = Math.floor(m/60), mm = m%60; return (h ? h+'h ' : '') + mm + 'm'; }
+
+/* Home card */
+function renderToday(){
+  const box = $('#tiaCard'); if (!box) return;
+  const ds = todayStr(), now = new Date(), nm = now.getHours()*60 + now.getMinutes();
+  const items = plansOn(ds).map(p => ({ kind:'plan', p, s: toMin(hm(p.Start)), e: plEndMin(p), title: p.Title, done: isDone(p, ds), alarm: !!p.Alarm }))
+    .concat(remsOn(ds).map(r => ({ kind:'rem', r, s: toMin(hm(r.Time)), e: toMin(hm(r.Time)) + 30, title: r.Title, done: false, alarm: !!r.Alarm })))
+    .sort((a,b) => a.s - b.s);
+  const live = items.filter(i => !i.done && i.e > nm);
+  box.innerHTML = '';
+  if (!live.length){
+    const e = el('div','tempty'); e.appendChild(el('span','', items.length ? 'All done for today. Alhamdulillah.' : 'Nothing planned yet.'));
+    const b = el('button','', 'Plan your day ›'); b.onclick = () => { location.hash = 'planner'; }; e.appendChild(b); box.appendChild(e); return;
+  }
+  const first = live[0], isNow = first.s <= nm;
+  const top = el('div','tnow');
+  const tx = el('div','tx');
+  tx.appendChild(el('div','k', isNow ? 'NOW' : 'NEXT · ' + untilTxt(first.s - nm).toUpperCase()));
+  tx.appendChild(el('b','', first.title));
+  tx.appendChild(el('em','', (first.kind==='plan' ? rangeTxt(first.p) : fmt12(hm(first.r.Time))) + (isNow ? ' · ends in ' + durTxt(first.e - nm) : '')));
+  if (isNow){ const pr = el('div','prog'), i = el('i'); i.style.width = Math.min(100, Math.round((nm - first.s) / Math.max(1, first.e - first.s) * 100)) + '%'; pr.appendChild(i); tx.appendChild(pr); }
+  top.appendChild(tx);
+  if (first.kind==='plan'){ const ck = el('button','tck'); ck.setAttribute('aria-label','Mark as done'); ck.onclick = e => { e.stopPropagation(); ck.classList.add('on'); ck.textContent = '✓'; setTimeout(() => togglePlanDone(first.p, ds, true), 350); }; top.appendChild(ck); }
+  top.onclick = () => { if (first.kind==='plan') { plSel = ds; location.hash = 'planner'; setTimeout(() => openPlan(first.p), 250); } else location.hash = 'calendar'; };
+  // the next prayer, as a quiet line, among the next items
+  const T = timesOn(ds); let prayerLine = null;
+  if (T){ for (const p of PRAYERS){ const m = toMin(T[p]); if (m!=null && m > nm){ prayerLine = { s:m, name:p, t:T[p] }; break; } } }
+  const rest = live.slice(1, 4);
+  let drawn = false;
+  const drawPrayer = () => { if (prayerLine && !drawn){ const l = el('div','tpl'); l.innerHTML = prayerLine.name + ' ' + fmt12(prayerLine.t) + '<i></i>'; box.appendChild(l); drawn = true; } };
+  if (prayerLine && prayerLine.s < first.s) drawPrayer();
+  box.appendChild(top);
+  rest.forEach(it => {
+    if (prayerLine && !drawn && prayerLine.s <= it.s) drawPrayer();
+    const r = el('button','tnx' + (it.kind==='rem' ? ' rem' : ''));
+    r.appendChild(el('div','t', fmt12(hm(it.kind==='plan' ? it.p.Start : it.r.Time))));
+    const x = el('div','x', it.title); if (it.kind==='plan' && it.p.End) x.appendChild(el('small','', 'until ' + fmt12(hm(it.p.End)))); if (it.kind==='rem') x.appendChild(el('small','', 'Reminder'));
+    r.appendChild(x); if (it.alarm){ const b = el('span'); b.innerHTML = BELL_SVG; r.appendChild(b.firstChild); }
+    r.onclick = () => { if (it.kind==='plan'){ location.hash = 'planner'; setTimeout(() => openPlan(it.p), 250); } else location.hash = 'calendar'; };
+    box.appendChild(r);
+  });
+  if (prayerLine && (!rest.length || prayerLine.s <= first.e + 600)) drawPrayer();
+}
+
+/* Planner page */
+function renderPlanner(){
+  const ws = mondayOf(plSel), strip = $('#plStrip'); strip.innerHTML = '';
+  for (let i=0;i<7;i++){ const ds = addDays(ws,i), d = parseYmd(ds);
+    const b = el('button', (ds===plSel ? 'sel ' : '') + (ds===todayStr() ? 'today' : ''));
+    b.innerHTML = d.toLocaleDateString('en-GB',{weekday:'short'}) + '<b>' + d.getDate() + '</b>';
+    b.onclick = () => { plSel = ds; renderPlanner(); }; strip.appendChild(b); }
+  const sd = parseYmd(plSel);
+  $('#plDayTxt').textContent = sd.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}) + ' · ' + hijri(plSel).replace(/ H$/,'') + (plSel===todayStr() ? ' · Today' : '');
+  const tl = $('#plTl'); tl.innerHTML = ''; const H = 52;
+  for (let h=0; h<24; h++){ const r = el('div','plrow'); r.innerHTML = '<div class="h">' + (h===0 ? '12 am' : h<12 ? h+' am' : h===12 ? '12 pm' : (h-12)+' pm') + '</div><div class="c"></div>';
+    r.querySelector('.c').onclick = () => openPlan(null, String(h).padStart(2,'0') + ':00'); tl.appendChild(r); }
+  const y = m => m/60*H;
+  const T = timesOn(plSel);
+  if (T) PRAYERS.forEach(p => { const m = toMin(T[p]); if (m==null) return; const l = el('div','plpr'); l.style.top = (y(m)-7)+'px'; l.innerHTML = p + ' ' + fmt12(T[p]) + '<i></i>'; tl.appendChild(l); });
+  const blocks = plansOn(plSel).map(p => ({ p, s: toMin(hm(p.Start)), e: plEndMin(p) })).concat(remsOn(plSel).map(r => ({ r, s: toMin(hm(r.Time)), e: toMin(hm(r.Time))+30 })));
+  blocks.forEach(b => {
+    const d = el('button','plblk' + (b.r ? ' rem' : '') + (b.p && isDone(b.p, plSel) ? ' done' : ''));
+    d.style.top = (y(b.s)+1)+'px'; d.style.height = Math.max(26, y(b.e - b.s) - 3)+'px';
+    d.appendChild(el('span','', b.p ? b.p.Title : b.r.Title));
+    if (b.e - b.s >= 40) d.appendChild(el('small','', b.p ? rangeTxt(b.p) : fmt12(hm(b.r.Time)) + ' · Reminder'));
+    if ((b.p && b.p.Alarm) || (b.r && b.r.Alarm)){ const x = el('span'); x.innerHTML = BELL_SVG; d.appendChild(x.firstChild); }
+    d.onclick = () => { if (b.p) openPlan(b.p); else location.hash = 'calendar'; };
+    tl.appendChild(d);
+  });
+  if (plSel===todayStr()){ const n = new Date(), nm = n.getHours()*60+n.getMinutes(); const l = el('div','plnow'); l.style.top = y(nm)+'px'; tl.appendChild(l); }
+}
+function scrollPlanner(){
+  const n = new Date(), m = plSel===todayStr() ? n.getHours()*60+n.getMinutes()-90 : 7*60;
+  const top = $('#plTl').getBoundingClientRect().top + window.scrollY + m/60*52 - 40;
+  window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+}
+$('#plPrev').onclick = () => { plSel = addDays(mondayOf(plSel), -7); renderPlanner(); };
+$('#plNext').onclick = () => { plSel = addDays(mondayOf(plSel), 7); renderPlanner(); };
+$('#plAdd').onclick = () => { const n = new Date(); openPlan(null, String(Math.min(23, n.getHours()+1)).padStart(2,'0') + ':00'); };
+async function loadPlans(){
+  try{ plans = await BEDB.getPlans(); plansLoaded = true; renderToday(); if (section==='planner') renderPlanner(); }
+  catch(e){ if (section==='planner' && !allPlans().length) toast(friendlyError(e)); }
+}
+
+/* Plan sheet */
+function plHint(){
+  const s = toMin($('#plStart').value), T = timesOn($('#plDate').value || plSel); if (s==null || !T){ $('#plHint').textContent = ''; return; }
+  let before = null, after = null;
+  PRAYERS.forEach(p => { const m = toMin(T[p]); if (m==null) return; if (m <= s) before = p; else if (!after) after = p; });
+  $('#plHint').textContent = before && after ? 'Between ' + before + ' (' + fmt12(T[before]) + ') and ' + after + ' (' + fmt12(T[after]) + ')'
+    : after ? 'Before ' + after + ' (' + fmt12(T[after]) + ')' : before ? 'After ' + before + ' (' + fmt12(T[before]) + ')' : '';
+}
+function setRep(){ $$('#plRep [data-wd]').forEach(c => c.classList.toggle('on', plRepSel.includes(Number(c.dataset.wd)))); }
+function setAlarm(){ $$('#plAlarm [data-am]').forEach(c => c.classList.toggle('on', Number(c.dataset.am)===plAlarmSel)); }
+function openPlan(p, startAt){
+  plEditing = p || null;
+  $('#planTitle').textContent = p ? 'Edit plan' : 'Add a plan';
+  $('#plWhat').value = p ? p.Title : '';
+  const st = p ? hm(p.Start) : (startAt || '09:00');
+  $('#plStart').value = st;
+  $('#plEnd').value = p ? hm(p.End) : (() => { const m = toMin(st) + 60; return m >= 24*60 ? '23:59' : String(Math.floor(m/60)).padStart(2,'0') + ':' + String(m%60).padStart(2,'0'); })();
+  $('#plDate').value = p ? String(p.Date).slice(0,10) : plSel;
+  plRepSel = p ? repDays(p) : []; setRep();
+  plAlarmSel = p && p.Alarm ? Number(p.AlarmMin)||0 : -1; setAlarm();
+  $('#plNote').value = p ? (p.Note||'') : '';
+  $('#plDel').classList.toggle('hidden', !p); $('#plDel').dataset.c = ''; $('#plDel').textContent = 'Delete';
+  $('#plDoneBtn').classList.toggle('hidden', !p);
+  if (p) $('#plDoneBtn').textContent = isDone(p, plSel) ? 'Mark as not done' : 'Mark as done';
+  plHint();
+  $('#planVeil').classList.remove('hidden');
+}
+['plStart','plDate'].forEach(id => $('#'+id).addEventListener('input', plHint));
+$$('#plRep [data-wd]').forEach(c => c.onclick = () => { const n = Number(c.dataset.wd); plRepSel = plRepSel.includes(n) ? plRepSel.filter(x => x!==n) : plRepSel.concat(n); setRep(); });
+$$('#plAlarm [data-am]').forEach(c => c.onclick = () => { plAlarmSel = Number(c.dataset.am); setAlarm(); });
+$('#planVeil').onclick = e => { if (e.target.id==='planVeil') $('#planVeil').classList.add('hidden'); };
+function upsertPlan(saved){ const L = allPlans().slice(); const i = L.findIndex(x => x.ID===saved.ID); if (i>=0) L[i] = saved; else L.push(saved); plans = L; plansLoaded = true; BEDB.cacheList('plans', plans); }
+$('#plSave').onclick = async () => {
+  const title = $('#plWhat').value.trim(), st = $('#plStart').value, en = $('#plEnd').value, dt = $('#plDate').value || plSel;
+  if (!title){ toast('Write what you plan to do'); return; }
+  if (!st){ toast('Choose a start time'); return; }
+  if (en && toMin(en) <= toMin(st)){ toast('"Until" should be later than "From"'); return; }
+  const item = { Title:title, Start:st, End:en, Date:dt, Repeat: plRepSel.slice().sort().join(','), Alarm: plAlarmSel >= 0, AlarmMin: plAlarmSel >= 0 ? plAlarmSel : '', Note: $('#plNote').value.trim() };
+  if (plEditing) item.ID = plEditing.ID;
+  const btn = $('#plSave'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Saving';
+  try{
+    const saved = await BEDB.savePlan(item);
+    upsertPlan(saved); plSel = dt;
+    renderToday(); if (section==='planner') renderPlanner();
+    $('#planVeil').classList.add('hidden');
+    toast(saved.Warning ? saved.Warning : saved.Alarm ? 'Saved. Alarm set in Google Calendar' : 'Saved', saved.Warning ? 6000 : 2600);
+  }catch(e){ toast(friendlyError(e), 4000); }
+  finally{ btn.disabled = false; btn.textContent = 'Save'; }
+};
+async function togglePlanDone(p, ds, done){
+  const was = p.DoneDates || '';
+  const list = String(was).split(',').filter(String).filter(d => d!==ds); if (done) list.push(ds);
+  p.DoneDates = list.join(','); BEDB.cacheList('plans', allPlans()); renderToday(); if (section==='planner') renderPlanner();
+  try{ const saved = await BEDB.donePlan(p.ID, ds, done); p.DoneDates = saved.DoneDates; BEDB.cacheList('plans', allPlans()); }
+  catch(e){ p.DoneDates = was; renderToday(); if (section==='planner') renderPlanner(); toast(friendlyError(e)); }
+}
+$('#plDoneBtn').onclick = () => { if (!plEditing) return; const d = !isDone(plEditing, plSel); togglePlanDone(plEditing, plSel, d); $('#planVeil').classList.add('hidden'); toast(d ? 'Done. Alhamdulillah' : 'Marked as not done'); };
+$('#plDel').onclick = async () => {
+  if (!plEditing) return; const btn = $('#plDel');
+  if (btn.dataset.c!=='1'){ btn.dataset.c='1'; btn.textContent = plEditing.Repeat ? 'Tap again to delete every week' : 'Tap again to delete'; setTimeout(()=>{ btn.dataset.c=''; btn.textContent='Delete'; },3000); return; }
+  btn.disabled = true;
+  try{ await BEDB.deletePlan(plEditing.ID); plans = allPlans().filter(x => x.ID!==plEditing.ID); plansLoaded = true; BEDB.cacheList('plans', plans);
+       renderToday(); if (section==='planner') renderPlanner(); $('#planVeil').classList.add('hidden'); toast('Deleted'); }
+  catch(e){ toast(friendlyError(e)); }
+  finally{ btn.disabled = false; }
+};
 
 /* ---------- Beautiful Quotes: a scrapbook that takes turns on Home ---------- */
 let quotes = [], qFilter = 'All', qEditing = null, qPhoto = '', qThumb = '', qRemove = false, qFavSel = false;
@@ -1778,7 +2052,7 @@ function route(){
   const main = ['','prayer','journal','vision'];
   $$('#bnav [data-nav]').forEach(b => b.classList.toggle('on', b.dataset.nav===section));
   $('#navMore').classList.toggle('on', !main.includes(section));
-  if (section){ renderSection(); window.scrollTo(0,0); if (section==='prayer') loadBoard(); if (section==='vision') loadVision(); if (section==='calendar') loadCalendar(); if (section==='quotes'){ if (!quotes.length) quotes = cachedQuotes(); renderQuotesPage(); loadBoard(); } }
+  if (section){ renderSection(); window.scrollTo(0,0); if (section==='prayer') loadBoard(); if (section==='vision') loadVision(); if (section==='calendar') loadCalendar(); if (section==='quotes'){ if (!quotes.length) quotes = cachedQuotes(); renderQuotesPage(); loadBoard(); } if (section==='planner'){ renderPlanner(); requestAnimationFrame(scrollPlanner); loadPlans(); } }
   else { saveNow(); renderTiles(); renderBoardCard(); }
 }
 window.addEventListener('hashchange', route);
@@ -1802,7 +2076,7 @@ function renderSection(){
   $('#nextDay').disabled = isToday(current);
   $$('[data-sec]').forEach(c => c.classList.toggle('hidden', c.dataset.sec!==section));
   $('#kahfiCard').classList.toggle('hidden', !(section==='prayer' && isFriday(current)));
-  const noDates = section==='finance' || section==='vision' || section==='calendar' || section==='todo' || section==='quotes';
+  const noDates = section==='finance' || section==='vision' || section==='calendar' || section==='todo' || section==='quotes' || section==='planner';
   $('.daynav').style.visibility = noDates ? 'hidden' : 'visible';
 
   $$('[data-bool]').forEach(b => b.classList.toggle('on', !!day[b.dataset.bool]));
@@ -2725,7 +2999,7 @@ async function showApp(){
   todos = BEDB.cachedTodos(); renderTodos();
   loadPrayerTimes();
   applyCards();
-  renderBoardCard(); loadBoard(); loadRemsQuiet();
+  renderBoardCard(); loadBoard(); loadRemsQuiet(); renderToday(); loadPlans();
   vItems = BEDB.cached('vision'); vSummary(); loadVision();
   route();
   loadDay(todayStr(), true);
