@@ -106,6 +106,12 @@
         try { localStorage.setItem('be_board', JSON.stringify(list.map(b => Object.assign({}, b, { Thumb: '' })))); } catch (e2) {}
       }
     },
+    /** Maidah */
+    async getDiary() { const l = await call('getDiary'); this.cacheList('diary', l); return l; },
+    saveDiary(item) { return call('saveDiary', { item: item }); },
+    deleteDiary(id) { return call('deleteDiary', { id: id }); },
+    getMealWeek(from, to) { return call('getMealWeek', { from: from, to: to }); },
+
     /** Finance */
     async getFinance(from, to) { const f = await call('getFinance', { from: from, to: to }); return f; },
     saveFinTx(item) { return call('saveFinTx', { item: item }); },
