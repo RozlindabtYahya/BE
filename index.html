@@ -932,6 +932,21 @@
   .pstep button{width:42px;height:42px;border-radius:50%;border:1px solid #eadde2;font-size:20px;color:#2b2b2d;background:#fff}
   .pstep input{width:74px;height:42px;border:1px solid #eadde2;border-radius:14px;text-align:center;font:inherit;font-size:17px;font-weight:700;color:#2b2b2d}
   #mUnits .chip.on{background:#2b2b2d;border-color:#2b2b2d;color:#fff}
+  .kgthree{display:flex;gap:8px}.kgthree>div{flex:1}.kgthree .field{width:100%}
+  #kgSex .chip.on,#kgAct .chip.on,#kgGoal .chip.on{background:#2b2b2d;border-color:#2b2b2d;color:#fff}
+  .kgres{margin-top:14px;border-radius:20px;padding:14px;background:linear-gradient(135deg,#e3efee,#f3eef0 55%,#fde9ee)}
+  .kgres .k{font-size:10px;letter-spacing:1.3px;font-weight:700;color:#3f706f}
+  .kgres .r{display:flex;gap:10px;margin-top:8px}
+  .kgres .r>div{flex:1;background:rgba(255,255,255,.7);border-radius:14px;padding:10px}
+  .kgres .r b{display:block;font-size:20px}.kgres .r span{font-size:10.5px;color:#5e5a60}
+  .kgres .r>div.on{background:#fff;box-shadow:0 0 0 2px #e8879f}
+  .kgres p{font-size:11.5px;color:#4f5357;margin-top:10px;line-height:1.45}
+  .kgown{display:flex;gap:8px;align-items:center}.kgown .field{flex:1;margin:0}.kgown .btn{width:auto;padding:12px 18px;margin:0}
+  .kgnote{font-size:10.5px;color:#8c8389;margin-top:12px;line-height:1.45;font-style:italic}
+  .mdtip{margin-top:12px;border-radius:20px;padding:14px;border:1px solid #ecdcbc;background:linear-gradient(135deg,#fffdf8,#fbf3e6);position:relative}
+  .mdtip .k{font-size:10px;letter-spacing:1.3px;font-weight:700;color:#b08a5a}
+  .mdtip button{position:absolute;right:12px;top:10px;font-size:11.5px;color:#b08a5a;font-weight:700;padding:2px 4px}
+  .mdtip p{font-size:13.5px;line-height:1.5;margin-top:6px;color:#3a3a3c}
   /* More sheet */
   .mlist{display:flex;flex-direction:column;gap:4px;margin-top:6px}
   .mitem{display:flex;align-items:center;gap:14px;padding:12px 6px;border-radius:14px;text-align:left}
@@ -1205,6 +1220,7 @@
         <div class="mdring" id="mdRing"><div><b id="mdKcal">0</b><small id="mdGoalTxt">of 1,500 kcal</small></div></div>
         <div class="hs"><div class="k">TODAY'S INTAKE</div><div class="big" id="mdLeft"></div><div class="t" id="mdSplit"></div><div class="mdnote">A guide, not a rule. Eat with gratitude.</div></div>
       </button>
+      <div class="mdtip" id="mdTip"><div class="k">GOOD TO KNOW</div><button id="mdTipNext">Next ›</button><p id="mdTipTxt"></p></div>
       <div class="mdwater"><div class="r"><div class="lbl2">WATER</div><small id="mdWaterTxt">0 of 8 glasses</small></div><div class="glasses" id="mdGlasses"></div></div>
       <div class="card mdmeals">
         <h2>Meals <small id="kcalTotal">0 kcal</small></h2>
@@ -1489,11 +1505,28 @@
 <div class="veil hidden" id="kgVeil">
   <div class="sheet">
     <div class="grab"></div>
-    <h3>Daily calorie guide</h3>
-    <div class="sub" style="margin-bottom:10px">A gentle guide for each day. You can change it anytime.</div>
-    <label class="lbl">Calories per day (kcal)</label>
-    <input class="field" id="kgVal" inputmode="numeric" placeholder="1500">
-    <button class="btn dark" id="kgSave" style="margin-top:16px">Save</button>
+    <h3>My daily calorie guide</h3>
+    <div class="sub" style="margin-bottom:6px">Answer a few questions and BE suggests a gentle number. Saved only on your phone.</div>
+    <div class="kgthree">
+      <div><label class="lbl">Age</label><input class="field" id="kgAge" inputmode="numeric" placeholder="45"></div>
+      <div><label class="lbl">Height (cm)</label><input class="field" id="kgH" inputmode="decimal" placeholder="160"></div>
+      <div><label class="lbl">Weight (kg)</label><input class="field" id="kgW" inputmode="decimal" placeholder="64"></div>
+    </div>
+    <label class="lbl">I am</label>
+    <div class="chips" id="kgSex"><button class="chip" data-sx="f">a woman</button><button class="chip" data-sx="m">a man</button></div>
+    <label class="lbl">How active are you?</label>
+    <div class="chips" id="kgAct"><button class="chip" data-ac="1.2">Mostly sitting</button><button class="chip" data-ac="1.375">Light · walks</button><button class="chip" data-ac="1.55">Moderate · 3–5 workouts</button><button class="chip" data-ac="1.725">Very active</button></div>
+    <label class="lbl">My goal</label>
+    <div class="chips" id="kgGoal"><button class="chip" data-gl="keep">Stay the same</button><button class="chip" data-gl="lose">Lose gently</button></div>
+    <div class="kgres hidden" id="kgRes">
+      <div class="k">YOUR GUIDE</div>
+      <div class="r"><div id="kgKeepBox"><span>To stay the same</span><b id="kgKeep">0</b><span>kcal a day</span></div><div id="kgLoseBox"><span>To lose gently</span><b id="kgLose">0</b><span>kcal a day</span></div></div>
+      <p id="kgMsg"></p>
+    </div>
+    <button class="btn dark hidden" id="kgUse" style="margin-top:14px">Use as my guide</button>
+    <label class="lbl" style="margin-top:16px">Or type your own number (kcal a day)</label>
+    <div class="kgown"><input class="field" id="kgVal" inputmode="numeric" placeholder="1500"><button class="btn line" id="kgSave">Save</button></div>
+    <div class="kgnote">A general guide only. If you're pregnant, breastfeeding, have a medical condition, or have had a difficult relationship with food, please check with a doctor or dietitian first.</div>
   </div>
 </div>
 
@@ -1621,7 +1654,7 @@
     <div class="mlist">
 <button class="mitem" data-more="menu"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="3.5"/></svg></span><span><b>Maidah</b><small>Meals, water and your Food Diary</small></span></button><button class="mitem" data-more="fitness"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10z"/></svg></span><span><b>Wellness</b><small>Movement, mood and stress</small></span></button><button class="mitem" data-more="finance"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg></span><span><b>Finance</b><small>Budget, sadaqah and funds</small></span></button><button class="mitem" data-more="planner"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Plan My Day</b><small>Your day, around your prayers</small></span></button><button class="mitem" data-more="calendar"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>Calendar</b><small>Reminders and special days</small></span></button><button class="mitem" data-more="todo"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7h11M9 12h11M9 17h11"/><path d="M3.5 7l1 1 2-2M3.5 12l1 1 2-2"/></svg></span><span><b>To Do</b><small>One at a time</small></span></button><button class="mitem" data-more="settings"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span><span><b>Settings</b><small>Name, prayer zone, motion</small></span></button>
     </div>
-    <div class="bever">BE. version 4.1 · be-v51</div>
+    <div class="bever">BE. version 4.2 · be-v52</div>
   </div>
 </div>
 
@@ -1824,7 +1857,7 @@ function switchMd(t){
   if (t==='diary'){ renderDiary(); loadDiary(); }
 }
 $$('#mdTabs [data-mt]').forEach(b => b.onclick = () => switchMd(b.dataset.mt));
-function renderMaidah(){
+function renderMaidah(){ try{ renderTip(); }catch(e){}
   if (!$('#mdRing')) return;
   const meals = day.meals || [], kcal = meals.reduce((a,m) => a + (Number(m.Calories)||0), 0), goal = kcalGoal();
   const pct = Math.min(100, Math.round(kcal/goal*100)), over = kcal > goal;
@@ -1853,10 +1886,71 @@ function renderWeek(){
   $('#mdWithin').textContent = logged.length ? within + ' of ' + logged.length + ' days within ✦' : '';
 }
 async function loadMealWeek(){ try{ const w = await BEDB.getMealWeek(addDays(current,-6), current); Object.assign(mdWeek, w); renderWeek(); }catch(e){} }
-$('#mdHero').onclick = () => { $('#kgVal').value = kcalGoal(); $('#kgVeil').classList.remove('hidden'); };
+/* calorie guide calculator (Mifflin-St Jeor), saved only on this phone */
+function kgProfile(){ try{ return Object.assign({ sx:'f', ac:'1.375', gl:'lose' }, JSON.parse(localStorage.getItem('be_kcal_profile')||'{}')); }catch(e){ return { sx:'f', ac:'1.375', gl:'lose' }; } }
+let kgP = kgProfile();
+function kgCalc(){
+  const a = Number($('#kgAge').value), h = Number($('#kgH').value), w = Number($('#kgW').value);
+  $$('#kgSex [data-sx]').forEach(c => c.classList.toggle('on', c.dataset.sx===kgP.sx));
+  $$('#kgAct [data-ac]').forEach(c => c.classList.toggle('on', c.dataset.ac===kgP.ac)); $$('#kgGoal [data-gl]').forEach(c => c.classList.toggle('on', c.dataset.gl===kgP.gl));
+  const ok = a >= 15 && a <= 100 && h >= 120 && h <= 220 && w >= 30 && w <= 250;
+  $('#kgRes').classList.toggle('hidden', !ok); $('#kgUse').classList.toggle('hidden', !ok);
+  if (!ok) return null;
+  const bmr = 10*w + 6.25*h - 5*a + (kgP.sx==='m' ? 5 : -161);
+  const keep = Math.round(bmr * Number(kgP.ac) / 10) * 10;
+  const floor = kgP.sx==='m' ? 1500 : 1200;
+  const lose = Math.max(floor, Math.round((keep - 400) / 50) * 50);
+  $('#kgKeep').textContent = keep.toLocaleString('en-MY'); $('#kgLose').textContent = lose.toLocaleString('en-MY');
+  $('#kgKeepBox').classList.toggle('on', kgP.gl==='keep'); $('#kgLoseBox').classList.toggle('on', kgP.gl==='lose');
+  const pick = kgP.gl==='keep' ? keep : lose;
+  $('#kgMsg').textContent = kgP.gl==='keep' ? 'This keeps your weight steady with your usual activity.'
+    : (lose===floor && keep - 400 < floor ? 'We kept it at a safe minimum. Moving a little more each day helps gently too. '
+    : 'About 0.25–0.5 kg a week. ') + 'Slow and steady is kinder to your body and easier to keep, InsyaAllah.';
+  $('#kgUse').textContent = 'Use ' + pick.toLocaleString('en-MY') + ' as my guide';
+  localStorage.setItem('be_kcal_profile', JSON.stringify(Object.assign(kgP, { age:a, h:h, w:w })));
+  return pick;
+}
+$$('#kgSex [data-sx]').forEach(c => c.onclick = () => { kgP.sx = c.dataset.sx; kgCalc(); });
+$$('#kgAct [data-ac]').forEach(c => c.onclick = () => { kgP.ac = c.dataset.ac; kgCalc(); });
+$$('#kgGoal [data-gl]').forEach(c => c.onclick = () => { kgP.gl = c.dataset.gl; kgCalc(); });
+['kgAge','kgH','kgW'].forEach(id => $('#'+id).addEventListener('input', kgCalc));
+function setKcalGoal(v){ localStorage.setItem('be_kcal_goal', String(v)); $('#kgVeil').classList.add('hidden'); renderMaidah(); renderTiles(); toast('Your guide is ' + v.toLocaleString('en-MY') + ' kcal a day'); }
+$('#mdHero').onclick = () => { kgP = kgProfile(); $('#kgAge').value = kgP.age || ''; $('#kgH').value = kgP.h || ''; $('#kgW').value = kgP.w || ''; $('#kgVal').value = kcalGoal(); kgCalc(); $('#kgVeil').classList.remove('hidden'); };
 $('#kgVeil').onclick = e => { if (e.target.id==='kgVeil') $('#kgVeil').classList.add('hidden'); };
-$('#kgSave').onclick = () => { const v = parseInt($('#kgVal').value); if (!(v >= 500 && v <= 6000)){ toast('Choose a number between 500 and 6000'); return; }
-  localStorage.setItem('be_kcal_goal', String(v)); $('#kgVeil').classList.add('hidden'); renderMaidah(); renderTiles(); toast('Saved'); };
+$('#kgUse').onclick = () => { const v = kgCalc(); if (v) setKcalGoal(v); };
+$('#kgSave').onclick = () => { const v = parseInt($('#kgVal').value); if (!(v >= 800 && v <= 6000)){ toast('Choose a number between 800 and 6000'); return; } setKcalGoal(v); };
+/* Good to know: a gentle tip each day */
+const MD_TIPS = {
+  general: ["Drinks count too. A teh tarik is about 150 kcal and an iced Milo about 200. Try <b>kurang manis</b>, or plain water with lemon.", "<b>Teh O kosong</b> and <b>kopi O kosong</b> are almost zero calories. Ask for sugar on the side and add just a little.", "A can of soft drink has about 8 to 10 teaspoons of sugar. Sparkling water with lime gives the same fizz without it.", "Thirsty or hungry? Often it's thirst. Try a glass of water first, then wait ten minutes.", "Keep a bottle of water on your desk. If you can see it, you'll drink it.", "Fruit juice is sweet even with no added sugar. Eating the whole fruit keeps you fuller.", "Sirap, bandung and cordial drinks are mostly sugar. Make them lighter with more water and ice.", "Three-in-one coffee and tea sachets add up. Try a two-in-one, or plain coffee with a little milk.", "Rice adds up quickly. A smaller plate, or half a portion of rice with more vegetables, makes a big difference.", "Use your hand as a guide: a palm of protein, a fist of rice, and two fists of vegetables.", "Try the <b>suku-suku separuh</b> plate: a quarter rice, a quarter protein, and half vegetables and fruit.", "Ask for <b>nasi separuh</b> at the kedai. Most places are happy to do it.", "Gravy is tasty but rich. Ask for <b>kuah sikit</b>, or have it on the side.", "Smaller plates and bowls help. The same plate looks fuller with less food.", "Serve your food once and put the rest away before you sit down. Second helpings are easier to skip that way.", "Brown rice, or white rice mixed with a little brown, keeps you full longer.", "Noodles are like rice. A plate of mee goreng mamak can be around 600 kcal, so enjoy it with an eye on the rest of the day.", "One roti canai is about 300 kcal. Choose dhal over the curry and try one piece instead of two.", "Protein and fibre keep you full longer: eggs, fish, chicken, tempeh, tofu, beans and vegetables.", "Start your meal with vegetables or a clear soup. You'll naturally eat a little less of the rest.", "Add ulam to your plate: pegaga, kacang botol, timun and ulam raja are crunchy, fresh and light.", "Tempeh and tofu are affordable, filling protein. Try them grilled or in a light stir-fry.", "An egg is about 70 to 80 kcal and full of goodness. A boiled egg makes a quick, filling snack.", "Fish is a lovely choice two or three times a week. Ikan bakar or steamed fish is lighter than fried.", "Choose grilled, steamed, boiled or soup dishes more often than fried and santan ones.", "One tablespoon of oil is about 120 kcal. Measure it with a spoon instead of pouring from the bottle.", "Skin and fat on chicken and meat add a lot. Removing the skin is an easy win.", "Oats, wholemeal bread and sweet potato release energy slowly and keep you going longer.", "Sweet kuih and cakes are a treat. Share one, or enjoy half with a cup of tea.", "Plan ahead: a handful of nuts, a fruit or a yoghurt helps when hunger strikes at tea time.", "A small handful of nuts is enough. They're healthy but rich, so keep it to about a palmful.", "Fried snacks like karipap and keropok are easy to overeat. Put a few on a plate and leave the packet away.", "Fruit is sweet and full of fibre. Dates are a Sunnah food, and two or three make a lovely, filling snack.", "A banana is about 100 kcal and comes in its own wrapper. A perfect snack on a busy day.", "Keep tempting snacks out of sight and fruit where you can see it. What you see is what you reach for.", "Craving something sweet after a meal? Try a few slices of fruit, a date, or a cup of warm tea.", "Eating out? Look at the whole menu before you order, and choose with a calm mind rather than a hungry one.", "At the mamak, try roti telur bawang, thosai or chapati with dhal. They're lighter than roti planta or murtabak.", "Sharing is caring. Order one dessert for the table instead of one each.", "At a buffet, walk around once before taking anything, then choose the dishes you really love.", "Fast food? A regular meal instead of a large one, with plain water, saves a few hundred calories.", "Eating at a kenduri? Enjoy it. One rich meal is fine; balance it gently at the next one.", "Eat slowly. It takes about 20 minutes for your body to feel full.", "Put your spoon down between bites. It slows you down without trying.", "Eat at the table, not in front of a screen. You'll notice when you're satisfied.", "Notice the difference between hungry and bored. A short walk or a chat can pass a craving.", "Don't skip meals to \"save\" calories. It usually leads to eating more later.", "A good breakfast makes the rest of the day easier. Try eggs, oats or wholemeal bread.", "Try not to eat late at night. Close the kitchen a couple of hours before bed.", "Shopping hungry makes everything look delicious. Eat something before you go to the market.", "Cooking at home gives you control over oil, salt and sugar, and it's often cheaper too.", "Log your meals soon after you eat. It's easy to forget the small things later.", "Sleep matters. Tired bodies crave more sugar the next day.", "Movement helps more than you think. A 10-minute walk after a meal is good for your blood sugar.", "Take the stairs, park a little further, and walk during phone calls. Small steps add up.", "Stress can make us reach for food. A few deep breaths, a short prayer or dhikr can calm the moment.", "Progress is not a straight line. Weight goes up and down day to day, so look at the trend over weeks.", "No food is \"bad\". It's about how much and how often. Enjoy your favourites mindfully.", "One heavy meal doesn't undo your progress. Just carry on gently with the next one.", "Be kind to yourself. You're building habits for life, not following a diet for a week.", "Your body is an amanah, a trust from Allah. Caring for it is a form of gratitude.", "Celebrate small wins: a glass of water instead of a sweet drink is a win.", "Sunnah of eating: begin with <b>Bismillah</b>. If you forget, say <i>Bismillahi awwalahu wa akhirahu</i> when you remember.", "Sunnah of eating: eat with your right hand, and eat from what is in front of you.", "Sunnah of eating: leave a third for food, a third for drink and a third for air (Tirmidhi).", "Sunnah of eating: the Prophet ﷺ never criticised food. If he liked it he ate it; if not, he left it (Bukhari).", "Sunnah of eating: \"Food for one is enough for two\" (Muslim). Sharing brings barakah.", "Sunnah of eating: eat together. Gathering over food brings barakah (Abu Dawud).", "Sunnah of eating: end your meal with <b>Alhamdulillah</b>, thanking Allah for the provision.", "Sunnah of eating: sit down to eat and drink, and drink in three sips rather than one gulp."],
+  ramadan: ["Break your fast with dates and water, as the Prophet ﷺ did. Then pray Maghrib before the main meal.", "Hastening to break the fast is Sunnah, but take it gently. A slow start helps you eat less overall.", "Don't skip sahur. There is barakah in it (Bukhari), and it makes the day much easier.", "Sahur tip: choose slow-release foods like oats, wholemeal bread, eggs and dates.", "Go easy on salty food at sahur. It makes you thirsty through the day.", "Spread your water between iftar and sahur: a glass at iftar, some after tarawih, and more at sahur.", "At the bazaar Ramadan, decide what you'll buy before you go. Everything looks good when you're fasting.", "Bazaar drinks are often very sweet. Plain water, or one drink shared, is plenty.", "Fried food at iftar is tempting. Pick one fried item and fill the rest of your plate with something lighter.", "Iftar is not a race. Eat slowly, and leave room so tarawih feels light, not heavy.", "Tarawih is gentle movement too. Standing, bowing and prostrating keep you active through Ramadan.", "Sleep a little earlier when you can. Rest makes fasting and worship easier."],
+  raya: ["Eid al-Fitr Sunnah: eat a few dates, an odd number, before going to the Eid prayer (Bukhari).", "Rendang, lemang and ketupat are rich. Enjoy a smaller portion and add salad or acar.", "At open houses, you don't need to eat at every stop. A little at each house is enough.", "Kuih raya are small but they add up. Put a few on a plate instead of eating from the jar.", "Raya drinks like sirap bandung are very sweet. Alternate with plain water.", "After a month of fasting, ease back into normal meals. Your stomach will thank you.", "Fasting six days of Syawal is a beautiful Sunnah (Muslim), and it helps balance the Raya feasting too.", "Visiting family? Take a walk together after the meal. It's good for the body and the bond."],
+  friday: ["Jumu'ah Mubarak. Friday is a good day to send salawat upon the Prophet ﷺ, and to read Surah al-Kahf.", "Jumu'ah Mubarak. Share a meal or some food with a neighbour today. Giving brings barakah.", "Jumu'ah Mubarak. Before you eat today, pause for a moment of shukr for the food in front of you.", "Jumu'ah Mubarak. Make a small intention today: one habit you'd like to keep this coming week."]
+};
+/* which list today: Ramadan, Raya (end of Ramadan, Syawal, Eid al-Adha), Friday, or everyday */
+function tipSeason(d){
+  const h = hParts(d);
+  if (h && h.m===9 && h.d < 25) return { key:'ramadan', label:'RAMADAN TIP' };
+  if (h && ((h.m===9 && h.d >= 25) || h.m===10 || (h.m===12 && h.d >= 9 && h.d <= 13))) return { key:'raya', label:'RAYA TIP' };
+  if (d.getDay()===5) return { key:'friday', label:"JUMU'AH" };
+  return { key:'general', label:'GOOD TO KNOW' };
+}
+/* a mixed order that goes through every tip before any repeats */
+function tipOrder(n, cycle){
+  const a = [...Array(n).keys()]; let x = (cycle * 2654435761 + 12345) >>> 0;
+  for (let i = n-1; i > 0; i--){ x = (x * 1103515245 + 12345) >>> 0; const j = x % (i+1); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+let mdTipExtra = 0;
+function renderTip(){
+  if (!$('#mdTipTxt')) return;
+  const today = midnight(new Date()), sea = tipSeason(today), list = MD_TIPS[sea.key];
+  const day = Math.round((today - new Date(2026,0,1)) / 86400000) + mdTipExtra;
+  const n = list.length, cycle = Math.floor(day / n), pos = ((day % n) + n) % n;
+  $('#mdTipTxt').innerHTML = list[tipOrder(n, cycle)[pos]];
+  $('#mdTip .k').textContent = sea.label;
+}
+$('#mdTipNext').onclick = () => { mdTipExtra++; renderTip(); };
+setTimeout(renderTip, 0);
 /* Food Diary */
 async function loadDiary(){ try{ diary = await BEDB.getDiary(); diaryLoaded = true; renderDiary(); renderMeals(); }catch(e){ if (section==='menu' && mdTab==='diary' && !diaryItems().length) toast(friendlyError(e)); } }
 function renderDiary(){
