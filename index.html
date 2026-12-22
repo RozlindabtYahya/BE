@@ -841,6 +841,42 @@
   .fbrow{display:flex;gap:8px;align-items:center;margin-bottom:8px}
   .fbrow .field{margin:0}.fbrow .n{flex:1.4}.fbrow .p{flex:1}
   .fbrow button{width:34px;height:34px;border-radius:50%;color:#b3a6aa;font-size:18px;flex:none}
+  /* animated card illustrations */
+  .ptile .art{position:absolute;left:0;top:-6px;width:100%;height:auto;display:block}
+  .ptile.photo .art{display:none}
+  .a-tw{animation:atw 2.6s ease-in-out infinite;transform-box:view-box}
+  @keyframes atw{0%,100%{opacity:.25;transform:scale(.6)}50%{opacity:1;transform:scale(1.08)}}
+  .a-page{transform-box:view-box;transform-origin:200px 190px;opacity:0;animation:aflip 4.8s ease-in-out infinite}
+  .a-page.p2{animation-delay:1.6s}.a-page.p3{animation-delay:3.2s}
+  @keyframes aflip{0%{opacity:0;transform:scaleX(1)}3%{opacity:1;transform:scaleX(1)}28%{transform:scaleX(-1);opacity:1}31%{opacity:0;transform:scaleX(-1)}100%{opacity:0;transform:scaleX(-1)}}
+  .a-page path:first-child{animation:ashade 4.8s ease-in-out infinite;animation-delay:inherit}
+  @keyframes ashade{0%,3%{fill:#fffdf8}15%{fill:#efe4d8}28%,100%{fill:#fffdf8}}
+  .a-pen{transform-box:view-box;transform-origin:330px 280px;animation:apen 4s ease-in-out infinite}
+  @keyframes apen{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg)}}
+  .a-moon{animation:amoon 5s ease-in-out infinite}
+  @keyframes amoon{0%,100%{opacity:.75}50%{opacity:1}}
+  .a-steam path{stroke-dasharray:90;animation:asteam 3.2s ease-in-out infinite;opacity:0}
+  .a-steam .s2{animation-delay:1.05s}.a-steam .s3{animation-delay:2.1s}
+  @keyframes asteam{0%{opacity:0;stroke-dashoffset:90;transform:translateY(10px)}30%{opacity:.85}70%{opacity:.5}100%{opacity:0;stroke-dashoffset:0;transform:translateY(-22px)}}
+  .a-lotus{transform-box:view-box;transform-origin:200px 240px;animation:abreathe 4.8s ease-in-out infinite}
+  @keyframes abreathe{0%,100%{transform:scale(.97)}50%{transform:scale(1.04)}}
+  .a-lotus .lp{transform-box:view-box;transform-origin:200px 236px;animation:apetal 4.8s ease-in-out infinite}
+  .a-lotus .l1{--r:-5deg}.a-lotus .l2{--r:5deg}
+  @keyframes apetal{0%,100%{transform:rotate(0)}50%{transform:rotate(var(--r))}}
+  .a-halo{transform-box:view-box;transform-origin:200px 190px;animation:ahalo 4.8s ease-in-out infinite}
+  @keyframes ahalo{0%,100%{opacity:.6;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
+  .a-wave{animation:awave 3.6s ease-in-out infinite}.a-wave.w2{animation-delay:-1.8s}
+  @keyframes awave{0%,100%{transform:translateX(-12px)}50%{transform:translateX(6px)}}
+  .a-drop{animation:adrop 2.4s ease-in-out infinite}
+  @keyframes adrop{0%,100%{opacity:.4;transform:translateY(-4px)}50%{opacity:1;transform:translateY(2px)}}
+  .a-coin{animation:acoin 3.6s cubic-bezier(.5,0,.6,1) infinite}
+  @keyframes acoin{0%{transform:translateY(-150px);opacity:0}12%{opacity:1}38%{transform:translateY(0)}44%{transform:translateY(-6px)}50%{transform:translateY(0)}85%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(0)}}
+  .a-leaf{transform-box:view-box;animation:aleaf 4s ease-in-out infinite}
+  .lf1{transform-origin:246px 150px}.lf2{transform-origin:246px 128px;animation-delay:-2s}
+  @keyframes aleaf{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+  body.still .ptile .art *{animation:none!important}
+  body.still .a-page,body.still .a-steam path{opacity:0}
+  @media (prefers-reduced-motion: reduce){ .ptile .art *{animation:none!important} .a-page,.a-steam path{opacity:0} }
   /* More sheet */
   .mlist{display:flex;flex-direction:column;gap:4px;margin-top:6px}
   .mitem{display:flex;align-items:center;gap:14px;padding:12px 6px;border-radius:14px;text-align:left}
@@ -931,10 +967,79 @@
 
   <div class="hband">
     <div class="hgrid">
-      <button class="ptile" id="cJournal" data-go="journal"><div class="pt"><b>Journal</b><span id="tJournal">Write today's entry</span></div></button>
-      <button class="ptile" id="cMenu" data-go="menu"><div class="pt"><b>Meals</b><span id="tMenu">Nothing yet today</span></div></button>
-      <button class="ptile" id="cFitness" data-go="fitness"><div class="pt"><b>Wellness</b><span id="tFitness">How did you move?</span></div></button>
-      <button class="ptile" id="cFinance" data-go="finance"><div class="pt"><b>Finance</b><span id="tFinance">Coming soon</span></div></button>
+      <button class="ptile" id="cJournal" data-go="journal"><svg class="art" viewBox="0 0 400 400" aria-hidden="true">
+ <defs><linearGradient id="a-gj" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8d4dd"/><stop offset="1" stop-color="#efe6ea"/></linearGradient>
+ <radialGradient id="a-glj" cx=".5" cy=".42" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+ <rect width="400" height="400" fill="url(#a-gj)"/><circle cx="200" cy="170" r="170" fill="url(#a-glj)"/>
+ <g fill="none" stroke="#5b4652" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M200 132c-28-14-62-18-98-12v122c36-6 70-2 98 12 28-14 62-18 98-12V120c-36-6-70-2-98 12z" fill="#fffaf3"/>
+  <path d="M200 132v122"/>
+  <path d="M122 148c22-2 42 1 60 7M122 168c22-2 42 1 60 7M122 188c22-2 42 1 60 7M122 208c16-1 30 1 44 4" stroke-width="2" opacity=".55"/>
+  <path d="M218 155c18-6 38-9 60-7M218 175c18-6 38-9 60-7M218 195c14-4 28-6 42-6" stroke-width="2" opacity=".55"/>
+ </g>
+ <g class="a-pages" fill="#fffdf8" stroke="#5b4652" stroke-width="2.4" stroke-linejoin="round">
+  <g class="a-page p1"><path d="M200 132c28-14 62-18 98-12v122c-36-6-70-2-98 12z"/><path d="M218 155c18-6 38-9 60-7M218 175c18-6 38-9 60-7M218 195c14-4 28-6 42-6" fill="none" stroke-width="2" opacity=".5"/></g>
+  <g class="a-page p2"><path d="M200 132c28-14 62-18 98-12v122c-36-6-70-2-98 12z"/><path d="M218 155c18-6 38-9 60-7M218 175c18-6 38-9 60-7M218 195c14-4 28-6 42-6" fill="none" stroke-width="2" opacity=".5"/></g>
+  <g class="a-page p3"><path d="M200 132c28-14 62-18 98-12v122c-36-6-70-2-98 12z"/><path d="M218 155c18-6 38-9 60-7M218 175c18-6 38-9 60-7M218 195c14-4 28-6 42-6" fill="none" stroke-width="2" opacity=".5"/></g>
+ </g>
+ <g class="a-pen" fill="#fff" stroke="#b88f4a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M300 266l52-80c5-8 16-4 12 5l-45 86-19 7z"/><path d="M314 276l-7 12"/></g>
+ <path class="a-moon" d="M118 62a24 24 0 1 0 22 34 19 19 0 1 1-22-34z" fill="#c9a35d" opacity=".9"/>
+ <g class="a-tw" style="animation-delay:0s;transform-origin:207.0px 81.0px"><svg x="196" y="70" width="22" height="22" viewBox="0 0 20 20" fill="#c9a35d"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></g><g class="a-tw" style="animation-delay:-0.8s;transform-origin:232.0px 104.0px"><svg x="226" y="98" width="12" height="12" viewBox="0 0 20 20" fill="#c9a35d"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></g><g class="a-tw" style="animation-delay:-1.6s;transform-origin:307.0px 87.0px"><svg x="300" y="80" width="14" height="14" viewBox="0 0 20 20" fill="#c9a35d"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></g><g class="a-tw" style="animation-delay:-2.2s;transform-origin:95.0px 115.0px"><svg x="90" y="110" width="10" height="10" viewBox="0 0 20 20" fill="#c9a35d"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></g>
+</svg><div class="pt"><b>Journal</b><span id="tJournal">Write today's entry</span></div></button>
+      <button class="ptile" id="cMenu" data-go="menu"><svg class="art" viewBox="0 0 400 400" aria-hidden="true">
+ <defs><linearGradient id="a-gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7dccf"/><stop offset="1" stop-color="#efe4e6"/></linearGradient>
+ <radialGradient id="a-glm" cx=".5" cy=".45" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+ <rect width="400" height="400" fill="url(#a-gm)"/><circle cx="200" cy="180" r="170" fill="url(#a-glm)"/>
+ <g class="a-steam" fill="none" stroke="#b88f4a" stroke-width="3" stroke-linecap="round">
+  <path class="s1" d="M168 150c-10-14 10-22 0-36s10-22 0-36"/>
+  <path class="s2" d="M200 142c-10-14 10-22 0-36s10-22 0-36"/>
+  <path class="s3" d="M232 150c-10-14 10-22 0-36s10-22 0-36"/>
+ </g>
+ <g fill="none" stroke="#5b4652" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M110 190h180c0 50-40 84-90 84s-90-34-90-84z" fill="#fffaf3"/>
+  <path d="M168 274h64"/>
+  <path d="M120 190c8-22 30-30 48-22 10-20 40-24 56-8 16-12 44-6 52 16 6 4 8 10 8 14" fill="#fff" stroke-width="2.6"/>
+  <circle cx="160" cy="176" r="5" fill="#e8879f" stroke="none"/><circle cx="236" cy="172" r="6" fill="#9fc3a8" stroke="none"/><circle cx="200" cy="168" r="4" fill="#c9a35d" stroke="none"/>
+  <path d="M306 160v108M300 160v24c0 6 12 6 12 0v-24" stroke-width="2.6"/>
+  <path d="M94 168c0 12 0 24 0 100M86 168c0 24 16 24 16 0" stroke-width="2.6"/>
+ </g>
+ <g class="a-tw" style="animation-delay:0s;transform-origin:277.0px 105.0px"><svg x="268" y="96" width="18" height="18" viewBox="0 0 20 20" fill="#c9a35d"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></g><g class="a-tw" style="animation-delay:-1.1s;transform-origin:123.5px 115.5px"><svg x="118" y="110" width="11" height="11" viewBox="0 0 20 20" fill="#c9a35d"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></g><g class="a-tw" style="animation-delay:-2s;transform-origin:304.5px 68.5px"><svg x="300" y="64" width="9" height="9" viewBox="0 0 20 20" fill="#c9a35d"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></g>
+</svg><div class="pt"><b>Meals</b><span id="tMenu">Nothing yet today</span></div></button>
+      <button class="ptile" id="cFitness" data-go="fitness"><svg class="art" viewBox="0 0 400 400" aria-hidden="true">
+ <defs><linearGradient id="a-gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2e4e9"/><stop offset="1" stop-color="#f4d9e1"/></linearGradient>
+ <radialGradient id="a-glw" cx=".5" cy=".45" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+ <rect width="400" height="400" fill="url(#a-gw)"/><circle class="a-halo" cx="200" cy="190" r="120" fill="url(#a-glw)"/>
+ <g class="a-lotus" fill="#fffaf3" stroke="#5b4652" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+  <path class="lp l1" d="M200 236c-8-46-34-74-72-80 4 46 32 76 72 80z"/>
+  <path class="lp l2" d="M200 236c8-46 34-74 72-80-4 46-32 76-72 80z"/>
+  <path d="M200 120c26 28 30 74 0 116-30-42-26-88 0-116z"/>
+  <path d="M200 236c-30-10-62-4-92 16 30 18 62 12 92-16z" fill="#f8dfe6"/>
+  <path d="M200 236c30-10 62-4 92 16-30 18-62 12-92-16z" fill="#f8dfe6"/>
+ </g>
+ <g fill="none" stroke="#5b4652" stroke-width="2.6" stroke-linecap="round" opacity=".7">
+  <path class="a-wave w1" d="M90 284c30 10 60 10 90 0s60-10 90 0 60 10 90 0"/><path class="a-wave w2" d="M120 304c20 6 40 6 60 0s40-6 60 0 40 6 60 0"/>
+ </g>
+ <path class="a-drop" d="M200 92l4 10-4 10-4-10z" fill="#c9a35d"/>
+ <g class="a-tw" style="animation-delay:0s;transform-origin:291.0px 113.0px"><svg x="282" y="104" width="18" height="18" viewBox="0 0 20 20" fill="#c9a35d"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></g><g class="a-tw" style="animation-delay:-1.2s;transform-origin:114.0px 118.0px"><svg x="108" y="112" width="12" height="12" viewBox="0 0 20 20" fill="#c9a35d"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></g><g class="a-tw" style="animation-delay:-2.1s;transform-origin:310.5px 154.5px"><svg x="306" y="150" width="9" height="9" viewBox="0 0 20 20" fill="#c9a35d"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></g>
+</svg><div class="pt"><b>Wellness</b><span id="tFitness">How did you move?</span></div></button>
+      <button class="ptile" id="cFinance" data-go="finance"><svg class="art" viewBox="0 0 400 400" aria-hidden="true">
+ <defs><linearGradient id="a-gf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dcdde6"/><stop offset="1" stop-color="#f3d7df"/></linearGradient>
+ <radialGradient id="a-glf" cx=".5" cy=".45" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+ <rect width="400" height="400" fill="url(#a-gf)"/><circle cx="200" cy="180" r="170" fill="url(#a-glf)"/>
+ <g stroke="#5b4652" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <g fill="#f3e3c3"><ellipse cx="150" cy="262" rx="44" ry="13"/><path d="M106 262v-14M194 262v-14" fill="none"/><ellipse cx="150" cy="248" rx="44" ry="13"/>
+   <path d="M106 248v-14M194 248v-14" fill="none"/><ellipse cx="150" cy="234" rx="44" ry="13"/></g>
+  <g class="a-coin" fill="#f7e7c6"><ellipse cx="150" cy="220" rx="44" ry="13"/><path d="M106 220v-14M194 220v-14" fill="none"/><ellipse cx="150" cy="206" rx="44" ry="13"/></g>
+  <g fill="#f3e3c3"><ellipse cx="246" cy="262" rx="44" ry="13"/><path d="M202 262v-14M290 262v-14" fill="none"/><ellipse cx="246" cy="248" rx="44" ry="13"/>
+   <path d="M202 248v-14M290 248v-14" fill="none"/><ellipse cx="246" cy="234" rx="44" ry="13"/><path d="M202 234v-14M290 234v-14" fill="none"/><ellipse cx="246" cy="220" rx="44" ry="13"/>
+   <path d="M202 220v-14M290 220v-14" fill="none"/><ellipse cx="246" cy="206" rx="44" ry="13"/></g>
+  <path d="M246 200c0-30 0-52 0-74" fill="none"/>
+  <g class="a-leaf lf1"><path d="M246 150c-30 2-46-14-48-40 28 0 46 14 48 40z" fill="#cfe4d6"/></g>
+  <g class="a-leaf lf2"><path d="M246 128c22-2 36-16 36-38-22 0-36 14-36 38z" fill="#cfe4d6"/></g>
+ </g>
+ <g class="a-tw" style="animation-delay:0s;transform-origin:306.0px 106.0px"><svg x="296" y="96" width="20" height="20" viewBox="0 0 20 20" fill="#c9a35d"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></g><g class="a-tw" style="animation-delay:-1.3s;transform-origin:130.0px 156.0px"><svg x="124" y="150" width="12" height="12" viewBox="0 0 20 20" fill="#c9a35d"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></g><g class="a-tw" style="animation-delay:-2.2s;transform-origin:175.0px 97.0px"><svg x="170" y="92" width="10" height="10" viewBox="0 0 20 20" fill="#c9a35d"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></g>
+</svg><div class="pt"><b>Finance</b><span id="tFinance">Coming soon</span></div></button>
     </div>
   </div>
 
@@ -1402,7 +1507,7 @@
     <div class="mlist">
 <button class="mitem" data-more="menu"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="3.5"/></svg></span><span><b>Meals</b><small>Photos, notes and calories</small></span></button><button class="mitem" data-more="fitness"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10z"/></svg></span><span><b>Wellness</b><small>Movement, mood and stress</small></span></button><button class="mitem" data-more="finance"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg></span><span><b>Finance</b><small>Budget, sadaqah and funds</small></span></button><button class="mitem" data-more="planner"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Plan My Day</b><small>Your day, around your prayers</small></span></button><button class="mitem" data-more="calendar"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>Calendar</b><small>Reminders and special days</small></span></button><button class="mitem" data-more="todo"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7h11M9 12h11M9 17h11"/><path d="M3.5 7l1 1 2-2M3.5 12l1 1 2-2"/></svg></span><span><b>To Do</b><small>One at a time</small></span></button><button class="mitem" data-more="settings"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span><span><b>Settings</b><small>Name, prayer zone, motion</small></span></button>
     </div>
-    <div class="bever">BE. version 3.8 · be-v48</div>
+    <div class="bever">BE. version 3.9 · be-v49</div>
   </div>
 </div>
 
@@ -2413,7 +2518,9 @@ function glitterFx(host, opt){
 function applyCards(){
   const P = window.BE_CARDS || {};
   const map = { cJournal:'journal', cMenu:'menu', cFitness:'fitness', cFinance:'finance' };
-  Object.keys(map).forEach(id => { const c = $('#'+id), src = P[map[id]]; if (c && src){ c.style.backgroundImage = 'url("'+src+'")'; c.classList.toggle('photo', !!(P.photo && P.photo[map[id]])); } });
+  // the cards show BE's animated illustrations; a real photo (card-pics.js with photo: { journal:true }) replaces them
+  Object.keys(map).forEach(id => { const c = $('#'+id), k = map[id], isPhoto = !!(P.photo && P.photo[k] && P[k]);
+    if (!c) return; c.classList.toggle('photo', isPhoto); c.style.backgroundImage = isPhoto ? 'url("'+P[k]+'")' : 'none'; });
   const b = $('#hBanner');
   if (b && P.banner) b.style.backgroundImage = 'url("'+P.banner+'")';
   glitterFx(b, { seed: 7, lamps: BANNER_LAMPS, stars: BANNER_STARS, dust: 26, dustTop: 30, dustRight: true });
