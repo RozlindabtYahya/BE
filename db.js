@@ -110,6 +110,12 @@
     async getDiary() { const l = await call('getDiary'); this.cacheList('diary', l); return l; },
     saveDiary(item) { return call('saveDiary', { item: item }); },
     deleteDiary(id) { return call('deleteDiary', { id: id }); },
+    async getGroceries() { const l = await call('getGroceries'); this.cacheList('groceries', l); return l; },
+    saveGroceries(items) { return call('saveGroceries', { items: items }); },
+    deleteGroceries(ids) { return call('deleteGroceries', { ids: ids }); },
+    async getRecipes() { const l = await call('getRecipes'); this.cacheList('recipes', l); return l; },
+    saveRecipe(item) { return call('saveRecipe', { item: item }); },
+    deleteRecipe(id) { return call('deleteRecipe', { id: id }); },
     getMealWeek(from, to) { return call('getMealWeek', { from: from, to: to }); },
 
     /** Finance */
