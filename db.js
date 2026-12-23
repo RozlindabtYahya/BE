@@ -116,6 +116,9 @@
     async getRecipes() { const l = await call('getRecipes'); this.cacheList('recipes', l); return l; },
     saveRecipe(item) { return call('saveRecipe', { item: item }); },
     deleteRecipe(id) { return call('deleteRecipe', { id: id }); },
+    async getMealPlan(from, to) { const l = await call('getMealPlan', { from: from, to: to }); this.cacheList('mplan_' + from, l); return l; },
+    saveMealPlans(items) { return call('saveMealPlans', { items: items }); },
+    deleteMealPlan(id) { return call('deleteMealPlan', { id: id }); },
     getMealWeek(from, to) { return call('getMealWeek', { from: from, to: to }); },
 
     /** Finance */
