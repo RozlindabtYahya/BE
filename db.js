@@ -127,6 +127,8 @@
     saveFund(item) { return call('saveFund', { item: item }); },
     deleteFund(id) { return call('deleteFund', { id: id }); },
     saveFinSettings(settings) { return call('saveFinSettings', { settings: settings }); },
+    saveDebt(item) { return call('saveDebt', { item: item }); },
+    deleteDebt(id) { return call('deleteDebt', { id: id }); },
 
     /** Plan My Day */
     async getPlans() { const l = await call('getPlans'); this.cacheList('plans', l); return l; },
