@@ -1084,6 +1084,12 @@
   @keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-5px) rotate(4deg)}}
   .fzk{margin-top:18px}
   body.still .fsadm,body.still .fdh,body.still #fRaya .fraya,body.still .fpath .pd,body.still .rlan,body.still .rket,body.still .fgl{animation:none}
+  .mtray{margin-top:12px;border-radius:18px;padding:10px 12px;background:linear-gradient(135deg,#fde9ee,#f3eef0 55%,#e3efee)}
+  .mtray .mth{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.8px;font-weight:700;color:#3f706f;text-transform:uppercase;margin-bottom:4px}
+  .mti{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid rgba(255,255,255,.8)}
+  .mti .mtn{flex:1;min-width:0;text-align:left}.mti .mtn b{display:block;font-size:13.5px;font-weight:600}.mti .mtn small{display:block;font-size:11px;color:#6e6a70}
+  .mti em{font-style:normal;font-size:12px;color:#5e5a60;white-space:nowrap}.mti .mtx{color:#b9a9b0;font-size:19px;padding:0 2px 0 6px}
+  .maddmore{display:block;width:100%;margin-top:14px;border:1.5px dashed #f0b9c7;border-radius:14px;padding:11px;color:#d26f88;font-weight:700;font-size:13px;background:#fff}
   /* More sheet */
   .mlist{display:flex;flex-direction:column;gap:4px;margin-top:6px}
   .mitem{display:flex;align-items:center;gap:14px;padding:12px 6px;border-radius:14px;text-align:left}
@@ -1612,8 +1618,9 @@
       <button class="chip" data-type="Dinner">Dinner</button>
       <button class="chip" data-type="Snack">Snack</button>
     </div>
+    <div class="mtray hidden" id="mTray"><div class="mth"><b id="mTrayT"></b><span id="mTrayK"></span></div><div id="mTrayList"></div></div>
     <div class="row">
-      <div style="flex:2"><label class="lbl">Food name</label><input id="mName" class="field" placeholder="e.g. Nasi lemak ayam"></div>
+      <div style="flex:2"><label class="lbl" id="mNameLbl">Food name</label><input id="mName" class="field" placeholder="e.g. Nasi lemak ayam"></div>
       <div style="flex:1"><label class="lbl">Time</label><input id="mTime" class="field" type="time"></div>
     </div>
     <label class="lbl">Photo</label>
@@ -1632,6 +1639,7 @@
       <button class="ai-btn" id="aiBtn">Guess calories</button>
     </div>
     <div class="ai-box hidden" id="aiBox"></div>
+    <button class="maddmore" id="mAddMore" type="button">+ Add another food to this meal</button>
     <button class="btn dark mt" id="mealSave">Save</button>
     <button class="btn ghost mt hidden" id="mealDelete">Delete</button>
     <button class="btn mt" id="mealCancel">Cancel</button>
@@ -1943,7 +1951,7 @@
     <div class="mlist">
 <button class="mitem" data-more="menu"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="3.5"/></svg></span><span><b>Maidah</b><small>Meals, water and your Food Diary</small></span></button><button class="mitem" data-more="fitness"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10z"/></svg></span><span><b>Wellness</b><small>Movement, mood and stress</small></span></button><button class="mitem" data-more="finance"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg></span><span><b>Finance</b><small>Budget, sadaqah and funds</small></span></button><button class="mitem" data-more="planner"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Plan My Day</b><small>Your day, around your prayers</small></span></button><button class="mitem" data-more="calendar"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>Calendar</b><small>Reminders and special days</small></span></button><button class="mitem" data-more="todo"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7h11M9 12h11M9 17h11"/><path d="M3.5 7l1 1 2-2M3.5 12l1 1 2-2"/></svg></span><span><b>To Do</b><small>One at a time</small></span></button><button class="mitem" data-more="settings"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span><span><b>Settings</b><small>Name, prayer zone, motion</small></span></button>
     </div>
-    <div class="bever">BE. version 4.6 · be-v56</div>
+    <div class="bever">BE. version 4.7 · be-v57</div>
   </div>
 </div>
 
@@ -4455,7 +4463,8 @@ function setPhotoPreview(src){
   }
 }
 function openMeal(m){
-  editing = m || null; photoData = null; thumbData = null; removePhoto = false;
+  editing = m || null; photoData = null; thumbData = null; removePhoto = false; mTray = []; renderTray();
+  $('#mealCancel').dataset.c = ''; $('#mealCancel').textContent = 'Cancel';
   calSource = m ? (m.CalSource||'') : '';
   $('#mealTitle').textContent = m ? 'Edit food' : 'Add food';
   setMealType(m ? mealTypeEn(m.MealType) : guessMealType());
@@ -4467,7 +4476,7 @@ function openMeal(m){
   $('#aiBox').classList.add('hidden');
   if (m && m.CalNote){ $('#aiBox').textContent = m.CalNote; $('#aiBox').classList.remove('hidden'); }
   setPhotoPreview(m && m.Thumb ? m.Thumb : null);
-  $('#mealDelete').classList.toggle('hidden', !m);
+  $('#mealDelete').classList.toggle('hidden', !m); $('#mAddMore').classList.toggle('hidden', !!m);
   $('#mealVeil').classList.remove('hidden');
 }
 function setUnit(u){ $$('#mUnits [data-unit]').forEach(c => c.classList.toggle('on', c.dataset.unit===u)); }
@@ -4476,9 +4485,44 @@ function portionTxt(q, u){ q = Number(q)||0; if (!u) return q && q!==1 ? '× ' +
 $$('#mUnits [data-unit]').forEach(c => c.onclick = () => { setUnit(c.classList.contains('on') ? '' : c.dataset.unit); if (c.dataset.unit==='g' && Number($('#mQty').value) <= 5) $('#mQty').value = '100'; });
 const qStep = d => { const g = getUnit()==='g'; let v = Number($('#mQty').value)||0; v = g ? Math.max(10, v + d*10) : Math.max(0.5, Math.round((v + d*0.5)*2)/2); $('#mQty').value = String(v); };
 $('#qMinus').onclick = () => qStep(-1); $('#qPlus').onclick = () => qStep(1);
-function closeMeal(){ $('#mealVeil').classList.add('hidden'); editing=null; }
+function closeMeal(){ $('#mealVeil').classList.add('hidden'); editing=null; mTray = []; }
+/* several foods in one meal: a little tray, saved together */
+let mTray = [];
+function formMeal(){
+  const aiBox = $('#aiBox');
+  const m = { Name: $('#mName').value.trim(), Description: $('#mDesc').value.trim(), Calories: $('#mKcal').value, Qty: $('#mQty').value, Unit: getUnit(),
+    CalSource: $('#mKcal').value ? (calSource||'Manual') : '', CalNote: aiBox.classList.contains('hidden') ? '' : aiBox.innerText.replace(/\s+\n/g,'\n').trim() };
+  if (photoData){ m.photo = photoData; m.thumb = thumbData; }
+  return m;
+}
+function fillForm(m){
+  $('#mName').value = m ? m.Name : ''; $('#mDesc').value = m ? m.Description : ''; $('#mQty').value = m && Number(m.Qty) ? String(Number(m.Qty)) : '1'; setUnit(m ? m.Unit : '');
+  $('#mKcal').value = m ? m.Calories : ''; calSource = m ? m.CalSource : '';
+  const box = $('#aiBox'); box.classList.add('hidden'); if (m && m.CalNote){ box.textContent = m.CalNote; box.classList.remove('hidden'); }
+  photoData = m && m.photo || null; thumbData = m && m.thumb || null; setPhotoPreview(thumbData || photoData || null);
+}
+function renderTray(){
+  const n = mTray.length, cur = $('#mName').value.trim() ? 1 : 0;
+  $('#mTray').classList.toggle('hidden', !n);
+  $('#mNameLbl').textContent = n ? 'Next food' : 'Food name';
+  const k = mTray.reduce((a,x) => a + (Number(x.Calories)||0), 0);
+  $('#mTrayT').textContent = 'On your tray · ' + n + (n===1 ? ' food' : ' foods'); $('#mTrayK').textContent = k ? k + ' kcal' : '';
+  const L = $('#mTrayList'); L.innerHTML = '';
+  mTray.forEach((x,i) => { const r = el('div','mti');
+    const t = el('button','mtn'); t.appendChild(el('b','',x.Name)); const sub = [portionTxt(x.Qty, x.Unit), x.Description].filter(Boolean).join(' · '); if (sub) t.appendChild(el('small','',sub));
+    t.onclick = () => { const cur2 = formMeal(); mTray.splice(i,1); if (cur2.Name) mTray.push(cur2); fillForm(x); renderTray(); $('#mName').focus(); };
+    r.appendChild(t); r.appendChild(el('em','', x.Calories ? x.Calories + ' kcal' : ''));
+    const d = el('button','mtx','×'); d.setAttribute('aria-label','Remove'); d.onclick = () => { mTray.splice(i,1); renderTray(); }; r.appendChild(d);
+    L.appendChild(r); });
+  const total = n + cur; $('#mealSave').textContent = editing ? 'Save' : total > 1 ? 'Save ' + total + ' foods' : 'Save';
+}
+$('#mName').addEventListener('input', () => { if (mTray.length) renderTray(); });
+$('#mAddMore').onclick = () => {
+  const m = formMeal(); if (!m.Name){ toast('Fill in this food first'); $('#mName').focus(); return; }
+  mTray.push(m); fillForm(null); renderTray(); toast(m.Name + ' is on your tray');
+  $('#mealVeil .sheet').scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => $('#mName').focus(), 300);
+};
 $('#addMeal').onclick = () => openMeal(null);
-$('#mealCancel').onclick = closeMeal;
 $('#mealVeil').onclick = e => { if (e.target.id==='mealVeil') closeMeal(); };
 
 $('#photoDrop').onclick = async () => {
@@ -4538,24 +4582,39 @@ $('#aiBtn').onclick = async () => {
 $('#mKcal').addEventListener('input', () => { calSource = calSource==='AI' ? 'AI (edited)' : (calSource||'Manual'); });
 
 $('#mealSave').onclick = async () => {
-  const name = $('#mName').value.trim();
-  if (!name){ toast('Please fill in the food name'); $('#mName').focus(); return; }
-  const aiBox = $('#aiBox');
-  const meal = { Date: current, Time: $('#mTime').value, MealType: getMealType(), Name: name,
-    Description: $('#mDesc').value.trim(), Calories: $('#mKcal').value, Qty: $('#mQty').value, Unit: getUnit(),
-    CalSource: $('#mKcal').value ? (calSource||'Manual') : '',
-    CalNote: aiBox.classList.contains('hidden') ? '' : aiBox.innerText.replace(/\s+\n/g,'\n').trim() };
-  if (photoData){ meal.photo = photoData; meal.thumb = thumbData; }
-  const btn = $('#mealSave'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Saving…';
-  try{
-    let saved;
-    if (editing){ meal.ID = editing.ID; if (removePhoto) meal.removePhoto = true; saved = await BEDB.updateMeal(meal); }
-    else saved = await BEDB.addMeal(meal);
-    day.meals = (day.meals||[]).filter(m => m.ID!==saved.ID).concat([saved]).sort((a,b)=>String(a.Time).localeCompare(String(b.Time)));
-    BEDB.cacheDay(current, day); renderMeals(); renderTiles(); closeMeal(); toast('Saved ✓');
-  }catch(e){ toast(friendlyError(e), 4000); }
-  finally{ btn.disabled = false; btn.textContent = 'Save'; }
+  const cur = formMeal();
+  if (editing){
+    if (!cur.Name){ toast('Please fill in the food name'); $('#mName').focus(); return; }
+    const meal = Object.assign({ Date: current, Time: $('#mTime').value, MealType: getMealType() }, cur);
+    const btn = $('#mealSave'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Saving…';
+    try{
+      meal.ID = editing.ID; if (removePhoto) meal.removePhoto = true;
+      const saved = await BEDB.updateMeal(meal);
+      day.meals = (day.meals||[]).filter(m => m.ID!==saved.ID).concat([saved]).sort((a,b)=>String(a.Time).localeCompare(String(b.Time)));
+      BEDB.cacheDay(current, day); renderMeals(); renderTiles(); closeMeal(); toast('Saved ✓');
+    }catch(e){ toast(friendlyError(e), 4000); }
+    finally{ btn.disabled = false; btn.textContent = 'Save'; }
+    return;
+  }
+  const list = mTray.slice(); if (cur.Name) list.push(cur);
+  if (!list.length){ toast('Please fill in the food name'); $('#mName').focus(); return; }
+  const base = { Date: current, Time: $('#mTime').value, MealType: getMealType() };
+  const btn = $('#mealSave'); btn.disabled = true; let done = 0; const left = [];
+  for (const m of list){
+    btn.innerHTML = '<span class="spin"></span> Saving' + (list.length > 1 ? ' ' + (done+1) + ' of ' + list.length : '') + '…';
+    try{
+      const saved = await BEDB.addMeal(Object.assign({}, base, m)); done++;
+      day.meals = (day.meals||[]).filter(x => x.ID!==saved.ID).concat([saved]).sort((a,b)=>String(a.Time).localeCompare(String(b.Time)));
+    }catch(e){ left.push(m); if (left.length===1) toast(friendlyError(e), 4000); }
+  }
+  BEDB.cacheDay(current, day); renderMeals(); renderTiles();
+  btn.disabled = false;
+  if (!left.length){ closeMeal(); toast(done > 1 ? done + ' foods saved ✓' : 'Saved ✓'); }
+  else { mTray = left.slice(0, -1); fillForm(left[left.length-1]); renderTray(); if (done) toast(done + ' saved. ' + left.length + ' still here, please try again', 4500); }
 };
+$('#mealCancel').onclick = () => { const btn = $('#mealCancel');
+  if (mTray.length && btn.dataset.c!=='1'){ btn.dataset.c = '1'; btn.textContent = 'Tap again to discard your tray'; setTimeout(() => { btn.dataset.c=''; btn.textContent='Cancel'; }, 3000); return; }
+  closeMeal(); };
 $('#mealDelete').onclick = async () => {
   if (!editing) return;
   const btn = $('#mealDelete');
