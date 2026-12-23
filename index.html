@@ -1025,6 +1025,65 @@
   .ryrow{display:flex;gap:6px;align-items:center;margin-top:8px}.ryrow .field{margin:0;min-width:0}.ryrow .n{flex:1.5}.ryrow .a{flex:1}.ryrow .e{width:58px;flex:none}.ryrow button{color:#c9b7bf;font-size:20px;padding:0 2px}
   .rytot{display:flex;justify-content:space-between;align-items:center;margin-top:10px}.ryadd{font-size:12.5px;color:#d26f88;font-weight:700}.rytot b{font-size:13px}
   body.fhide .finpage .fdh .big,body.fhide .finpage .fdh p,body.fhide .finpage .fdi .r b,body.fhide .finpage .fraya .big,body.fhide .finpage .fraya .row em,body.fhide .finpage .fzk small{filter:blur(7px);user-select:none}
+  /* Finance: magical cards */
+  .fsadm{position:relative;overflow:hidden;display:flex;gap:12px;align-items:center;width:calc(100% + 32px);margin:14px -16px 0;padding:18px 18px;text-align:left;color:#2b2b2d;
+    background:linear-gradient(120deg,#c9d3d6,#f2c9d4 30%,#e9eef0 50%,#a9cfcd 72%,#f3cdd7);background-size:260% 260%;animation:pan 14s ease-in-out infinite alternate}
+  .fsadm .fic{width:42px;height:42px;border-radius:14px;flex:none;display:grid;place-items:center;position:relative;z-index:2;box-shadow:0 4px 12px rgba(180,120,140,.18)}.fsadm .fic svg{width:22px;height:22px}
+  .fsadm>div{position:relative;z-index:2}.fsadm .lbl2{font-size:10px;letter-spacing:1.4px;font-weight:700;color:#8a4f62}
+  .fsadm b{display:block;font-size:17px;margin-top:2px}.fsadm small{font-size:11.5px;color:#5e5359}
+  .fsadm .fbar{background:rgba(255,255,255,.65);height:6px}.fsadm .fbar i{background:linear-gradient(90deg,#e8879f,#fff3c4)}
+  .fsadm .ch{position:relative;z-index:2;color:#8a7880;font-size:22px}
+  .fsadm .fsp{fill:#fff;z-index:1}.fsadm .m1{right:22px;top:12px;width:16px;height:16px}.fsadm .m2{right:52px;top:40px;width:9px;height:9px;animation-delay:-.9s}
+  .fsadm .m3{right:96px;top:10px;width:7px;height:7px;animation-delay:-1.7s}.fsadm .m4{right:130px;bottom:12px;width:10px;height:10px;animation-delay:-2.3s}
+  .fgl{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;opacity:0;animation:rise 6s linear infinite;z-index:1}
+  .fgl.g1{left:30%;bottom:6px;--dx:12px}.fgl.g2{left:48%;bottom:4px;--dx:-14px;animation-delay:-1.5s}.fgl.g3{left:64%;bottom:8px;--dx:8px;animation-delay:-3s}.fgl.g4{left:80%;bottom:2px;--dx:-6px;animation-delay:-4.2s}.fgl.g5{left:90%;bottom:10px;--dx:10px;animation-delay:-2.2s}
+  body.fhide .finpage .fsadm b,body.fhide .finpage #fBudSum{filter:blur(7px);user-select:none}
+  .ffold{margin-top:12px;border:1px solid #f1e6ea;border-radius:20px;background:#fff;box-shadow:0 6px 18px rgba(165,124,130,.08);overflow:hidden}
+  .ffh{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 16px;color:#2b2b2d}
+  .ffh .fic{width:36px;height:36px;border-radius:12px;flex:none;display:grid;place-items:center}.ffh .fic svg{width:19px;height:19px}.ffh .fi1{background:#e3efee;color:#4f8584}.ffh .fi2{background:#fde4ea;color:#d9708b}
+  .ffh b{display:block;font-size:15px}.ffh small{font-size:12px;color:#8c8389}
+  .ffh .chev{margin-left:auto;color:#c9b7bf;font-size:24px;line-height:1;transition:transform .25s}.ffold.open .chev{transform:rotate(90deg)}
+  .ffb{padding:0 16px 12px;animation:up .2s ease}.fbtools{display:flex;justify-content:flex-end;border-top:1px solid #f5eff1;padding-top:8px}.fbtools button{font-size:12px;color:var(--pk);font-weight:700;padding:2px 0 4px}
+  #fTx .ftx:first-child{border-top:1px solid #f5eff1}
+  .fcar{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:12px -16px 0;padding:2px 16px 6px;scroll-padding:0 16px}.fcar::-webkit-scrollbar{display:none}
+  .fcar .ffund{flex:0 0 58%;scroll-snap-align:start;min-height:138px;box-shadow:0 6px 16px rgba(165,124,130,.08)}
+  .fcdots{display:flex;justify-content:center;gap:5px;margin-top:4px}.fcdots i{width:6px;height:6px;border-radius:9px;background:#eadde2;transition:all .25s}.fcdots i.on{width:16px;background:#e8879f}
+  .fdh{position:relative;overflow:hidden;background:linear-gradient(120deg,#fde9ee,#f3eef0 40%,#e3efee 70%,#fbe7ee);background-size:220% 220%;animation:pan 16s ease-in-out infinite alternate}
+  .fdh .fsp{fill:#fff}.fdh .d1{right:20px;top:14px;width:13px;height:13px}.fdh .d2{right:44px;top:34px;width:7px;height:7px;animation-delay:-1.2s}
+  .fpath{display:block;width:100%;height:auto;margin:6px 0 2px;overflow:visible}
+  .fpath .pd{fill:none;stroke:#b9aab1;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:.1 2.6;animation:march 1.6s linear infinite}
+  .fpath .pf{fill:none;stroke:url(#fpg);stroke-width:4;stroke-linecap:round}
+  .fpath .pst{fill:#e8879f}.fpath .pme{fill:rgba(255,255,255,.9);stroke:#e8879f;stroke-width:2;animation:pmep 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.fpath .pme2{fill:#e8879f}
+  @keyframes march{to{stroke-dashoffset:-2.7}}
+  @keyframes pmep{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+  .fns span.ns{background:linear-gradient(135deg,#fdeef2,#f9dbe3);color:#c2667e;font-weight:700}.fns span.ns::after{color:#e8879f}
+  #fRaya .fraya{margin:20px -16px 0;border-radius:0;padding:18px 18px 16px;min-height:150px;color:#2b2b2d;
+    background:linear-gradient(120deg,#a9c9c8,#d6dadd 45%,#f3cdd7 75%,#c9dcdc);background-size:200% 200%;animation:pan 16s ease-in-out infinite alternate}
+  #fRaya .lbl2,#fRaya .big,#fRaya .rp,#fRaya .fbar,#fRaya .rows,#fRaya .bt{position:relative;z-index:2}
+  #fRaya .lbl2{color:#3f706f;opacity:1}#fRaya .lbl2,#fRaya .big,#fRaya .rp{max-width:64%}#fRaya .big{font-size:21px}#fRaya .rp{font-size:12px;color:#4f5357;line-height:1.45;margin-top:2px}
+  #fRaya .fbar{max-width:64%;background:rgba(255,255,255,.7)}#fRaya .fbar i{background:linear-gradient(90deg,#e8879f,#e9b65a)}
+  #fRaya .rows{margin-top:14px}#fRaya .row{border-top-color:rgba(255,255,255,.75)}
+  #fRaya .bt button.s{background:#fff;color:#3f706f}#fRaya .bt button.e{border-color:rgba(43,43,45,.25);color:#2b2b2d;background:rgba(255,255,255,.35)}
+  .rart{position:absolute;right:0;top:0;width:50%;height:150px;z-index:1;pointer-events:none}
+  .rmoon{position:absolute;right:22px;top:14px;width:40px;animation:mglow 3.6s ease-in-out infinite, mfloat 6s ease-in-out infinite}
+  @keyframes mglow{0%,100%{filter:drop-shadow(0 0 4px rgba(255,236,170,.7)) drop-shadow(0 0 2px #fff)}50%{filter:drop-shadow(0 0 16px rgba(255,226,140,1)) drop-shadow(0 0 6px #fff)}}
+  @keyframes mfloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-4px) rotate(4deg)}}
+  .rst{position:absolute;fill:#fff;animation:kst 2.6s ease-in-out infinite;filter:drop-shadow(0 0 3px rgba(255,255,255,.9))}.rst svg{display:block;width:100%;height:100%}
+  .rst:nth-child(odd){fill:#f3d27f;filter:drop-shadow(0 0 4px rgba(243,210,127,.9))}
+  .rst.s1{right:74px;top:10px;width:11px;height:11px}.rst.s2{right:8px;top:60px;width:9px;height:9px;animation-delay:-.8s}.rst.s3{right:110px;top:44px;width:7px;height:7px;animation-delay:-1.6s}
+  .rst.s4{right:70px;top:98px;width:6px;height:6px;animation-delay:-2.1s}.rst.s5{right:140px;top:16px;width:6px;height:6px;animation-delay:-1.1s}
+  .rst.s6{right:160px;top:70px;width:8px;height:8px;animation-delay:-.4s}.rst.s7{right:12px;top:8px;width:7px;height:7px;animation-delay:-1.9s}
+  .rst.s8{right:128px;top:104px;width:5px;height:5px;animation-delay:-2.4s}.rst.s9{right:46px;top:120px;width:7px;height:7px;animation-delay:-.6s}
+  .rst.s10{right:96px;top:128px;width:5px;height:5px;animation-delay:-1.4s}.rst.s11{right:178px;top:36px;width:5px;height:5px;animation-delay:-2.7s}
+  .rst.s12{right:58px;top:50px;width:5px;height:5px;animation-delay:-.2s}.rst.s13{right:150px;top:126px;width:6px;height:6px;animation-delay:-1.7s}.rst.s14{right:4px;top:118px;width:5px;height:5px;animation-delay:-2.2s}
+  .rlan{position:absolute;right:78px;top:-2px;width:26px;transform-origin:50% 0;animation:swing 3.4s ease-in-out infinite, lglow 2.4s ease-in-out infinite}
+  @keyframes lglow{0%,100%{filter:drop-shadow(0 0 3px rgba(255,214,120,.6))}50%{filter:drop-shadow(0 0 12px rgba(255,214,120,1))}}
+  .rlan .rglow{animation:flick 1.8s ease-in-out infinite}
+  @keyframes swing{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+  .rket{position:absolute;right:24px;top:68px;width:34px;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 3px 6px rgba(0,0,0,.12))}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-5px) rotate(4deg)}}
+  .fzk{margin-top:18px}
+  body.still .fsadm,body.still .fdh,body.still #fRaya .fraya,body.still .fpath .pd,body.still .rlan,body.still .rket,body.still .fgl{animation:none}
   /* More sheet */
   .mlist{display:flex;flex-direction:column;gap:4px;margin-top:6px}
   .mitem{display:flex;align-items:center;gap:14px;padding:12px 6px;border-radius:14px;text-align:left}
@@ -1389,20 +1448,25 @@
       <div class="three"><div><span>MONEY IN</span><b id="fIn">0</b></div><div><span>SPENT</span><b id="fOut">0</b></div><div><span>SAVED</span><b id="fSaved">0</b></div></div>
     </div>
     <button class="fpay hidden" id="fPayBtn"></button>
-    <button class="fcard fsad" id="fSad"></button>
-    <button class="fzk" id="fZakat"></button>
+    <button class="fsadm" id="fSad"></button>
     <div id="fMuh"></div>
-    <div class="fsech"><b>Budget</b><button id="fEditBudget">Edit</button></div>
-    <div class="fcard" id="fCats"></div>
+    <div class="ffold" id="fBudBox">
+      <button class="ffh" id="fBudHead"><span class="fic fi1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9l7.8 4.5A9 9 0 1 1 12 3z"/><path d="M15 3.5A9 9 0 0 1 20.5 12H15z"/></svg></span><div><b>Budget</b><small id="fBudSum"></small></div><span class="chev">›</span></button>
+      <div class="ffb hidden" id="fBudBody"><div class="fbtools"><button id="fEditBudget">Edit budget</button></div><div id="fCats"></div></div>
+    </div>
+    <div class="ffold" id="fRecBox">
+      <button class="ffh" id="fRecHead"><span class="fic fi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".6"/><circle cx="4" cy="12" r=".6"/><circle cx="4" cy="18" r=".6"/></svg></span><div><b>Records this month</b><small id="fTxCount"></small></div><span class="chev">›</span></button>
+      <div class="ffb hidden" id="fRecBody"><div id="fTx"></div></div>
+    </div>
+    <div class="fsech"><b>My Funds · Tabung</b><button id="fNewFund">+ New fund</button></div>
+    <div class="fcar" id="fFunds"></div>
+    <div class="fcdots" id="fFundDots"></div>
     <div class="fsech"><b>Debt-free path</b><button id="fNewDebt">+ Add a debt</button></div>
     <div id="fDebt"></div>
-    <div class="fsech"><b>My Funds · Tabung</b><button id="fNewFund">+ New fund</button></div>
-    <div class="ffunds" id="fFunds"></div>
-    <div id="fRaya"></div>
     <div class="fsech"><b>No-spend days</b><small id="fNsCount"></small></div>
     <div class="fcard" id="fNs"></div>
-    <div class="fsech"><b>Records this month</b><small id="fTxCount"></small></div>
-    <div class="fcard" id="fTx"></div>
+    <div id="fRaya"></div>
+    <button class="fzk" id="fZakat"></button>
     <button class="fset" id="fSettings">Payday, salary and sadaqah target ›</button>
     <button class="ffab" id="fAdd">+ Add</button>
   </section>
@@ -1879,7 +1943,7 @@
     <div class="mlist">
 <button class="mitem" data-more="menu"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="3.5"/></svg></span><span><b>Maidah</b><small>Meals, water and your Food Diary</small></span></button><button class="mitem" data-more="fitness"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10z"/></svg></span><span><b>Wellness</b><small>Movement, mood and stress</small></span></button><button class="mitem" data-more="finance"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg></span><span><b>Finance</b><small>Budget, sadaqah and funds</small></span></button><button class="mitem" data-more="planner"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Plan My Day</b><small>Your day, around your prayers</small></span></button><button class="mitem" data-more="calendar"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>Calendar</b><small>Reminders and special days</small></span></button><button class="mitem" data-more="todo"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7h11M9 12h11M9 17h11"/><path d="M3.5 7l1 1 2-2M3.5 12l1 1 2-2"/></svg></span><span><b>To Do</b><small>One at a time</small></span></button><button class="mitem" data-more="settings"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span><span><b>Settings</b><small>Name, prayer zone, motion</small></span></button>
     </div>
-    <div class="bever">BE. version 4.4 · be-v54</div>
+    <div class="bever">BE. version 4.6 · be-v56</div>
   </div>
 </div>
 
@@ -2577,15 +2641,17 @@ function renderFinance(){
   $('#fPayBtn').textContent = '+ Add my salary · ' + rm(S.salary);
   // sadaqah
   const tgt = num(S.sadaqah);
-  $('#fSad').innerHTML = '<div class="fic" style="background:#fff;color:#b08a5a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10z"/></svg></div>'
+  $('#fSad').innerHTML = '<span class="fsp m1"><svg viewBox="0 0 20 20"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></span><span class="fsp m2"><svg viewBox="0 0 20 20"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></span><span class="fsp m3"><svg viewBox="0 0 20 20"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></span><span class="fsp m4"><svg viewBox="0 0 20 20"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></span><span class="fgl g1"></span><span class="fgl g2"></span><span class="fgl g3"></span><span class="fgl g4"></span><span class="fgl g5"></span>' + '<div class="fic" style="background:#fff;color:#c2667e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10z"/></svg></div>'
     + '<div style="flex:1"><div class="lbl2">SADAQAH</div><b>' + rm(T.sad) + (tgt ? ' of ' + rm(tgt) : '') + '</b><small>' + (T.sad ? 'Given this month · Alhamdulillah' : 'Tap to record your sadaqah') + '</small>'
-    + (tgt ? '<div class="fbar"><i style="width:' + Math.min(100, Math.round(T.sad/tgt*100)) + '%;background:#c9a35d"></i></div>' : '') + '</div>';
+    + (tgt ? '<div class="fbar"><i style="width:' + Math.min(100, Math.round(T.sad/tgt*100)) + '%"></i></div>' : '') + '</div><span class="ch">›</span>';
   // categories
   const cb = $('#fCats'); cb.innerHTML = '';
   const tree = catTree(f);
   const known = new Set(); tree.forEach(p => { known.add(p.Name); p.items.forEach(x => known.add(x.Name)); });
   Object.keys(T.byCat).forEach(n => { if (!known.has(n)) tree.push({ Name:n, Planned:0, items:[] }); });
-  if (!tree.length) cb.innerHTML = '<div class="empty">' + (f ? 'No categories yet. Tap Edit to add them.' : 'Loading…') + '</div>';
+  if (!tree.length) cb.innerHTML = '<div class="empty">' + (f ? 'No categories yet. Tap Edit budget to add them.' : 'Loading…') + '</div>';
+  { let plS = 0, over = 0; tree.forEach(c => { const has = c.items.length, sp = (T.byCat[c.Name] || 0) + c.items.reduce((a,x) => a + (T.byCat[x.Name]||0), 0), pl = has ? c.items.reduce((a,x) => a + num(x.Planned), 0) : num(c.Planned); plS += pl; if (pl && sp > pl) over++; });
+    $('#fBudSum').textContent = !f ? 'Loading…' : rm(T.spent) + (plS ? ' of ' + rm(plS) + ' spent' : ' spent') + (over ? ' · ' + over + ' over' : ' · on track'); }
   tree.forEach((c,i) => {
     const col = FCOL[i % FCOL.length], has = c.items.length;
     const sp = (T.byCat[c.Name] || 0) + c.items.reduce((a,x) => a + (T.byCat[x.Name]||0), 0);
@@ -2628,11 +2694,12 @@ function renderFinance(){
     b.onclick = () => openFund(x); fb.appendChild(b);
   });
   const add = el('button','ffund add','+ New fund'); add.onclick = () => openFund(null); fb.appendChild(add);
+  const fdts = $('#fFundDots'); fdts.innerHTML = ''; $$('#fFunds .ffund').forEach((_,i) => fdts.appendChild(el('i', i===0 ? 'on' : ''))); fb.scrollLeft = 0;
   renderZakatCard(f); renderMuhasabah(f, start, cur, dleft); renderDebts(f); renderRaya(f, cur); renderNoSpend(f, start, end, cur);
   // records
   const tb = $('#fTx'); tb.innerHTML = '';
   const tx = (f && f.tx || []).slice().sort((a,b) => String(b.Date).localeCompare(String(a.Date)) || String(b.CreatedAt).localeCompare(String(a.CreatedAt)));
-  $('#fTxCount').textContent = tx.length ? tx.length + (tx.length===1 ? ' record' : ' records') : '';
+  $('#fTxCount').textContent = !f ? 'Loading…' : tx.length ? tx.length + (tx.length===1 ? ' record' : ' records') + ' · tap to view' : 'Nothing recorded yet';
   if (!tx.length) tb.innerHTML = '<div class="empty">' + (f ? 'Nothing recorded yet this month.' : 'Loading…') + '</div>';
   const fundName = id => { const x = (f && f.funds || []).find(z => z.ID===id); return x ? x.Name : 'a fund'; };
   tx.slice(0, 60).forEach(t => {
@@ -2668,12 +2735,18 @@ function renderDebts(f){
   if (!act.length){ h.innerHTML = '<div class="k">DEBT-FREE</div><div class="big">Alhamdulillah, all cleared</div><p>Every debt you added is paid off. What a blessing.</p>'; }
   else {
     const noMon = act.some(x => !x.mon), last = act.reduce((m,x) => x.end && (!m || x.end > m) ? x.end : m, null);
-    h.innerHTML = '<div class="k">DEBT-FREE BY</div><div class="big"></div><p class="a"></p><div class="fbar"><i style="width:'+pct+'%"></i></div><p class="b"></p>';
+    h.innerHTML = '<span class="fsp d1"><svg viewBox="0 0 20 20"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></span><span class="fsp d2"><svg viewBox="0 0 20 20"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></span><div class="k">DEBT-FREE BY</div><div class="big"></div><p class="a"></p>'
+      + '<svg class="fpath" viewBox="0 0 300 74"><defs><linearGradient id="fpg" x1="0" x2="1"><stop offset="0" stop-color="#e8879f"/><stop offset=".55" stop-color="#a9b4b8"/><stop offset="1" stop-color="#6fa2a1"/></linearGradient></defs>'
+      + '<path class="pd" pathLength="100" d="M12 58 C 60 18, 104 70, 152 40 S 238 8, 270 26"/>'
+      + '<path class="pf" pathLength="100" stroke-dasharray="' + pct + ' 100" d="M12 58 C 60 18, 104 70, 152 40 S 238 8, 270 26"/>'
+      + '<circle class="pst" cx="12" cy="58" r="4"/><g class="pflag" transform="translate(270 26)"><path d="M0 0V-20" stroke="#4f8584" stroke-width="1.6"/><path d="M0 -20 L14 -15 L0 -10z" fill="#e8879f"/><circle r="3.4" fill="#4f8584"/></g>'
+      + '<circle class="pme" r="6.5"/><circle class="pme2" r="3"/></svg><p class="b"></p>';
     h.querySelector('.big').textContent = noMon || !last ? 'Add monthly payments to see your date' : monLong(last) + ', InsyaAllah';
     h.querySelector('.a').textContent = rm(totLeft) + ' left of ' + rm(totBase) + ' · ' + pct + '% paid off';
-    h.querySelector('.b').textContent = 'Paying ' + rm(totMon) + ' a month across ' + act.length + (act.length===1 ? ' debt' : ' debts');
+    h.querySelector('.b').textContent = 'Paying ' + rm(totMon) + ' a month across ' + act.length + (act.length===1 ? ' debt' : ' debts') + ' · you are here, ' + pct + '% of the way';
   }
   box.appendChild(h);
+  const pth = h.querySelector('.pd'); if (pth){ try{ const L2 = pth.getTotalLength(), pt = pth.getPointAtLength(L2 * pct / 100); ['.pme','.pme2'].forEach(s2 => { const c2 = h.querySelector(s2); c2.setAttribute('cx', pt.x); c2.setAttribute('cy', pt.y); }); }catch(e){} }
   const c = el('div','fcard');
   I.forEach((x,i) => {
     const col = FCOL[(i+3) % FCOL.length], r = el('button','fdi' + (x.clear ? ' clear' : ''));
@@ -2840,11 +2913,11 @@ function renderRaya(f, cur){
   const box = $('#fRaya'); if (!box) return; box.innerHTML = '';
   const p = rayaPlan(f), w = rayaWhen(); if (!f || !w || !cur) return;
   if (!p){ if (w.syawal || w.days > 150) return;
-    const e = el('button','fdempty'); e.innerHTML = '<b>Raya mode · ' + w.days + ' days to Hari Raya</b>Plan your Raya budget: duit raya, baju, kuih and balik kampung.'; e.onclick = () => openRaya(); box.appendChild(e); return; }
+    const e = el('div','fraya'); e.innerHTML = RAYA_ART + '<div class="lbl2">RAYA MODE · ' + w.days + ' DAYS TO HARI RAYA</div><div class="big">Plan your Raya budget</div><p class="rp">Duit raya, baju, kuih and balik kampung, all saved for gently, InsyaAllah.</p><div class="bt"><button class="s">Start planning</button></div>';
+    e.querySelector('.s').onclick = () => openRaya(); box.appendChild(e); return; }
   const fund = (f.funds || []).find(x => x.ID===p.fund), total = p.lines.reduce((a,x) => a + num(x.a), 0), saved = fund ? num(fund.Saved) : 0;
   const c = el('div','fraya');
-  c.innerHTML = '<span class="st" style="right:18px;top:12px;width:14px">'+RAYA_SPARK+'</span><span class="st" style="right:42px;top:30px;width:8px">'+RAYA_SPARK+'</span><span class="st" style="right:28px;top:52px;width:6px">'+RAYA_SPARK+'</span>'
-    + '<div class="lbl2"></div><div class="big"></div><div class="fbar"><i style="width:' + (total ? Math.min(100, Math.round(saved/total*100)) : 0) + '%"></i></div><div class="rows"></div><div class="bt"><button class="s">Save for Raya</button><button class="e">Edit</button></div>';
+  c.innerHTML = RAYA_ART + '<div class="lbl2"></div><div class="big"></div><div class="fbar"><i style="width:' + (total ? Math.min(100, Math.round(saved/total*100)) : 0) + '%"></i></div><div class="rows"></div><div class="bt"><button class="s">Save for Raya</button><button class="e">Edit</button></div>';
   c.querySelector('.lbl2').textContent = w.syawal ? 'SELAMAT HARI RAYA · MAAF ZAHIR BATIN' : 'RAYA MODE · ' + w.days + (w.days===1 ? ' DAY' : ' DAYS') + ' TO GO';
   c.querySelector('.big').textContent = fund ? rm(saved) + ' of ' + rm(total) : rm(total) + ' planned';
   const rows = c.querySelector('.rows');
@@ -2854,6 +2927,12 @@ function renderRaya(f, cur){
   c.querySelector('.e').onclick = () => openRaya();
   box.appendChild(c);
 }
+const RAYA_ART = '<div class="rart" aria-hidden="true">'
+  + '<svg class="rmoon" viewBox="0 0 40 40"><path d="M24 3a17 17 0 1 0 13 28A14 14 0 1 1 24 3z" fill="#e9b65a"/></svg>'
+  + '<span class="rst s1"><svg viewBox="0 0 20 20"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></span><span class="rst s2"><svg viewBox="0 0 20 20"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></span><span class="rst s3"><svg viewBox="0 0 20 20"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></span><span class="rst s4"><svg viewBox="0 0 20 20"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></span><span class="rst s5"><svg viewBox="0 0 20 20"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></span><span class="rst s6"><svg viewBox="0 0 20 20"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></span><span class="rst s7"><svg viewBox="0 0 20 20"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></span><span class="rst s8"><svg viewBox="0 0 20 20"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></span><span class="rst s9"><svg viewBox="0 0 20 20"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></span><span class="rst s10"><svg viewBox="0 0 20 20"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></span><span class="rst s11"><svg viewBox="0 0 20 20"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></span><span class="rst s12"><svg viewBox="0 0 20 20"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></span><span class="rst s13"><svg viewBox="0 0 20 20"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></span><span class="rst s14"><svg viewBox="0 0 20 20"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg></span>'
+  + '<svg class="rlan" viewBox="0 0 30 70"><path d="M15 0v14" stroke="#f6dc93" stroke-width="1.2"/><path d="M9 14h12l-2 4H11z" fill="#e9b65a"/><path d="M8 18h14c3 8 3 22 0 30H8c-3-8-3-22 0-30z" fill="#e9b65a" opacity=".95"/><path d="M11 21h8c2 7 2 17 0 24h-8c-2-7-2-17 0-24z" fill="#fff6d1" class="rglow"/><circle cx="15" cy="33" r="3" fill="#ffd36b" class="rglow"/><path d="M15 21v24M11.5 26h7M11.5 40h7" stroke="#e9b65a" stroke-width="1"/><path d="M10 48h10l-2 4h-6z" fill="#e9b65a"/><path d="M15 52v6" stroke="#f6dc93" stroke-width="1.2"/><circle cx="15" cy="59.5" r="1.6" fill="#f6dc93"/></svg>'
+  + '<svg class="rket" viewBox="0 0 40 56"><g transform="rotate(45 20 20)"><rect x="8" y="8" width="24" height="24" rx="2" fill="#a9d47c"/><path d="M8 14h24M8 20h24M8 26h24M14 8v24M20 8v24M26 8v24" stroke="#6f9f4b" stroke-width="1.6"/><rect x="8" y="8" width="24" height="24" rx="2" fill="none" stroke="#5e8c3e" stroke-width="1.2"/></g><path d="M18 36c-3 6-5 11-4 18M22 36c3 6 5 11 4 18" stroke="#a9d47c" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>'
+  + '</div>';
 const RAYA_DEFAULT = [{ n:'Duit raya', a:'', e:'' }, { n:'Baju raya', a:'' }, { n:'Kuih & open house', a:'' }, { n:'Balik kampung', a:'' }, { n:'Zakat fitrah', a:'' }];
 let ryLines = [];
 function ryRender(){
@@ -2903,6 +2982,21 @@ $('#ryOff').onclick = async () => {
   try{ await BEDB.saveFinSettings({ raya:'' }); $('#ryVeil').classList.add('hidden'); toast('Raya mode turned off. Your fund is kept.'); await loadFinance(fStart); }catch(e){ toast(friendlyError(e)); }
 };
 
+/* fold-away cards */
+['Bud','Rec'].forEach(k => { $('#f'+k+'Head').onclick = () => { const box = $('#f'+k+'Box'), open = !box.classList.contains('open'); box.classList.toggle('open', open); $('#f'+k+'Body').classList.toggle('hidden', !open); }; });
+/* funds carousel */
+(function(){
+  const car = $('#fFunds'); if (!car) return; let pause = 0;
+  const idx = () => { const cs = $$('#fFunds .ffund'); if (!cs.length) return 0; return Math.round(car.scrollLeft / (cs[0].offsetWidth + 10)); };
+  car.addEventListener('scroll', () => { const i = idx(); $$('#fFundDots i').forEach((d,k) => d.classList.toggle('on', k===i)); }, { passive:true });
+  ['touchstart','pointerdown','wheel'].forEach(ev => car.addEventListener(ev, () => { pause = Date.now() + 12000; }, { passive:true }));
+  setInterval(() => {
+    if (section!=='finance' || document.hidden || Date.now() < pause || document.body.classList.contains('still')) return;
+    const cs = $$('#fFunds .ffund'); if (cs.length < 3) return;
+    const w = cs[0].offsetWidth + 10, max = car.scrollWidth - car.clientWidth; let n = car.scrollLeft + w; if (n > max + 4) n = 0;
+    car.scrollTo({ left: n, behavior: 'smooth' });
+  }, 4000);
+})();
 const EYE_OPEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 const EYE_SHUT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 4.4-1"/></svg>';
 function applyEye(){ const h = localStorage.getItem('be_fin_hide')==='1'; document.body.classList.toggle('fhide', h); $('#fEye').innerHTML = h ? EYE_SHUT : EYE_OPEN; $('#fEye').setAttribute('aria-label', h ? 'Show amounts' : 'Hide amounts'); }
