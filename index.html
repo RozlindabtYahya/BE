@@ -1117,6 +1117,79 @@
   .mdtn .dk{background:#2b2b2d;color:#fff}.mdtn .ln{border:1.5px solid #e8879f;color:#d26f88}
   .mdrem{margin-top:12px;border-radius:18px;padding:12px 14px;border:1px solid #ecdcbc;background:linear-gradient(135deg,#fffdf8,#fbf3e6)}
   .mdrem .k{font-size:10px;letter-spacing:1.3px;font-weight:700;color:#b08a5a;margin-bottom:4px}.mdrem p{font-size:13px;line-height:1.5;margin-top:3px}
+  /* Wellness */
+  .wpage{position:relative;padding-bottom:40px}
+  .wstrip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 4px}.wstrip::-webkit-scrollbar{display:none}
+  .wsi{flex:0 0 118px;height:150px;border-radius:16px;position:relative;overflow:hidden;background:linear-gradient(160deg,#e3efee,#f6dde4) center/cover no-repeat;box-shadow:0 6px 14px rgba(120,100,110,.12)}
+  .wsi span{position:absolute;left:8px;right:8px;bottom:8px;color:#fff;font-size:10.5px;font-weight:600;text-align:left;text-shadow:0 1px 5px rgba(0,0,0,.45);line-height:1.3}
+  .wsi::after{content:'';position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.28))}.wsi span{z-index:1}
+  .wsi.add{background:#fff;border:1.5px dashed #ead9df;box-shadow:none;display:grid;place-content:center;gap:4px;color:#c2667e;padding:10px}.wsi.add::after{display:none}.wsi.add b{font-size:22px}.wsi.add span{position:static;color:#a69ca3;text-shadow:none;text-align:center;font-weight:500}
+  .wjour{position:relative;overflow:hidden;display:block;width:100%;text-align:left;border-radius:22px;padding:16px;margin-top:14px;color:#2b2b2d;background:linear-gradient(120deg,#a9c9c8,#d6dadd 50%,#f3cdd7 80%,#c9dcdc);background-size:200% 200%;animation:pan 16s ease-in-out infinite alternate;box-shadow:0 10px 26px rgba(120,110,120,.14)}
+  .wjour .k{font-size:10px;letter-spacing:1.3px;font-weight:700;color:#3f706f}
+  .wjour .big{display:flex;align-items:baseline;gap:8px;margin:6px 0 2px}.wjour .big b{font-size:28px}.wjour .big span{font-size:12.5px;color:#4f5357}
+  .wjour .wtr{display:block;width:100%;height:74px;margin:4px 0;overflow:visible}.wjour .wdash{stroke-dasharray:.1 6;animation:march2 1.4s linear infinite}
+  @keyframes march2{to{stroke-dashoffset:-6.1}}
+  .wjour .wme{animation:pmep 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  .wjour .row{display:flex;gap:8px;margin-top:6px}.wjour .row div{flex:1;background:rgba(255,255,255,.72);border-radius:12px;padding:8px}.wjour .row b{display:block;font-size:14px}.wjour .row span{font-size:10px;color:#5e5a60}
+  .wjp{font-size:12px;color:#4f5357;margin-top:8px;line-height:1.45}
+  .wjour .fsp{fill:#fff}.wjour .j1{right:18px;top:14px;width:13px;height:13px}.wjour .j2{right:40px;top:34px;width:7px;height:7px;animation-delay:-1.2s}
+  body.fhide .wjour .big b{filter:none}
+  .wlinks{display:flex;justify-content:flex-end;gap:16px;margin-top:8px}.wlinks button{font-size:12.5px;font-weight:700;color:#d26f88}
+  .wrings{display:flex;gap:12px;align-items:center}
+  .wring{width:52px;height:52px;border-radius:50%;border:3px solid #eadde2;display:grid;place-items:center;font-size:10.5px;font-weight:700;color:#a69ca3;flex:none}
+  .wring.on{border-color:transparent;background:linear-gradient(135deg,#e8879f,#a9b4b8 60%,#6fa2a1);color:#fff;box-shadow:0 4px 12px rgba(200,120,150,.25)}
+  .wrt{flex:1;font-size:12px;color:#5e5a60;line-height:1.45}.wrt b{display:block;font-size:14px;color:#2b2b2d}
+  .wrout{display:flex;gap:8px;margin-top:12px}.wrout button{flex:1;border-radius:14px;padding:10px;background:#f8f5f6;font-size:11px;color:#5e5a60;text-align:left;line-height:1.35}.wrout b{display:block;font-size:12.5px;color:#2b2b2d;margin-bottom:2px}
+  .wrout .nx{background:#fdeef2;box-shadow:inset 0 0 0 1.5px #f3c3d0}
+  .whome{display:block;width:100%;margin-top:10px;font-size:12px;color:#3f706f;font-weight:700;border:1.5px dashed #cfe0df;border-radius:14px;padding:10px;background:#fff}
+  .wwhy{cursor:pointer}.wwhy .k{font-size:10px;letter-spacing:1.3px;font-weight:700;color:#b08a5a;margin-bottom:4px}.wwhy p{font-size:13px;line-height:1.55;color:#4b4b4e;font-style:italic}
+  .wcalmc{position:relative;overflow:hidden;display:flex;gap:14px;align-items:center;width:calc(100% + 32px);margin:12px -16px 0;padding:18px;text-align:left;color:#2b2b2d;
+    background:linear-gradient(120deg,#cfe3e2,#eef0f2 35%,#f6d6df 70%,#d9ebea);background-size:220% 220%;animation:pan 14s ease-in-out infinite alternate}
+  .wcalmc .orbm{width:58px;height:58px;border-radius:50%;flex:none;background:radial-gradient(circle at 50% 45%,#fff 0,#fbe9ee 50%,#d9ebea 80%);box-shadow:0 0 0 8px rgba(255,255,255,.4),0 0 24px rgba(255,255,255,.9);animation:breath 6s ease-in-out infinite;position:relative;z-index:2}
+  .wcalmc .tx{position:relative;z-index:2}.wcalmc .k{font-size:10px;letter-spacing:1.3px;font-weight:700;color:#3f706f}.wcalmc b{display:block;font-size:16px;margin:2px 0}.wcalmc small{font-size:11.5px;color:#5e5a60}
+  .wcalmc .fsp{fill:#fff}.wcalmc .c1{right:22px;top:14px;width:14px;height:14px}.wcalmc .c2{right:56px;bottom:14px;width:8px;height:8px;animation-delay:-1s}.wcalmc .c3{right:96px;top:20px;width:6px;height:6px;animation-delay:-2s}
+  @keyframes breath{0%,100%{transform:scale(.92)}50%{transform:scale(1.08)}}
+  .wzq{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px -16px 0;padding:0 16px}.wzq::-webkit-scrollbar{display:none}.wzq button{flex:none;padding:8px 12px;border-radius:99px;border:1px solid #dfe9e8;background:#fff;font-size:12px;color:#3f706f;font-weight:600}
+  .wjq{font-size:13.5px}.wjc{margin-top:10px}.wjc .chip.on{background:#fdeef2;border-color:#f3c3d0;color:#c2667e;font-weight:600}.wjc .chip.add{border-style:dashed;color:#a69ca3}
+  .wjpat{margin-top:12px;border-radius:14px;padding:10px 12px;background:linear-gradient(135deg,#fffdf8,#fbf3e6);border:1px solid #ecdcbc}.wjpat .k{font-size:10px;letter-spacing:1.3px;font-weight:700;color:#b08a5a}.wjpat p{font-size:12.5px;line-height:1.5;margin-top:3px}
+  .wfeel{margin-top:14px;border-radius:20px;padding:14px;background:linear-gradient(135deg,#fde9ee,#f3eef0 55%,#e3efee);text-align:center}.wfeel b{font-size:15px}.wfeel .chips{justify-content:center;margin-top:10px}.wfeel .chip{background:rgba(255,255,255,.8)}
+  .wmp{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid #f0e6ea;border-radius:18px;padding:12px 14px;margin-top:10px;background:#fff;color:#2b2b2d}
+  .wmp .x{flex:1;min-width:0}.wmp b{display:block;font-size:14px}.wmp small{display:block;font-size:11.5px;color:#8c8389;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wmp .ch{color:#c9b7bf;font-size:20px}
+  .wmhead{display:flex;align-items:flex-start;gap:10px}.wmhead h3{flex:1;margin:0}.wmhead .btn{width:auto;margin:0;padding:7px 14px;font-size:12px}
+  .wmsteps{margin:12px 0 4px 20px;font-size:14.5px;line-height:1.75;color:#3a3a3c}
+  #wmFeel .chip.on,#wgTimes .chip.on,#wpDays .chip.on{background:#2b2b2d;border-color:#2b2b2d;color:#fff}
+  .wnote{font-size:11px;color:#a69ca3;text-align:center;line-height:1.45;margin:22px 8px 0;font-style:italic}
+  .wwlist{margin-top:16px}.wwr{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #f6f0f2;font-size:13px}.wwr span{flex:1;color:#8c8389}.wwr .grx{color:#c9b7bf;font-size:16px}
+  .wrlist{margin-top:6px}.wri{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 0;border-top:1px solid #f6f0f2;font-size:14px;color:#2b2b2d}
+  .wri i{width:22px;height:22px;border-radius:7px;border:1.5px solid #c9b7bf;flex:none;display:grid;place-items:center;font-style:normal;color:#fff;font-size:12px}
+  .wri.on i{background:#8bb7b6;border-color:#8bb7b6}.wri.on i::after{content:'✓'}.wri.on span{color:#a69ca3;text-decoration:line-through}
+  /* Calm: full-colour zikir page */
+  .calmx{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 20px calc(18px + env(safe-area-inset-bottom));color:#2b2b2d;overflow:hidden;
+    background:linear-gradient(170deg,#cfe3e2,#e9eef0 35%,#f5dde5 70%,#d6e8e7);background-size:180% 180%;animation:pan 20s ease-in-out infinite alternate;user-select:none;-webkit-user-select:none}
+  .calmx.hidden{display:none}
+  body.calmon{overflow:hidden}
+  .cxglow{position:absolute;inset:-20%;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.7),transparent 40%),radial-gradient(circle at 80% 75%,rgba(255,236,242,.8),transparent 45%);animation:drift 18s ease-in-out infinite alternate;pointer-events:none}
+  @keyframes drift{from{transform:translate(-3%,-2%)}to{transform:translate(3%,3%)}}
+  .cxtop{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2;font-size:12.5px;color:#5e5a60}.cxtop button{font-size:14px;font-weight:700;color:#3f706f;padding:6px 2px}
+  .cxsess{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px -20px 0;padding:0 20px;position:relative;z-index:2}.cxsess::-webkit-scrollbar{display:none}
+  .cxsess button{flex:none;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.5);font-size:12px;color:#5e5a60}.cxsess button.on{background:#fff;color:#2b2b2d;font-weight:700;box-shadow:0 4px 12px rgba(111,162,161,.18)}
+  .cxtap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:2;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .cxtap h2{font-size:12.5px;letter-spacing:1.8px;color:#3f706f;text-align:center;font-weight:700}
+  .cxorb{width:min(68vw,270px);aspect-ratio:1;margin-top:22px;border-radius:50%;position:relative;display:grid;place-items:center}
+  .cxring{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 42%,#fff 0,#fdf0f4 42%,#dcecea 72%,rgba(220,236,234,.4) 100%);
+    box-shadow:0 0 0 16px rgba(255,255,255,.32),0 0 0 36px rgba(255,255,255,.16),0 0 60px rgba(255,255,255,.9),0 24px 60px rgba(111,162,161,.25);animation:breath 8s ease-in-out infinite}
+  .cxorb.pulse .cxring{animation:breath 8s ease-in-out infinite,tapglow .5s ease-out}
+  @keyframes tapglow{0%{filter:brightness(1.12) drop-shadow(0 0 18px rgba(232,135,159,.55))}100%{filter:none}}
+  .cxin{position:relative;text-align:center;padding:0 22px}
+  .cxar{font-family:Amiri,'Noto Naskh Arabic',serif;font-size:34px;line-height:1.45;color:#3f706f;direction:rtl}.cxar.long{font-size:24px}
+  .cxtr{font-size:12px;color:#5e5a60;margin-top:6px}
+  .cxcnt{margin-top:26px}.cxcnt b{font-size:46px;font-weight:300}.cxcnt span{font-size:16px;color:#8c8389}
+  .cxdots{display:flex;gap:8px;margin-top:8px}.cxdots i{width:44px;height:5px;border-radius:9px;background:rgba(255,255,255,.85)}.cxdots i.d{background:#8bb7b6}
+  .cxmean{max-width:330px;text-align:center;font-size:12.5px;color:#5e5a60;margin-top:18px;line-height:1.55;min-height:40px}
+  .cxsound{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;position:relative;z-index:2}.cxsound button{padding:8px 12px;border-radius:99px;background:rgba(255,255,255,.55);font-size:12px;color:#5e5a60}
+  .cxsound button.on{background:#fff;color:#3f706f;font-weight:700;box-shadow:0 2px 10px rgba(111,162,161,.22)}
+  .cxnote{text-align:center;font-size:11px;color:#8c8389;margin-top:10px;position:relative;z-index:2}
+  body.still .calmx,body.still .cxring,body.still .cxglow,body.still .wjour,body.still .wcalmc,body.still .wcalmc .orbm{animation:none}
   /* More sheet */
   .mlist{display:flex;flex-direction:column;gap:4px;margin-top:6px}
   .mitem{display:flex;align-items:center;gap:14px;padding:12px 6px;border-radius:14px;text-align:left}
@@ -1429,23 +1502,21 @@
   </section>
 
   <!-- FITNESS -->
-  <section class="card" data-sec="fitness">
-    <h2>Movement</h2>
-    <div class="sub">How you moved today</div>
-    <div class="chips">
-      <button class="chip" data-move="Swim">Swim</button>
-      <button class="chip" data-move="Walk">Walk</button>
-      <button class="chip" data-move="Gym">Gym</button>
-      <button class="chip" data-move="Yoga">Yoga</button>
-      <button class="chip" data-move="Other">Other</button>
-    </div>
-    <label class="lbl">How many minutes?</label>
-    <div class="stepper">
-      <button id="mMinus" aria-label="Less">−</button>
-      <input id="mMins" type="number" inputmode="numeric" min="0" value="0">
-      <button id="mPlus" aria-label="More">+</button>
-      <span class="unit">min</span>
-    </div>
+  <section class="wpage" data-sec="fitness">
+    <div class="wstrip" id="wStrip"></div>
+    <button class="wjour" id="wJourney"></button>
+    <div class="wlinks"><button id="wWeigh">+ Weigh-in</button><button id="wGoal">My goal</button></div>
+    <div class="fsech"><b>Move</b><button id="wGymPlan">Plan my gym days</button></div>
+    <div class="fcard" id="wMove"></div>
+    <div class="fcard wwhy" id="wWhy"></div>
+    <div class="fsech"><b>Calm</b><small id="wCalmCount"></small></div>
+    <div class="wcalm" id="wCalm"></div>
+    <div class="fsech"><b>Joy today</b><small id="wJoyHint"></small></div>
+    <div class="fcard" id="wJoy"></div>
+    <div class="wfeel" id="wFeel"><b>I'm feeling…</b><div class="chips" id="wFeelChips"></div></div>
+    <div class="fsech"><b>My Manual</b><button id="wNewPage">+ New page</button></div>
+    <div id="wManual"></div>
+    <p class="wnote">BE is a gentle guide, not medical advice. If you have a health condition, please check with your doctor before starting a new exercise routine.</p>
   </section>
 
   <!-- JOURNAL -->
@@ -1681,6 +1752,113 @@
 </div>
 
 <!-- =============== MAIDAH SHEETS =============== -->
+<div class="veil hidden" id="wwVeil">
+  <div class="sheet">
+    <div class="grab"></div>
+    <h3>Weigh-in</h3>
+    <div class="sub">Once a week is enough. Same day, same time, before breakfast.</div>
+    <div class="rethree">
+      <div><label class="lbl">Weight (kg)</label><input class="field" id="wwKg" inputmode="decimal" placeholder="62.4"></div>
+      <div><label class="lbl">Waist (cm, optional)</label><input class="field" id="wwWaist" inputmode="decimal" placeholder="82"></div>
+    </div>
+    <label class="lbl">Date</label>
+    <input class="field" id="wwDate" type="date">
+    <button class="btn dark" id="wwSave" style="margin-top:16px">Save</button>
+    <div class="wwlist" id="wwList"></div>
+  </div>
+</div>
+<div class="veil hidden" id="wgVeil">
+  <div class="sheet">
+    <div class="grab"></div>
+    <h3>My goal</h3>
+    <div class="rethree">
+      <div><label class="lbl">Start (kg)</label><input class="field" id="wgStart" inputmode="decimal" placeholder="64"></div>
+      <div><label class="lbl">Goal (kg)</label><input class="field" id="wgGoal" inputmode="decimal" placeholder="56"></div>
+      <div><label class="lbl">By Raya (kg)</label><input class="field" id="wgMile" inputmode="decimal" placeholder="59.5"></div>
+    </div>
+    <div class="hint" id="wgHint"></div>
+    <label class="lbl">Gym days a week</label>
+    <div class="chips" id="wgTimes"><button class="chip" data-t="2">2</button><button class="chip" data-t="3">3</button><button class="chip" data-t="4">4</button><button class="chip" data-t="5">5</button></div>
+    <label class="lbl">Why I started</label>
+    <textarea class="field" id="wgWhy" rows="3" maxlength="400" placeholder="e.g. I want to feel strong and light in my baju raya"></textarea>
+    <button class="btn dark" id="wgSave" style="margin-top:16px">Save</button>
+  </div>
+</div>
+<div class="veil hidden" id="wrVeil">
+  <div class="sheet">
+    <div class="grab"></div>
+    <h3 id="wrTitle"></h3>
+    <div class="sub" id="wrSub"></div>
+    <div class="wrlist" id="wrList"></div>
+    <div class="hint">Warm up for 5 minutes first. Choose a weight where the last 2 reps feel hard but your form stays good.</div>
+    <label class="lbl">Minutes</label>
+    <input class="field" id="wrMin" inputmode="numeric" placeholder="45">
+    <button class="btn dark" id="wrDone" style="margin-top:14px">Done, log my workout</button>
+  </div>
+</div>
+<div class="veil hidden" id="wpVeil">
+  <div class="sheet">
+    <div class="grab"></div>
+    <h3>Plan my gym days</h3>
+    <div class="sub">Adds your gym time to Plan My Day every week, with a reminder.</div>
+    <label class="lbl">Which days?</label>
+    <div class="chips" id="wpDays"><button class="chip" data-wd="1">Mon</button><button class="chip" data-wd="2">Tue</button><button class="chip" data-wd="3">Wed</button><button class="chip" data-wd="4">Thu</button><button class="chip" data-wd="5">Fri</button><button class="chip" data-wd="6">Sat</button><button class="chip" data-wd="0">Sun</button></div>
+    <div class="rethree">
+      <div><label class="lbl">From</label><input class="field" id="wpStart" type="time" value="17:30"></div>
+      <div><label class="lbl">Until</label><input class="field" id="wpEnd" type="time" value="18:30"></div>
+    </div>
+    <div class="hint" id="wpHint"></div>
+    <button class="btn dark" id="wpSave" style="margin-top:16px">Add to Plan My Day</button>
+  </div>
+</div>
+<div class="veil hidden" id="wmVeil">
+  <div class="sheet">
+    <div class="grab"></div>
+    <div class="wmview" id="wmView">
+      <div class="wmhead"><h3 id="wmvTitle"></h3><button class="btn line" id="wmvEdit">Edit</button></div>
+      <ol class="wmsteps" id="wmvSteps"></ol>
+      <div class="rvbtns"><button class="btn line" id="wmvZikir">Start a zikir session</button><button class="btn dark" id="wmvShare">Share</button></div>
+    </div>
+    <div class="wmedit hidden" id="wmEdit">
+      <h3 id="wmeTitle">New page</h3>
+      <label class="lbl">When I'm feeling</label>
+      <div class="chips" id="wmFeel"></div>
+      <label class="lbl">Page title</label>
+      <input class="field" id="wmTitle" maxlength="80" placeholder="e.g. When I'm very angry">
+      <label class="lbl">What helps me (one step per line)</label>
+      <textarea class="field" id="wmSteps" rows="6" placeholder="Say A'udhu billahi minash shaitanir rajim, and sit down&#10;Take wudhu&#10;Clean something: the bathroom, the kitchen&#10;Don't reply until I feel calm"></textarea>
+      <div class="hint">Write it on a calm day. Your future self will thank you.</div>
+      <button class="btn dark" id="wmSave" style="margin-top:16px">Save</button>
+      <button class="btn line hidden" id="wmDel" style="margin-top:8px">Delete</button>
+    </div>
+  </div>
+</div>
+<div class="veil hidden" id="wiVeil">
+  <div class="sheet">
+    <div class="grab"></div>
+    <h3 id="wiTitle">Add inspiration</h3>
+    <button class="fdphoto" id="wiPhoto"><span>Tap to choose a photo</span></button>
+    <input type="file" id="wiFile" accept="image/*" hidden>
+    <label class="lbl">Caption (optional)</label>
+    <input class="field" id="wiCap" maxlength="40" placeholder="e.g. Strong is beautiful">
+    <button class="btn dark" id="wiSave" style="margin-top:16px">Save</button>
+    <button class="btn line hidden" id="wiDel" style="margin-top:8px">Delete</button>
+  </div>
+</div>
+<div class="calmx hidden" id="calmX" role="dialog" aria-label="Zikir session">
+  <div class="cxglow"></div>
+  <div class="cxtop"><button id="cxDone">‹ Done</button><span id="cxToday"></span></div>
+  <div class="cxsess" id="cxSess"></div>
+  <div class="cxtap" id="cxTap">
+    <h2 id="cxName"></h2>
+    <div class="cxorb"><div class="cxring"></div><div class="cxin"><div class="cxar" id="cxAr"></div><div class="cxtr" id="cxTr"></div></div></div>
+    <div class="cxcnt"><b id="cxN">0</b><span id="cxOf"></span></div>
+    <div class="cxdots" id="cxDots"></div>
+    <div class="cxmean" id="cxMean"></div>
+  </div>
+  <div class="cxsound" id="cxSound"><button data-s="off">Silence</button><button data-s="rain">Rain</button><button data-s="ocean">Ocean</button><button data-s="ambient">Soft ambient</button></div>
+  <div class="cxnote">Tap anywhere to count · breathe slowly with the circle</div>
+</div>
 <div class="veil hidden" id="mpVeil">
   <div class="sheet">
     <div class="grab"></div>
@@ -2009,9 +2187,9 @@
     <div class="grab"></div>
     <h3>More</h3>
     <div class="mlist">
-<button class="mitem" data-more="menu"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="3.5"/></svg></span><span><b>Maidah</b><small>Meals, water and your Food Diary</small></span></button><button class="mitem" data-more="fitness"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10z"/></svg></span><span><b>Wellness</b><small>Movement, mood and stress</small></span></button><button class="mitem" data-more="finance"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg></span><span><b>Finance</b><small>Budget, sadaqah and funds</small></span></button><button class="mitem" data-more="planner"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Plan My Day</b><small>Your day, around your prayers</small></span></button><button class="mitem" data-more="calendar"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>Calendar</b><small>Reminders and special days</small></span></button><button class="mitem" data-more="todo"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7h11M9 12h11M9 17h11"/><path d="M3.5 7l1 1 2-2M3.5 12l1 1 2-2"/></svg></span><span><b>To Do</b><small>One at a time</small></span></button><button class="mitem" data-more="settings"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span><span><b>Settings</b><small>Name, prayer zone, motion</small></span></button>
+<button class="mitem" data-more="menu"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="3.5"/></svg></span><span><b>Maidah</b><small>Meals, water and your Food Diary</small></span></button><button class="mitem" data-more="fitness"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10z"/></svg></span><span><b>Wellness</b><small>Body, calm, joy and your Manual</small></span></button><button class="mitem" data-more="finance"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg></span><span><b>Finance</b><small>Budget, sadaqah and funds</small></span></button><button class="mitem" data-more="planner"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Plan My Day</b><small>Your day, around your prayers</small></span></button><button class="mitem" data-more="calendar"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>Calendar</b><small>Reminders and special days</small></span></button><button class="mitem" data-more="todo"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7h11M9 12h11M9 17h11"/><path d="M3.5 7l1 1 2-2M3.5 12l1 1 2-2"/></svg></span><span><b>To Do</b><small>One at a time</small></span></button><button class="mitem" data-more="settings"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span><span><b>Settings</b><small>Name, prayer zone, motion</small></span></button>
     </div>
-    <div class="bever">BE. version 4.8 · be-v58</div>
+    <div class="bever">BE. version 4.9 · be-v59</div>
   </div>
 </div>
 
@@ -2051,7 +2229,7 @@
 
 <script src="vision-pics.js" onerror="window.BE_PICS={}"></script>
 <script src="card-pics.js?v=41" onerror="window.BE_CARDS={}"></script>
-<script src="db.js?v=58"></script>
+<script src="db.js?v=59"></script>
 <script>
 /* =================================================================
  *  BE. v1.1 — Dashboard + sections
@@ -2156,7 +2334,7 @@ function renderTiles(){
   const mins = Number(day.MoveMinutes)||0;
   const mv = [day.Movement, mins ? mins+' min' : ''].filter(Boolean).join(' ');
   const st = day.Stress ? 'Stress '+day.Stress+'/5' : '';
-  $('#tFitness').textContent = [mv, st].filter(Boolean).join(' · ') || 'How did you move?';
+  try{ renderWellTile(); }catch(e){ $('#tFitness').textContent = [mv, st].filter(Boolean).join(' · ') || 'Body, mind and heart'; }
   renderFinTile();
   const gr = ['Gratitude1','Gratitude2','Gratitude3'].filter(k=>String(day[k]||'').trim()).length;
   $('#tJournal').textContent = [day.Mood ? MOODS[day.Mood] : '', gr ? gr+' of 3 grateful' : ''].filter(Boolean).join(' · ') || "Write today's entry";
@@ -2890,6 +3068,380 @@ function renderTonight(){
     box.appendChild(c); }
 }
 function mpLoadToday(){ const wk = mondayOf(todayStr()); mpLoad(wk); const tw = mondayOf(addDays(todayStr(), 1)); if (tw!==wk) mpLoad(tw); }
+
+/* ---------- Wellness: body, mind and heart ---------- */
+let well = null;
+function wellData(){ if (well) return well; try{ const c = JSON.parse(localStorage.getItem('be_well')||'null'); if (c && c.log) return c; }catch(e){} return { log:[], settings:{}, manual:[], inspire:[] }; }
+async function loadWell(){ try{ well = await BEDB.getWell(); renderWellness(); renderWellTile(); }catch(e){ if (section==='fitness' && !wellData().log.length) toast(friendlyError(e)); } }
+function wSet(){ return wellData().settings || {}; }
+function wStore(){ try{ localStorage.setItem('be_well', JSON.stringify(well)); }catch(e){} }
+function wUpsert(list, saved){ const L = wellData()[list]; const i = L.findIndex(x => x.ID===saved.ID); if (i>=0) L[i] = saved; else L.push(saved); }
+async function wSaveSettings(o){ const s = await BEDB.saveWellSettings(o); well = wellData(); well.settings = s; wStore(); return s; }
+const wLogs = k => wellData().log.filter(x => x.Kind===k).sort((a,b) => String(a.Date).localeCompare(String(b.Date)) || String(a.CreatedAt).localeCompare(String(b.CreatedAt)));
+const SPARK = '<svg viewBox="0 0 20 20"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg>';
+const r1 = n => Math.round(n * 10) / 10;
+
+/* inspiration strip */
+function renderStrip(){
+  const box = $('#wStrip'); if (!box) return; box.innerHTML = '';
+  const L = wellData().inspire.slice().sort((a,b) => num(a.Order) - num(b.Order) || String(a.CreatedAt).localeCompare(String(b.CreatedAt)));
+  L.forEach(x => { const b = el('button','wsi'); if (x.Thumb) b.style.backgroundImage = 'url("' + x.Thumb + '")'; if (x.Caption) b.appendChild(el('span','', x.Caption)); b.onclick = () => openInspire(x); box.appendChild(b); });
+  const add = el('button','wsi add'); add.innerHTML = '<b>+</b><span>' + (L.length ? 'Add' : 'Add a photo that inspires you') + '</span>'; add.onclick = () => openInspire(null); box.appendChild(add);
+}
+(function(){ const box = $('#wStrip'); if (!box) return; let pause = 0, last = 0, acc = 0;
+  ['touchstart','pointerdown','wheel'].forEach(ev => box.addEventListener(ev, () => { pause = Date.now() + 6000; }, { passive:true }));
+  function step(t){ requestAnimationFrame(step); if (section!=='fitness' || document.hidden || Date.now() < pause || document.body.classList.contains('still')) { last = t; return; }
+    const dt = Math.min(64, t - (last || t)); last = t; const max = box.scrollWidth - box.clientWidth; if (max <= 4) return;
+    acc += dt * 0.018; if (acc >= 1){ const n = Math.floor(acc); acc -= n; box.scrollLeft = box.scrollLeft + n >= max ? 0 : box.scrollLeft + n; } }
+  requestAnimationFrame(step); })();
+let wiEditing = null, wiPhoto = '', wiThumb = '';
+function openInspire(x){
+  wiEditing = x || null; wiPhoto = ''; wiThumb = '';
+  $('#wiTitle').textContent = x ? 'Inspiration' : 'Add inspiration'; $('#wiCap').value = x ? x.Caption || '' : '';
+  const p = $('#wiPhoto'); p.style.backgroundImage = x && x.Thumb ? 'url("' + x.Thumb + '")' : ''; p.classList.toggle('has', !!(x && x.Thumb));
+  $('#wiDel').classList.toggle('hidden', !x); $('#wiDel').dataset.c = ''; $('#wiDel').textContent = 'Delete';
+  $('#wiVeil').classList.remove('hidden');
+}
+$('#wiPhoto').onclick = () => $('#wiFile').click();
+$('#wiFile').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try{ wiPhoto = await resizeImage(f, 1400, 0.85); wiThumb = await resizeImage(f, 420, 0.66); if (wiThumb.length > 44000) wiThumb = await resizeImage(f, 330, 0.55);
+       const p = $('#wiPhoto'); p.style.backgroundImage = 'url("' + wiThumb + '")'; p.classList.add('has'); }catch(err){ toast('Could not read that picture'); } };
+$('#wiVeil').onclick = e => { if (e.target.id==='wiVeil') $('#wiVeil').classList.add('hidden'); };
+$('#wiSave').onclick = async () => {
+  if (!wiEditing && !wiPhoto){ toast('Choose a photo'); return; }
+  const item = { Caption: $('#wiCap').value.trim(), Order: wiEditing ? wiEditing.Order || '' : String(wellData().inspire.length) };
+  if (wiEditing) item.ID = wiEditing.ID; if (wiPhoto){ item.photo = wiPhoto; item.thumb = wiThumb; }
+  const btn = $('#wiSave'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Saving';
+  try{ const saved = await BEDB.saveInspire(item); well = wellData(); wUpsert('inspire', saved); wStore(); $('#wiVeil').classList.add('hidden'); renderStrip(); toast('Saved'); }
+  catch(e){ toast(friendlyError(e), 4000); } finally{ btn.disabled = false; btn.textContent = 'Save'; }
+};
+$('#wiDel').onclick = async () => { const btn = $('#wiDel'); if (!wiEditing) return;
+  if (btn.dataset.c!=='1'){ btn.dataset.c='1'; btn.textContent='Tap again to delete'; setTimeout(()=>{ btn.dataset.c=''; btn.textContent='Delete'; },3000); return; }
+  try{ await BEDB.deleteInspire(wiEditing.ID); well = wellData(); well.inspire = well.inspire.filter(x => x.ID!==wiEditing.ID); wStore(); $('#wiVeil').classList.add('hidden'); renderStrip(); toast('Deleted'); }catch(e){ toast(friendlyError(e)); } };
+
+/* my journey */
+function wWeights(){ return wLogs('weigh').filter(x => num(x.Value) > 0); }
+function renderJourney(){
+  const box = $('#wJourney'); if (!box) return;
+  const S = wSet(), W = wWeights(), start = num(S.start) || (W[0] ? num(W[0].Value) : 0), goal = num(S.goal), mile = num(S.mile);
+  const last = W[W.length-1], cur = last ? num(last.Value) : start;
+  const rw = rayaWhen();
+  let h = '<span class="fsp j1">' + SPARK + '</span><span class="fsp j2">' + SPARK + '</span><div class="k">MY JOURNEY' + (rw && !rw.syawal ? ' · ' + rw.days + ' DAYS TO RAYA' : '') + '</div>';
+  if (!start || !goal){ box.innerHTML = h + '<div class="big"><b>Set your goal</b></div><p class="wjp">Tell BE where you are and where you\'re going. One weigh-in a week is enough.</p>'; box.onclick = openGoal; return; }
+  h += '<div class="big"><b>' + (cur ? r1(cur) + ' kg' : '—') + '</b><span>from ' + r1(start) + ' · goal ' + r1(goal) + '</span></div>';
+  // trend: last 10 weigh-ins + dotted line to milestone
+  const pts = W.slice(-10), lo = Math.min(goal, mile || goal, ...pts.map(p => num(p.Value))) - 0.5, hi = Math.max(start, ...pts.map(p => num(p.Value))) + 0.5;
+  const y = v => 8 + (hi - v) / (hi - lo || 1) * 52, n = pts.length;
+  let svg = '<svg class="wtr" viewBox="0 0 300 72" preserveAspectRatio="none">';
+  const gy = y(goal); svg += '<path d="M0 ' + gy + 'H300" stroke="rgba(255,255,255,.75)" stroke-width="1" stroke-dasharray="3 4"/><text x="4" y="' + (gy + 11) + '" font-size="9" fill="#3f706f" font-weight="700">goal ' + r1(goal) + '</text>';
+  if (n){ const xEnd = mile && rw && !rw.syawal ? 205 : 285, xs = i => n===1 ? 12 : 12 + i * (xEnd - 12) / (n - 1);
+    svg += '<polyline points="' + pts.map((p,i) => xs(i) + ',' + y(num(p.Value))).join(' ') + '" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+    const lx = xs(n-1), ly = y(num(pts[n-1].Value));
+    if (mile && rw && !rw.syawal){ svg += '<path class="wdash" d="M' + lx + ' ' + ly + ' L288 ' + y(mile) + '" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="288" cy="' + y(mile) + '" r="3.5" fill="#e9b65a"/><text x="286" y="' + (y(mile) + 14) + '" text-anchor="end" font-size="9.5" fill="#3f706f" font-weight="700">Raya ' + r1(mile) + '</text>'; }
+    svg += '<circle class="wme" cx="' + lx + '" cy="' + ly + '" r="5" fill="#e8879f" stroke="#fff" stroke-width="2"/>'; }
+  svg += '</svg>'; h += svg;
+  // stats
+  let pace = ''; if (W.length >= 2){ const a = W[Math.max(0, W.length - 8)], days = (parseYmd(String(last.Date).slice(0,10)) - parseYmd(String(a.Date).slice(0,10))) / 86400000; if (days >= 6) pace = r1((num(a.Value) - num(last.Value)) / days * 7); }
+  const ws = W.filter(x => num(x.Value2) > 0), wl = ws[ws.length-1], wf = ws[0];
+  const lost = start && cur ? r1(start - cur) : 0;
+  h += '<div class="row"><div><b>' + (lost > 0 ? '−' + lost : lost < 0 ? '+' + Math.abs(lost) : '0') + ' kg</b><span>so far</span></div><div><b>' + (pace!=='' ? (pace > 0 ? '−' + pace : pace < 0 ? '+' + Math.abs(pace) : '0') : '—') + '</b><span>kg a week</span></div><div><b>' + (wl ? r1(num(wl.Value2)) + ' cm' : '—') + '</b><span>' + (wl && wf && wl!==wf ? 'waist · ' + (num(wl.Value2) <= num(wf.Value2) ? '−' : '+') + r1(Math.abs(num(wf.Value2) - num(wl.Value2))) + ' cm' : 'waist') + '</span></div></div>';
+  if (pace!=='' && pace > 1) h += '<p class="wjp">You\'re losing quickly. Slow and steady keeps muscle and is kinder to your body, InsyaAllah.</p>';
+  if (!W.length) h += '<p class="wjp">Add your first weigh-in to start your line.</p>';
+  if (cur && goal && cur <= goal) h += '<p class="wjp"><b>Alhamdulillah, you reached your goal!</b></p>';
+  box.innerHTML = h; box.onclick = () => openWeigh();
+}
+$('#wWeigh').onclick = () => openWeigh();
+function openWeigh(){
+  $('#wwKg').value = ''; $('#wwWaist').value = ''; $('#wwDate').value = todayStr();
+  const L = $('#wwList'); L.innerHTML = ''; const W = wWeights().slice(-8).reverse();
+  if (W.length){ L.appendChild(el('div','lbl','Recent weigh-ins'));
+    W.forEach(x => { const r = el('div','wwr'); r.appendChild(el('span','', longDate(parseYmd(String(x.Date).slice(0,10))))); r.appendChild(el('b','', r1(num(x.Value)) + ' kg' + (num(x.Value2) ? ' · ' + r1(num(x.Value2)) + ' cm' : '')));
+      const d = el('button','grx','×'); d.setAttribute('aria-label','Delete'); d.onclick = async () => { if (d.dataset.c!=='1'){ d.dataset.c='1'; d.textContent='Delete?'; setTimeout(()=>{ d.dataset.c=''; d.textContent='×'; },3000); return; }
+        try{ await BEDB.deleteWellLog(x.ID); well = wellData(); well.log = well.log.filter(z => z.ID!==x.ID); wStore(); renderWellness(); openWeigh(); }catch(e){ toast(friendlyError(e)); } };
+      r.appendChild(d); L.appendChild(r); }); }
+  $('#wwVeil').classList.remove('hidden');
+}
+$('#wwVeil').onclick = e => { if (e.target.id==='wwVeil') $('#wwVeil').classList.add('hidden'); };
+$('#wwSave').onclick = async () => {
+  const kg = num($('#wwKg').value); if (!(kg >= 25 && kg <= 300)){ toast('Enter your weight in kg'); return; }
+  const wa = num($('#wwWaist').value), dt = $('#wwDate').value || todayStr();
+  const btn = $('#wwSave'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Saving';
+  try{ const saved = await BEDB.saveWellLog({ Date: dt, Kind:'weigh', Value: String(r1(kg)), Value2: wa ? String(r1(wa)) : '', Note:'' });
+       well = wellData(); wUpsert('log', saved); wStore();
+       if (!num(wSet().start)) await wSaveSettings({ start: String(r1(kg)) });
+       $('#wwVeil').classList.add('hidden'); renderWellness(); renderWellTile();
+       const S = wSet(); toast(num(S.start) && kg < num(S.start) ? 'Saved. ' + r1(num(S.start) - kg) + ' kg down, Alhamdulillah' : 'Saved. Every step counts'); }
+  catch(e){ toast(friendlyError(e), 4000); } finally{ btn.disabled = false; btn.textContent = 'Save'; }
+};
+let wgTimes = 3;
+function openGoal(){
+  const S = wSet(), W = wWeights();
+  $('#wgStart').value = S.start || (W[0] ? r1(num(W[0].Value)) : ''); $('#wgGoal').value = S.goal || ''; $('#wgMile').value = S.mile || ''; $('#wgWhy').value = S.why || '';
+  wgTimes = num(S.gym) || 3; $$('#wgTimes [data-t]').forEach(c => c.classList.toggle('on', Number(c.dataset.t)===wgTimes)); wgHint();
+  $('#wgVeil').classList.remove('hidden');
+}
+function wgHint(){
+  const W = wWeights(), cur = W.length ? num(W[W.length-1].Value) : num($('#wgStart').value), mile = num($('#wgMile').value), goal = num($('#wgGoal').value), rw = rayaWhen();
+  let t = 'A gentle pace is 0.25–0.5 kg a week.';
+  if (cur && mile && rw && !rw.syawal && rw.days > 7){ const wk = r1((cur - mile) / (rw.days / 7)); t = 'Your Raya milestone means about ' + wk + ' kg a week. ' + (wk > 0.6 ? 'That\'s fast; a milestone closer to ' + r1(cur - 0.5 * rw.days / 7) + ' kg would be kinder.' : 'A kind, steady pace, InsyaAllah.'); }
+  else if (cur && goal && cur > goal) t += ' At 0.5 kg a week, you\'d reach ' + r1(goal) + ' kg in about ' + Math.ceil((cur - goal) / 0.5) + ' weeks.';
+  $('#wgHint').textContent = t;
+}
+['wgStart','wgGoal','wgMile'].forEach(id => $('#'+id).addEventListener('input', wgHint));
+$$('#wgTimes [data-t]').forEach(c => c.onclick = () => { wgTimes = Number(c.dataset.t); $$('#wgTimes [data-t]').forEach(z => z.classList.toggle('on', z===c)); });
+$('#wGoal').onclick = openGoal;
+$('#wgVeil').onclick = e => { if (e.target.id==='wgVeil') $('#wgVeil').classList.add('hidden'); };
+$('#wgSave').onclick = async () => {
+  const o = { start: $('#wgStart').value.trim(), goal: $('#wgGoal').value.trim(), mile: $('#wgMile').value.trim(), gym: String(wgTimes), why: $('#wgWhy').value.trim() };
+  if (!num(o.goal)){ toast('Set your goal weight'); return; }
+  const btn = $('#wgSave'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Saving';
+  try{ await wSaveSettings(o); $('#wgVeil').classList.add('hidden'); renderWellness(); toast('Saved. Bismillah'); }
+  catch(e){ toast(friendlyError(e), 4000); } finally{ btn.disabled = false; btn.textContent = 'Save'; }
+};
+
+/* move */
+const ROUTINES = {
+  A: { name:'Day A', sub:'Legs & glutes', min:45, list:['Goblet squat · 3 × 12','Romanian deadlift · 3 × 10','Hip thrust · 3 × 12','Walking lunges · 3 × 10 each leg','Leg press · 3 × 12','Plank · 3 × 30 sec'] },
+  B: { name:'Day B', sub:'Upper body', min:40, list:['Lat pulldown · 3 × 12','Seated cable row · 3 × 12','Dumbbell shoulder press · 3 × 10','Push-ups (knees are fine) · 3 × 8–10','Bicep curl · 2 × 12','Tricep pushdown · 2 × 12'] },
+  C: { name:'Day C', sub:'Full body', min:45, list:['Kettlebell swing · 3 × 12','Squat to press · 3 × 10','Dumbbell row · 3 × 10 each arm','Step-ups · 3 × 10 each leg','Dead bug · 3 × 10','Incline walk · 10 min'] },
+  H: { name:'Home 15', sub:'15-minute home workout', min:15, list:['Bodyweight squats · 40 sec','Push-ups · 40 sec','Glute bridge · 40 sec','Reverse lunges · 40 sec','Plank · 40 sec','Rest 20 sec between moves · 3 rounds'] }
+};
+function weekGym(){ const wk = mondayOf(todayStr()); return wLogs('gym').filter(x => String(x.Date).slice(0,10) >= wk && String(x.Date).slice(0,10) <= addDays(wk, 6)); }
+function gymStreak(target){ let s = 0; for (let i = 1; i < 60; i++){ const wk = addDays(mondayOf(todayStr()), -7 * i), n = wLogs('gym').filter(x => String(x.Date).slice(0,10) >= wk && String(x.Date).slice(0,10) <= addDays(wk,6)).length; if (n >= target) s++; else break; } return s; }
+function nextRoutine(){ const G = wLogs('gym').filter(x => /^[ABC]$/.test(x.Value)); const last = G.length ? G[G.length-1].Value : ''; return last==='A' ? 'B' : last==='B' ? 'C' : 'A'; }
+function renderMove(){
+  const box = $('#wMove'); if (!box) return; box.innerHTML = '';
+  const target = num(wSet().gym) || 3, G = weekGym(), n = G.length, streak = gymStreak(target) + (n >= target ? 1 : 0);
+  const rings = el('div','wrings');
+  for (let i = 0; i < Math.max(target, n); i++){ const g = G[i]; const r = el('div','wring' + (g ? ' on' : ''), g ? parseYmd(String(g.Date).slice(0,10)).toLocaleDateString('en-GB',{ weekday:'short' }).toUpperCase() : ''); rings.appendChild(r); }
+  const t = el('div','wrt'); t.appendChild(el('b','', n + ' of ' + target + ' this week'));
+  t.appendChild(document.createTextNode(n >= target ? 'Done for this week. MashaAllah!' : streak ? streak + (streak===1 ? ' week' : ' weeks') + ' in a row. You\'re rebuilding your rhythm.' : n ? 'Lovely start. Keep going.' : 'Your body is waiting for you. Bismillah.'));
+  rings.appendChild(t); box.appendChild(rings);
+  const nx = nextRoutine(), row = el('div','wrout');
+  ['A','B','C'].forEach(k => { const R = ROUTINES[k], b = el('button', k===nx ? 'nx' : ''); b.appendChild(el('b','', R.name + (k===nx ? ' · next' : ''))); b.appendChild(document.createTextNode(R.sub + ' · ' + R.min + ' min')); b.onclick = () => openRoutine(k); row.appendChild(b); });
+  box.appendChild(row);
+  const home = el('button','whome','No time for the gym? 15-minute home workout'); home.onclick = () => openRoutine('H'); box.appendChild(home);
+  const why = $('#wWhy'), S = wSet(); why.innerHTML = ''; why.classList.toggle('hidden', !S.why);
+  if (S.why){ why.appendChild(el('div','k','WHY I STARTED')); why.appendChild(el('p','', '"' + S.why + '"')); why.onclick = openGoal; }
+}
+let wrKey = 'A';
+function openRoutine(k){
+  wrKey = k; const R = ROUTINES[k]; $('#wrTitle').textContent = R.name === 'Home 15' ? R.sub : R.name + ' · ' + R.sub; $('#wrSub').textContent = 'About ' + R.min + ' minutes. Tick as you go.';
+  const L = $('#wrList'); L.innerHTML = ''; R.list.forEach(t => { const b = el('button','wri'); b.appendChild(el('i','','')); b.appendChild(el('span','', t)); b.onclick = () => b.classList.toggle('on'); L.appendChild(b); });
+  $('#wrMin').value = String(R.min); $('#wrVeil').classList.remove('hidden');
+}
+$('#wrVeil').onclick = e => { if (e.target.id==='wrVeil') $('#wrVeil').classList.add('hidden'); };
+$('#wrDone').onclick = async () => {
+  const btn = $('#wrDone'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Saving';
+  try{ const saved = await BEDB.saveWellLog({ Date: todayStr(), Kind:'gym', Value: wrKey, Value2: String(num($('#wrMin').value) || ROUTINES[wrKey].min), Note: ROUTINES[wrKey].sub });
+       well = wellData(); wUpsert('log', saved); wStore();
+       if (current===todayStr()){ day.Movement = wrKey==='H' ? 'Other' : 'Gym'; day.MoveMinutes = (Number(day.MoveMinutes)||0) + (num($('#wrMin').value) || ROUTINES[wrKey].min); try{ changed(); }catch(e){} }
+       $('#wrVeil').classList.add('hidden'); renderWellness(); renderWellTile(); toast('Workout logged. Your future self says thank you'); }
+  catch(e){ toast(friendlyError(e), 4000); } finally{ btn.disabled = false; btn.textContent = 'Done, log my workout'; }
+};
+let wpDays = [1,3,5];
+$('#wGymPlan').onclick = () => {
+  const ex = allPlans().find(p => /^Gym/.test(p.Title||'') && p.Repeat); wpDays = ex ? repDays(ex) : [1,3,5];
+  if (ex){ $('#wpStart').value = hm(ex.Start); $('#wpEnd').value = hm(ex.End) || ''; }
+  $$('#wpDays [data-wd]').forEach(c => c.classList.toggle('on', wpDays.includes(Number(c.dataset.wd)))); wpHint();
+  $('#wpVeil').classList.remove('hidden');
+};
+function wpHint(){ const T = todayTimes() || {}, st = toMin($('#wpStart').value), en = toMin($('#wpEnd').value) || st + 60; const hit = ['Zohor','Asar','Maghrib','Isyak'].filter(k => T[k] && toMin(hm(T[k])) >= st && toMin(hm(T[k])) < en);
+  $('#wpHint').textContent = hit.length ? hit.join(' and ') + ' falls inside this time (around ' + hit.map(k => fmt12(hm(T[k]))).join(', ') + '). Pray before you start, or adjust the time.' : 'This time stays clear of prayer times. Lovely.'; }
+['wpStart','wpEnd'].forEach(id => $('#'+id).addEventListener('input', wpHint));
+$$('#wpDays [data-wd]').forEach(c => c.onclick = () => { const n = Number(c.dataset.wd); wpDays = wpDays.includes(n) ? wpDays.filter(x => x!==n) : wpDays.concat(n); c.classList.toggle('on', wpDays.includes(n)); });
+$('#wpVeil').onclick = e => { if (e.target.id==='wpVeil') $('#wpVeil').classList.add('hidden'); };
+$('#wpSave').onclick = async () => {
+  if (!wpDays.length){ toast('Choose at least one day'); return; }
+  const st = $('#wpStart').value, en = $('#wpEnd').value; if (!st){ toast('Choose a time'); return; }
+  const btn = $('#wpSave'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Saving';
+  try{ const ex = allPlans().find(p => /^Gym/.test(p.Title||'') && p.Repeat);
+       const item = { Title:'Gym', Start: st, End: en, Date: todayStr(), Repeat: wpDays.slice().sort().join(','), Alarm: true, AlarmMin: 30, Note: 'From Wellness' }; if (ex) item.ID = ex.ID;
+       const saved = await BEDB.savePlan(item); upsertPlan(saved); renderToday();
+       $('#wpVeil').classList.add('hidden'); toast('Gym days added to Plan My Day'); }
+  catch(e){ toast(friendlyError(e), 4000); } finally{ btn.disabled = false; btn.textContent = 'Add to Plan My Day'; }
+};
+
+/* calm: zikir sessions */
+const ZIKIR = {
+  after:  { name:'After solat', parts:[ { ar:'سُبْحَانَ اللّٰهِ', tr:'SubhanAllah', mean:'Glory be to Allah.', n:33 }, { ar:'اَلْحَمْدُ لِلّٰهِ', tr:'Alhamdulillah', mean:'All praise is for Allah.', n:33 }, { ar:'اَللّٰهُ أَكْبَرُ', tr:'Allahu Akbar', mean:'Allah is the Greatest.', n:34 } ], src:'The tasbih after solat (Muslim).' },
+  stress: { name:'When stressed', parts:[ { ar:'حَسْبُنَا اللّٰهُ وَنِعْمَ الْوَكِيْلُ', tr:"Hasbunallahu wa ni'mal wakil", mean:'"Allah is sufficient for us, and He is the best Disposer of affairs." (Ali \'Imran 3:173)', n:33 } ] },
+  anxious:{ name:'When anxious', parts:[ { ar:'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ', tr:'La hawla wa la quwwata illa billah', mean:'"There is no power and no strength except with Allah." A treasure of Paradise (Bukhari, Muslim).', n:33 } ] },
+  troubled:{ name:'When troubled', parts:[ { ar:'لَا إِلٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِيْنَ', tr:'La ilaha illa anta, subhanaka, inni kuntu minaz-zalimin', mean:'The prayer of Prophet Yunus from the belly of the whale (Al-Anbiya 21:87).', n:33 } ] },
+  istighfar:{ name:'Istighfar 100', parts:[ { ar:'أَسْتَغْفِرُ اللّٰهَ', tr:'Astaghfirullah', mean:'"I seek forgiveness from Allah." The Prophet ﷺ sought forgiveness a hundred times a day (Muslim).', n:100 } ] },
+  sleep:  { name:'Before sleep', parts:[ { ar:'سُبْحَانَ اللّٰهِ', tr:'SubhanAllah', mean:'Glory be to Allah.', n:33 }, { ar:'اَلْحَمْدُ لِلّٰهِ', tr:'Alhamdulillah', mean:'All praise is for Allah.', n:33 }, { ar:'اَللّٰهُ أَكْبَرُ', tr:'Allahu Akbar', mean:'Allah is the Greatest.', n:34 } ], src:'Taught by the Prophet ﷺ to Fatimah for bedtime (Bukhari).' }
+};
+const ZORDER = ['after','stress','anxious','troubled','istighfar','sleep'];
+function weekZikir(){ const wk = mondayOf(todayStr()); return wLogs('zikir').filter(x => String(x.Date).slice(0,10) >= wk); }
+function renderCalm(){
+  const box = $('#wCalm'); if (!box) return; box.innerHTML = '';
+  const W = weekZikir(), cnt = W.reduce((a,x) => a + num(x.Value2), 0);
+  $('#wCalmCount').textContent = W.length ? W.length + (W.length===1 ? ' session' : ' sessions') + ' this week' : '';
+  const c = el('button','wcalmc'); c.innerHTML = '<span class="fsp c1">' + SPARK + '</span><span class="fsp c2">' + SPARK + '</span><span class="fsp c3">' + SPARK + '</span><div class="orbm"></div><div class="tx"><div class="k">ZIKIR SESSION</div><b>Breathe. Remember Allah.</b><small>' + (cnt ? cnt.toLocaleString('en-MY') + ' remembrances this week' : 'A few calm minutes, whenever you need them') + '</small></div>';
+  c.onclick = () => openCalm(); box.appendChild(c);
+  const q = el('div','wzq'); ZORDER.forEach(k => { const b = el('button','', ZIKIR[k].name); b.onclick = () => openCalm(k); q.appendChild(b); }); box.appendChild(q);
+}
+let cxKey = 'after', cxPart = 0, cxN = 0, cxTotal = 0, cxStart = 0;
+function openCalm(k){
+  const h = new Date().getHours(); cxKey = k || (h >= 22 || h < 4 ? 'sleep' : 'after');
+  cxReset(); $('#calmX').classList.remove('hidden'); document.body.classList.add('calmon');
+  cxSoundUI(); if (cxSound!=='off') soundStart(cxSound);
+}
+function cxReset(){ cxPart = 0; cxN = 0; cxTotal = 0; cxStart = Date.now(); cxRender(); }
+function cxRender(){
+  const Z = ZIKIR[cxKey], P = Z.parts[cxPart];
+  const s = $('#cxSess'); s.innerHTML = ''; ZORDER.forEach(k => { const b = el('button', k===cxKey ? 'on' : '', ZIKIR[k].name); b.onclick = ev => { ev.stopPropagation(); cxSave(); cxKey = k; cxReset(); }; s.appendChild(b); });
+  $('#cxName').textContent = P.tr.toUpperCase().length > 26 ? Z.name.toUpperCase() : P.tr.toUpperCase();
+  $('#cxAr').textContent = P.ar; $('#cxAr').classList.toggle('long', P.ar.length > 24); $('#cxTr').textContent = P.tr;
+  $('#cxN').textContent = String(cxN); $('#cxOf').textContent = ' / ' + P.n;
+  const d = $('#cxDots'); d.innerHTML = ''; Z.parts.forEach((q,i) => { const t = el('i', i < cxPart ? 'd' : ''); if (i===cxPart) t.style.background = 'linear-gradient(90deg,#e8879f ' + Math.round(cxN / q.n * 100) + '%,rgba(255,255,255,.85) ' + Math.round(cxN / q.n * 100) + '%)'; d.appendChild(t); });
+  $('#cxMean').textContent = P.mean + (Z.src && cxPart===Z.parts.length-1 ? ' ' + Z.src : '');
+  const t = weekZikir().filter(x => String(x.Date).slice(0,10)===todayStr()).reduce((a,x) => a + num(x.Value2), 0) + cxTotal; $('#cxToday').textContent = t ? t + ' today' : '';
+}
+$('#cxTap').onclick = () => {
+  const Z = ZIKIR[cxKey], P = Z.parts[cxPart]; cxN++; cxTotal++;
+  const orb = $('.cxorb'); orb.classList.remove('pulse'); void orb.offsetWidth; orb.classList.add('pulse');
+  if (cxN >= P.n){ try{ navigator.vibrate && navigator.vibrate([40,60,40]); }catch(e){}
+    if (cxPart < Z.parts.length - 1){ cxPart++; cxN = 0; }
+    else { cxRender(); $('#cxN').textContent = '✓'; $('#cxOf').textContent = ''; $('#cxMean').textContent = 'MashaAllah. Session complete. May Allah grant your heart peace.'; cxSave(); setTimeout(() => { cxPart = 0; cxN = 0; cxRender(); }, 2600); return; } }
+  else { try{ navigator.vibrate && navigator.vibrate(12); }catch(e){} }
+  cxRender();
+};
+async function cxSave(){
+  if (!cxTotal) return; const n = cxTotal; cxTotal = 0;
+  try{ const saved = await BEDB.saveWellLog({ Date: todayStr(), Kind:'zikir', Value: cxKey, Value2: String(n), Note: String(Math.max(1, Math.round((Date.now() - cxStart) / 60000))) });
+       well = wellData(); wUpsert('log', saved); wStore(); if (section==='fitness') renderCalm(); }catch(e){}
+  cxStart = Date.now();
+}
+new MutationObserver(() => { if ($('#calmX').classList.contains('hidden') && document.body.classList.contains('calmon')){ document.body.classList.remove('calmon'); cxSave(); soundStop(); } }).observe($('#calmX'), { attributes:true, attributeFilter:['class'] });
+$('#cxDone').onclick = ev => { ev.stopPropagation(); $('#calmX').classList.add('hidden'); };
+/* gentle sound, made on the phone (no files) */
+let cxSound = (() => { try{ return localStorage.getItem('be_calm_sound') || 'off'; }catch(e){ return 'off'; } })(), AC = null, sNodes = [];
+function cxSoundUI(){ $$('#cxSound [data-s]').forEach(b => b.classList.toggle('on', b.dataset.s===cxSound)); }
+$$('#cxSound [data-s]').forEach(b => b.onclick = ev => { ev.stopPropagation(); cxSound = b.dataset.s; try{ localStorage.setItem('be_calm_sound', cxSound); }catch(e){} cxSoundUI(); soundStop(); if (cxSound!=='off') soundStart(cxSound); });
+function noiseBuf(ac, brown){ const len = ac.sampleRate * 4, b = ac.createBuffer(2, len, ac.sampleRate);
+  for (let c = 0; c < 2; c++){ const d = b.getChannelData(c); let last = 0; for (let i = 0; i < len; i++){ const w = Math.random() * 2 - 1; if (brown){ last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; } else d[i] = w * 0.5; } } return b; }
+function soundStart(kind){
+  try{
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state==='suspended') AC.resume();
+    const out = AC.createGain(); out.gain.value = 0; out.connect(AC.destination); out.gain.linearRampToValueAtTime(1, AC.currentTime + 2.5); sNodes.push(out);
+    if (kind==='rain' || kind==='ocean'){
+      const src = AC.createBufferSource(); src.buffer = noiseBuf(AC, kind==='ocean'); src.loop = true;
+      const f = AC.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = kind==='rain' ? 2600 : 700;
+      const hp = AC.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = kind==='rain' ? 400 : 60;
+      const g = AC.createGain(); g.gain.value = kind==='rain' ? 0.16 : 0.5;
+      src.connect(hp); hp.connect(f); f.connect(g); g.connect(out);
+      if (kind==='ocean'){ const lfo = AC.createOscillator(), lg = AC.createGain(); lfo.frequency.value = 0.09; lg.gain.value = 0.38; lfo.connect(lg); lg.connect(g.gain); lfo.start(); sNodes.push(lfo);
+        const lfo2 = AC.createOscillator(), lg2 = AC.createGain(); lfo2.frequency.value = 0.09; lg2.gain.value = 350; lfo2.connect(lg2); lg2.connect(f.frequency); lfo2.start(); sNodes.push(lfo2); }
+      src.start(); sNodes.push(src);
+    } else {
+      const f = AC.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 900; f.Q.value = 0.4; f.connect(out);
+      const CH = [[220, 277.18, 329.63, 493.88], [196, 246.94, 293.66, 440], [174.61, 220, 261.63, 392], [196, 246.94, 329.63, 440]];
+      const voices = CH[0].map((fr, i) => { const o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o2.type = 'triangle'; o.frequency.value = fr; o2.frequency.value = fr * 1.003;
+        g.gain.value = 0.035 - i * 0.004; o.connect(g); o2.connect(g); g.connect(f); o.start(); o2.start(); sNodes.push(o, o2);
+        const l = AC.createOscillator(), lg = AC.createGain(); l.frequency.value = 0.05 + i * 0.013; lg.gain.value = 0.012; l.connect(lg); lg.connect(g.gain); l.start(); sNodes.push(l);
+        return [o, o2]; });
+      let ci = 0; const tick = () => { ci = (ci + 1) % CH.length; const t = AC.currentTime; voices.forEach(([o,o2], i) => { o.frequency.setTargetAtTime(CH[ci][i], t, 2.2); o2.frequency.setTargetAtTime(CH[ci][i] * 1.003, t, 2.2); }); };
+      const iv = setInterval(tick, 11000); sNodes.push({ stop(){ clearInterval(iv); }, disconnect(){} });
+    }
+  }catch(e){ toast('Sound is not available on this phone'); }
+}
+function soundStop(){ const N = sNodes.splice(0); if (!AC) return; const out = N[0]; try{ out.gain.cancelScheduledValues(AC.currentTime); out.gain.setValueAtTime(out.gain.value, AC.currentTime); out.gain.linearRampToValueAtTime(0, AC.currentTime + 0.8); }catch(e){}
+  setTimeout(() => N.forEach(n => { try{ n.stop && n.stop(); }catch(e){} try{ n.disconnect(); }catch(e){} }), 900); }
+document.addEventListener('visibilitychange', () => { if (document.hidden && !$('#calmX').classList.contains('hidden')) cxSave(); });
+
+/* joy */
+const JOY_BASE = ['Pets','Good food','Family','Friends','Exercise','Nature','Prayer & Quran','Finished a task','Rest','Learning','Helping someone','Me time'];
+function joyChips(){ let extra = []; try{ extra = JSON.parse(wSet().joy || '[]'); }catch(e){} return JOY_BASE.concat(extra.filter(x => !JOY_BASE.includes(x))); }
+function joyToday(){ return wLogs('joy').find(x => String(x.Date).slice(0,10)===todayStr()); }
+let joyTimer = null;
+function renderJoy(){
+  const box = $('#wJoy'); if (!box) return; box.innerHTML = '';
+  const me = joyToday(), sel = me ? String(me.Value||'').split('|').filter(Boolean) : [];
+  box.appendChild(el('div','wjq','What brought you joy today?'));
+  const ch = el('div','chips wjc'); joyChips().forEach(n => { const b = el('button','chip' + (sel.includes(n) ? ' on' : ''), n); b.onclick = () => joyToggle(n); ch.appendChild(b); });
+  const add = el('button','chip add','+ Add'); add.onclick = async () => { const v = (prompt('What else brings you joy?') || '').trim().slice(0, 30); if (!v) return; let extra = []; try{ extra = JSON.parse(wSet().joy || '[]'); }catch(e){}
+    if (!extra.includes(v) && !JOY_BASE.includes(v)) extra.push(v); try{ await wSaveSettings({ joy: JSON.stringify(extra) }); }catch(e){ toast(friendlyError(e)); return; } joyToggle(v); }; ch.appendChild(add);
+  box.appendChild(ch);
+  // pattern over the last 30 days
+  const since = addDays(todayStr(), -30), J = wLogs('joy').filter(x => String(x.Date).slice(0,10) >= since), cnt = {};
+  J.forEach(x => String(x.Value||'').split('|').filter(Boolean).forEach(n => { cnt[n] = (cnt[n]||0) + 1; }));
+  const top = Object.keys(cnt).sort((a,b) => cnt[b] - cnt[a]).slice(0, 2);
+  const p = el('div','wjpat'); p.appendChild(el('div','k','YOUR HAPPY PATTERN'));
+  if (J.length >= 3 && top.length){ const s = el('p'); s.innerHTML = 'What brings you joy most often lately: <b></b>' + (top[1] ? ' and <b></b>' : '') + '.' + (top.some(t => sel.includes(t)) ? ' Alhamdulillah, you had some today.' : ' Maybe a little of it today?');
+    const bs = s.querySelectorAll('b'); bs[0].textContent = top[0].toLowerCase(); if (bs[1]) bs[1].textContent = top[1].toLowerCase(); p.appendChild(s); }
+  else p.appendChild(el('p','','Tap a few joys each day. In about a week, BE will show you what fills your cup the most.'));
+  box.appendChild(p);
+  $('#wJoyHint').textContent = sel.length ? sel.length + (sel.length===1 ? ' joy' : ' joys') + ' today' : '';
+}
+function joyToggle(n){
+  well = wellData(); let me = joyToday();
+  const sel = me ? String(me.Value||'').split('|').filter(Boolean) : [];
+  const next = sel.includes(n) ? sel.filter(x => x!==n) : sel.concat(n);
+  if (!me){ me = { ID:'tmp' + Math.random().toString(36).slice(2,8), Date: todayStr(), Kind:'joy', Value:'', Value2:'', Note:'' }; well.log.push(me); }
+  me.Value = next.join('|'); wStore(); renderJoy();
+  clearTimeout(joyTimer); joyTimer = setTimeout(async () => {
+    const item = { Date: me.Date, Kind:'joy', Value: me.Value, Value2:'', Note:'' }; if (!String(me.ID).startsWith('tmp')) item.ID = me.ID;
+    try{ const saved = await BEDB.saveWellLog(item); Object.assign(me, saved); wStore(); }catch(e){ toast(friendlyError(e)); }
+  }, 1200);
+}
+
+/* my manual */
+const FEELINGS = [['angry','Angry','When I\'m very angry','istighfar'],['sad','Sad','When I feel sad','troubled'],['anxious','Anxious','When I feel anxious','anxious'],['overwhelmed','Overwhelmed','When I feel overwhelmed','stress'],['sleep','Can\'t sleep','When I can\'t sleep','sleep'],['craving','Craving sugar','When I crave sugar','stress']];
+const feelOf = k => FEELINGS.find(f => f[0]===k);
+function renderFeel(){
+  const box = $('#wFeelChips'); if (!box) return; box.innerHTML = '';
+  FEELINGS.forEach(([k,label,title]) => { const b = el('button','chip', label); b.onclick = () => { const pg = wellData().manual.find(x => x.Feeling===k); if (pg) openManual(pg); else openManualEdit(null, k); }; box.appendChild(b); });
+}
+function renderManual(){
+  const box = $('#wManual'); if (!box) return; box.innerHTML = '';
+  const L = wellData().manual.slice().sort((a,b) => num(a.Order) - num(b.Order) || String(a.CreatedAt).localeCompare(String(b.CreatedAt)));
+  if (!L.length){ const e = el('button','fdempty'); e.innerHTML = '<b>Write your first page</b>Your own steps for hard moments, written on a calm day. Like "When I\'m angry: take wudhu, then clean the kitchen."'; e.onclick = () => openManualEdit(null, 'angry'); box.appendChild(e); return; }
+  L.forEach((x,i) => { const steps = String(x.Steps||'').split(/\n/).map(s => s.trim()).filter(Boolean), col = FCOL[(i+1) % FCOL.length];
+    const b = el('button','wmp'); b.innerHTML = '<span class="fic" style="background:' + col[0] + ';color:' + col[1] + '"></span><div class="x"><b></b><small></small></div><span class="ch">›</span>';
+    b.querySelector('.fic').textContent = (x.Title||'?').replace(/^When I('m| feel| can't| crave)?\s*/i,'').charAt(0).toUpperCase() || '·';
+    b.querySelector('b').textContent = x.Title; b.querySelector('small').textContent = steps.length + (steps.length===1 ? ' step' : ' steps') + (steps[0] ? ' · ' + steps[0] : '');
+    b.onclick = () => openManual(x); box.appendChild(b); });
+}
+let wmPage = null, wmFeel = '';
+function openManual(x){
+  wmPage = x; $('#wmView').classList.remove('hidden'); $('#wmEdit').classList.add('hidden');
+  $('#wmvTitle').textContent = x.Title; const ol = $('#wmvSteps'); ol.innerHTML = '';
+  String(x.Steps||'').split(/\n/).map(s => s.trim().replace(/^\d+[.)]\s*/,'')).filter(Boolean).forEach(s => ol.appendChild(el('li','', s)));
+  $('#wmVeil').classList.remove('hidden');
+}
+function openManualEdit(x, feel){
+  wmPage = x || null; wmFeel = x ? x.Feeling || '' : feel || '';
+  $('#wmView').classList.add('hidden'); $('#wmEdit').classList.remove('hidden');
+  $('#wmeTitle').textContent = x ? 'Edit page' : 'New page';
+  $('#wmTitle').value = x ? x.Title : (feelOf(wmFeel) ? feelOf(wmFeel)[2] : ''); $('#wmSteps').value = x ? x.Steps || '' : '';
+  wmRenderFeel(); $('#wmDel').classList.toggle('hidden', !x); $('#wmDel').dataset.c = ''; $('#wmDel').textContent = 'Delete';
+  $('#wmVeil').classList.remove('hidden'); setTimeout(() => (x ? $('#wmSteps') : $('#wmSteps')).focus(), 250);
+}
+function wmRenderFeel(){ const box = $('#wmFeel'); box.innerHTML = ''; FEELINGS.concat([['other','Something else','']]).forEach(([k,label,title]) => { const b = el('button','chip' + (k===wmFeel ? ' on' : ''), label);
+  b.onclick = () => { const old = feelOf(wmFeel); wmFeel = k; if (!$('#wmTitle').value.trim() || (old && $('#wmTitle').value===old[2])) $('#wmTitle').value = title || ''; wmRenderFeel(); }; box.appendChild(b); }); }
+$('#wNewPage').onclick = () => openManualEdit(null, '');
+$('#wmvEdit').onclick = () => openManualEdit(wmPage);
+$('#wmvZikir').onclick = () => { const f = feelOf(wmPage && wmPage.Feeling); $('#wmVeil').classList.add('hidden'); setTimeout(() => openCalm(f ? f[3] : 'stress'), 320); };
+$('#wmvShare').onclick = async () => { const x = wmPage; const text = x.Title + '\n' + String(x.Steps||'').split(/\n/).map(s => s.trim()).filter(Boolean).map((s,i) => (i+1) + '. ' + s).join('\n') + '\n\n(from my BE. Manual)';
+  try{ if (navigator.share) await navigator.share({ title: x.Title, text }); else { await navigator.clipboard.writeText(text); toast('Copied. Paste it in WhatsApp'); } }catch(e){} };
+$('#wmVeil').onclick = e => { if (e.target.id==='wmVeil') $('#wmVeil').classList.add('hidden'); };
+$('#wmSave').onclick = async () => {
+  const t = $('#wmTitle').value.trim(), st = $('#wmSteps').value.trim(); if (!t){ toast('Give the page a title'); return; } if (!st){ toast('Write at least one step'); return; }
+  const item = { Feeling: wmFeel==='other' ? '' : wmFeel, Title: t, Steps: st, Order: wmPage ? wmPage.Order || '' : String(wellData().manual.length) }; if (wmPage) item.ID = wmPage.ID;
+  const btn = $('#wmSave'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Saving';
+  try{ const saved = await BEDB.saveManual(item); well = wellData(); wUpsert('manual', saved); wStore(); renderManual(); openManual(saved); toast('Saved to your Manual'); }
+  catch(e){ toast(friendlyError(e), 4000); } finally{ btn.disabled = false; btn.textContent = 'Save'; }
+};
+$('#wmDel').onclick = async () => { const btn = $('#wmDel'); if (!wmPage) return;
+  if (btn.dataset.c!=='1'){ btn.dataset.c='1'; btn.textContent='Tap again to delete'; setTimeout(()=>{ btn.dataset.c=''; btn.textContent='Delete'; },3000); return; }
+  try{ await BEDB.deleteManual(wmPage.ID); well = wellData(); well.manual = well.manual.filter(x => x.ID!==wmPage.ID); wStore(); $('#wmVeil').classList.add('hidden'); renderManual(); toast('Deleted'); }catch(e){ toast(friendlyError(e)); } };
+
+function renderWellness(){ if (!$('#wJourney')) return; renderStrip(); renderJourney(); renderMove(); renderCalm(); renderJoy(); renderFeel(); renderManual(); }
+function renderWellTile(){
+  const t = $('#tFitness'); if (!t) return; const W = wWeights(), target = num(wSet().gym) || 3, n = weekGym().length;
+  t.textContent = [W.length ? r1(num(W[W.length-1].Value)) + ' kg' : '', n + ' of ' + target + ' gym'].filter(Boolean).join(' · ');
+}
 
 /* ---------- Finance: payday-to-payday budget, sadaqah, funds ---------- */
 let fxSel = [], fxAmts = {}, fxParent = '', fin = null, fStart = '', fxKind = 'spent', fxCat = '', fxFund = '', fxEditing = null, ffEditing = null, fbRows = [], fbRemoved = [];
@@ -4142,7 +4694,7 @@ function route(){
   const main = ['','prayer','journal','vision'];
   $$('#bnav [data-nav]').forEach(b => b.classList.toggle('on', b.dataset.nav===section));
   $('#navMore').classList.toggle('on', !main.includes(section));
-  if (section){ renderSection(); window.scrollTo(0,0); if (section==='prayer') loadBoard(); if (section==='vision') loadVision(); if (section==='calendar') loadCalendar(); if (section==='quotes'){ if (!quotesLoaded && !quotes.length) quotes = cachedQuotes(); renderQuotesPage(); loadBoard(); } if (section==='menu'){ switchMd(mdTab); renderMaidah(); loadMealWeek(); if (!diaryLoaded) loadDiary(); } if (section==='finance'){ loadFinance(fStart || periodStart(todayStr())); } if (section==='planner'){ renderPlanner(); requestAnimationFrame(scrollPlanner); loadPlans(); } }
+  if (section){ renderSection(); window.scrollTo(0,0); if (section==='prayer') loadBoard(); if (section==='vision') loadVision(); if (section==='calendar') loadCalendar(); if (section==='quotes'){ if (!quotesLoaded && !quotes.length) quotes = cachedQuotes(); renderQuotesPage(); loadBoard(); } if (section==='menu'){ switchMd(mdTab); renderMaidah(); loadMealWeek(); if (!diaryLoaded) loadDiary(); } if (section==='finance'){ loadFinance(fStart || periodStart(todayStr())); } if (section==='fitness'){ renderWellness(); loadWell(); } if (section==='planner'){ renderPlanner(); requestAnimationFrame(scrollPlanner); loadPlans(); } }
   else { saveNow(); renderTiles(); renderBoardCard(); }
 }
 window.addEventListener('hashchange', route);
@@ -4167,11 +4719,11 @@ function renderSection(){
   $('#nextDay').disabled = isToday(current);
   $$('[data-sec]').forEach(c => c.classList.toggle('hidden', c.dataset.sec!==section));
   $('#kahfiCard').classList.toggle('hidden', !(section==='prayer' && isFriday(current)));
-  const noDates = section==='finance' || section==='vision' || section==='calendar' || section==='todo' || section==='quotes' || section==='planner' || (section==='menu' && mdTab!=='today');
+  const noDates = section==='finance' || section==='fitness' || section==='vision' || section==='calendar' || section==='todo' || section==='quotes' || section==='planner' || (section==='menu' && mdTab!=='today');
   $('.daynav').style.visibility = noDates ? 'hidden' : 'visible';
 
   $$('[data-bool]').forEach(b => b.classList.toggle('on', !!day[b.dataset.bool]));
-  $('#mMins').value = Number(day.MoveMinutes)||0;
+  if ($('#mMins')) $('#mMins').value = Number(day.MoveMinutes)||0;
   if (day.Movement==='Lain-lain') day.Movement = 'Other';
   $$('[data-move]').forEach(b => b.classList.toggle('on', day.Movement===b.dataset.move));
   $$('[data-mood]').forEach(b => b.classList.toggle('on', String(day.Mood)===b.dataset.mood));
@@ -4197,7 +4749,7 @@ function stepper(inputSel, minusSel, plusSel, field, step){
   $(plusSel).onclick = () => set((Number(inp.value)||0) + step);
   inp.onchange = () => set(inp.value);
 }
-stepper('#mMins','#mMinus','#mPlus','MoveMinutes',5);
+if ($('#mMins')) stepper('#mMins','#mMinus','#mPlus','MoveMinutes',5);
 $$('[data-move]').forEach(b => b.onclick = () => {
   day.Movement = day.Movement===b.dataset.move ? '' : b.dataset.move;
   $$('[data-move]').forEach(x => x.classList.toggle('on', day.Movement===x.dataset.move)); changed();
@@ -5177,7 +5729,7 @@ document.addEventListener('visibilitychange', () => {
 });
 
 /* ---------- Pop-ups: back gesture, pink handle, swipe down ---------- */
-function overlays(){ return $$('.veil, .viewer'); }
+function overlays(){ return $$('.veil, .viewer, .calmx'); }
 function closeAllOverlays(){ overlays().forEach(o => o.classList.add('hidden')); $('#bMenu') && $('#bMenu').classList.add('hidden'); }
 let ovDepth = 0;
 const ovObserver = new MutationObserver(muts => {
